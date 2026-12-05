@@ -382,9 +382,10 @@ async function main() {
 
   // Verificação pós-importação --------------------------------------------
   if (db) {
-    const count = async (table: string, filter?: (q: any) => any) => {
+    type Filter = { eq(column: string, value: string): Filter; is(column: string, value: null): Filter };
+    const count = async (table: 'articles' | 'glossary_terms' | 'useful_links' | 'media_assets' | 'redirects', filter?: (q: Filter) => Filter) => {
       let q = db!.from(table).select('id', { count: 'exact', head: true });
-      if (filter) q = filter(q);
+      if (filter) q = filter(q as unknown as Filter) as unknown as typeof q;
       const { count: n, error } = await q;
       if (error) throw error;
       return n ?? 0;

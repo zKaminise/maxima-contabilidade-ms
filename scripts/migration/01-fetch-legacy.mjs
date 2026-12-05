@@ -12,7 +12,7 @@
  *
  * Uso: node scripts/migration/01-fetch-legacy.mjs [--force] [--delay=1000] [--only=glossario|post|page]
  */
-import { mkdir, writeFile, access, readFile } from 'node:fs/promises';
+import { mkdir, writeFile, access } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';

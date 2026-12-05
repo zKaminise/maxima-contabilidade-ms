@@ -12,7 +12,17 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Saídas locais (fora do Git)
+    ".migration-cache/**",
+    "playwright-report/**",
+    "test-results/**",
+    "coverage/**",
   ]),
+  {
+    // Scripts utilitários em CommonJS rodados com "node" fora do Next.js.
+    files: ["scripts/**/*.cjs"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 ]);
 
 export default eslintConfig;
