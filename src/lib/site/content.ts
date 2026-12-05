@@ -1,0 +1,167 @@
+/**
+ * Textos institucionais fixos (especialidades e serviços).
+ *
+ * Escritos a partir do que o site anterior já afirmava (home, FAQ, descrição da
+ * empresa e artigos). Não contêm números, clientes ou promessas novas.
+ * Itens a confirmar com a cliente estão em docs/client-validation.md.
+ */
+
+export type Specialty = {
+  slug: 'profissionais-da-saude' | 'contabilidade-rural' | 'terceiro-setor' | 'micro-e-pequenas-empresas';
+  name: string;
+  /** Palavra usada no título da home ("quem cuida de …"). */
+  heroWord: string;
+  short: string;
+  title: string;
+  description: string;
+  intro: string[];
+  audience: string[];
+  services: { title: string; text: string }[];
+  faqContext: string;
+  blogCategory?: string;
+  glossaryQueries: string[];
+  whatsappMessage: string;
+};
+
+export const SPECIALTIES: Specialty[] = [
+  {
+    slug: 'profissionais-da-saude',
+    name: 'Profissionais da saúde',
+    heroWord: 'pacientes',
+    short: 'Médicos, dentistas, fisioterapeutas, psicólogos, clínicas e consultórios.',
+    title: 'Contabilidade para profissionais da saúde em Campo Grande',
+    description:
+      'Planejamento tributário, Receita Saúde e abertura de clínicas e consultórios para profissionais da saúde em Campo Grande e em todo o MS.',
+    intro: [
+      'Quem atende pacientes tem pouco tempo para acompanhar mudanças na legislação. A Máxima cuida da parte contábil e fiscal para que você foque no consultório.',
+      'Analisamos o regime tributário mais adequado ao seu caso (Simples Nacional, Lucro Presumido ou Lucro Real) e fazemos o planejamento tributário para reduzir a carga de impostos de forma segura e dentro da lei.',
+    ],
+    audience: ['Médicos e clínicas médicas', 'Dentistas e clínicas odontológicas', 'Fisioterapeutas e psicólogos', 'Consultórios, institutos e outros profissionais da saúde'],
+    services: [
+      { title: 'Planejamento tributário', text: 'Comparação entre os regimes tributários e escolha do mais vantajoso para a sua atuação.' },
+      { title: 'Receita Saúde', text: 'Orientação para a emissão de recibos pelo Receita Saúde, o sistema da Receita Federal para serviços de saúde.' },
+      { title: 'Abertura de clínica ou consultório', text: 'Do planejamento à escolha do tipo de empresa e ao registro nos órgãos competentes (CRM, CRO, CNPJ e prefeitura).' },
+      { title: 'Rotina contábil, fiscal e pessoal', text: 'Apuração de impostos, obrigações mensais e folha de pagamento da equipe.' },
+    ],
+    faqContext: 'profissionais-da-saude',
+    blogCategory: 'receita-saude',
+    glossaryQueries: ['Receita Saúde', 'Lucro Presumido', 'Simples Nacional', 'Carnê-leão'],
+    whatsappMessage: 'Olá! Vim do site e sou profissional da saúde. Gostaria de falar com um contador.',
+  },
+  {
+    slug: 'contabilidade-rural',
+    name: 'Contabilidade rural',
+    heroWord: 'lavouras',
+    short: 'Produtores rurais e fazendas, do pequeno ao grande.',
+    title: 'Contabilidade rural para produtores e fazendas do MS',
+    description:
+      'Contabilidade rural em Campo Grande: notas fiscais, controle de receitas e despesas, Imposto de Renda e documentação para crédito rural.',
+    intro: [
+      'Mesmo pequenos produtores rurais precisam emitir notas fiscais, controlar receitas e despesas e, em alguns casos, declarar o Imposto de Renda.',
+      'A Máxima ajuda você a organizar tudo isso e a aproveitar benefícios como financiamentos e créditos rurais.',
+    ],
+    audience: ['Pequenos produtores rurais', 'Fazendas e propriedades rurais', 'Pecuária e agricultura'],
+    services: [
+      { title: 'Notas fiscais e controle', text: 'Organização das notas fiscais e do controle de receitas e despesas da atividade rural.' },
+      { title: 'Imposto de Renda da atividade rural', text: 'Apuração e declaração do resultado da atividade rural.' },
+      { title: 'Crédito rural e financiamentos', text: 'Documentação contábil exigida para acessar financiamentos e créditos rurais.' },
+      { title: 'DAP/CAF', text: 'Apoio na emissão do cadastro do agricultor familiar.' },
+    ],
+    faqContext: 'contabilidade-rural',
+    glossaryQueries: ['Atividade rural', 'Nota fiscal', 'Livro caixa', 'Imposto de Renda'],
+    whatsappMessage: 'Olá! Vim do site e sou produtor rural. Gostaria de falar com um contador.',
+  },
+  {
+    slug: 'terceiro-setor',
+    name: 'Terceiro setor',
+    heroWord: 'causas',
+    short: 'Associações, ONGs e entidades sem fins lucrativos.',
+    title: 'Contabilidade para o terceiro setor em Campo Grande',
+    description:
+      'Contabilidade para associações, ONGs e entidades sem fins lucrativos: regularidade, prestação de contas, isenções e imunidades.',
+    intro: [
+      'O terceiro setor tem obrigações fiscais e legais próprias. Uma entidade sem fins lucrativos também precisa de contabilidade, e de uma contabilidade que conheça essas regras.',
+      'A Máxima mantém a sua entidade regular junto aos órgãos públicos, evita problemas com a Receita Federal e deixa tudo pronto para receber convênios, doações e incentivos fiscais.',
+    ],
+    audience: ['Associações', 'ONGs', 'Entidades sem fins lucrativos'],
+    services: [
+      { title: 'Regularidade da entidade', text: 'Obrigações contábeis e fiscais em dia junto aos órgãos públicos.' },
+      { title: 'Isenções e imunidades', text: 'Orientação para obter isenções de tributos municipais, estaduais e federais e para preservá-las.' },
+      { title: 'Documentos e relatórios', text: 'Manutenção dos documentos e relatórios exigidos por lei, com transparência.' },
+      { title: 'Convênios e doações', text: 'Organização contábil para receber convênios, doações e incentivos fiscais.' },
+    ],
+    faqContext: 'terceiro-setor',
+    glossaryQueries: ['Imunidade tributária', 'Isenção', 'Prestação de contas', 'Terceiro setor'],
+    whatsappMessage: 'Olá! Vim do site e represento uma entidade do terceiro setor. Gostaria de falar com um contador.',
+  },
+  {
+    slug: 'micro-e-pequenas-empresas',
+    name: 'Micro e pequenas empresas',
+    heroWord: 'do próprio negócio',
+    short: 'Abertura, Simples Nacional e a rotina contábil da sua empresa.',
+    title: 'Contabilidade para micro e pequenas empresas em Campo Grande',
+    description:
+      'Abertura e fechamento de empresas, planejamento tributário, gestão de impostos e departamento pessoal para micro e pequenas empresas do MS.',
+    intro: [
+      'Para a pequena empresa, cada imposto pago a mais pesa. A Máxima acompanha a sua empresa com consultoria contábil, planejamento tributário e gestão de impostos.',
+      'Cuidamos também da abertura e do fechamento de empresas e da rotina do dia a dia, para que você tome decisões com segurança.',
+    ],
+    audience: ['Microempresas', 'Empresas de pequeno porte', 'MEI que está crescendo', 'Quem vai abrir a primeira empresa'],
+    services: [
+      { title: 'Abertura e fechamento de empresas', text: 'Escolha do tipo de empresa, registros e encerramento quando necessário.' },
+      { title: 'Planejamento tributário', text: 'Análise do enquadramento e do regime tributário mais adequado.' },
+      { title: 'Gestão de impostos', text: 'Apuração mensal dos tributos e cumprimento das obrigações fiscais.' },
+      { title: 'Departamento pessoal', text: 'Folha de pagamento, admissões, férias e rescisões.' },
+    ],
+    faqContext: 'geral',
+    blogCategory: 'mei',
+    glossaryQueries: ['Simples Nacional', 'MEI', 'Pró-labore', 'Abertura de empresa'],
+    whatsappMessage: 'Olá! Vim do site e tenho uma pequena empresa. Gostaria de falar com um contador.',
+  },
+];
+
+export function getSpecialty(slug: string) {
+  return SPECIALTIES.find((s) => s.slug === slug) ?? null;
+}
+
+export const SERVICES: { title: string; text: string; items: string[] }[] = [
+  {
+    title: 'Abertura, alteração e fechamento de empresas',
+    text: 'Orientação na escolha do tipo de empresa e do regime tributário, registros e encerramento.',
+    items: ['Escolha do tipo de empresa', 'Registro nos órgãos competentes', 'Alterações contratuais', 'Encerramento de empresas'],
+  },
+  {
+    title: 'Planejamento tributário',
+    text: 'Estudo do regime mais vantajoso (Simples Nacional, Lucro Presumido ou Lucro Real) para pagar menos impostos dentro da lei.',
+    items: ['Comparação entre regimes', 'Revisão do enquadramento', 'Acompanhamento das mudanças da reforma tributária'],
+  },
+  {
+    title: 'Contabilidade e departamento fiscal',
+    text: 'Escrituração contábil, apuração de impostos e entrega das obrigações acessórias.',
+    items: ['Escrituração contábil', 'Apuração de tributos', 'Obrigações acessórias', 'Demonstrações contábeis'],
+  },
+  {
+    title: 'Departamento pessoal',
+    text: 'A rotina da sua equipe em dia, da admissão à rescisão.',
+    items: ['Folha de pagamento', 'Admissões e rescisões', 'Férias e 13º salário', 'eSocial'],
+  },
+  {
+    title: 'Imposto de Renda',
+    text: 'Declaração do Imposto de Renda de pessoa física, inclusive para profissionais da saúde e produtores rurais.',
+    items: ['Declaração anual', 'Carnê-leão', 'Atividade rural'],
+  },
+  {
+    title: 'Consultoria contábil estratégica',
+    text: 'Leitura dos números da empresa para apoiar decisões de crescimento.',
+    items: ['Análise de resultados', 'Orientação para decisões', 'Atendimento próximo'],
+  },
+];
+
+export const NAVIGATION = [
+  { href: '/servicos', label: 'Serviços' },
+  { href: '/especialidades', label: 'Especialidades' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/glossario', label: 'Glossário' },
+  { href: '/sobre', label: 'Sobre' },
+  { href: '/contato', label: 'Contato' },
+] as const;
