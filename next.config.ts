@@ -1,8 +1,10 @@
 import type { NextConfig } from 'next';
+import { isTemporaryHost } from './src/lib/site/indexing';
 
 const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? 'https://example.supabase.co';
 const supabaseHost = new URL(supabaseUrl).host;
 const isDev = process.env.NODE_ENV !== 'production';
+const noindexEverywhere = isTemporaryHost(process.env.NEXT_PUBLIC_SITE_URL);
 
 /**
  * Política de segurança de conteúdo. O site é pré-renderizado (sem nonce), por
@@ -68,6 +70,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/:path*', headers: securityHeaders },
       { source: '/admin/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      // Endereço temporário (*.vercel.app): nada é indexado até o domínio definitivo.
+      ...(noindexEverywhere ? [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }] : []),
     ];
   },
   // Redirecionamentos permanentes (308) das URLs do site anterior.

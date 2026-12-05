@@ -45,11 +45,15 @@ Siga `docs/content-migration.md` para importar artigos, termos, imagens, links e
    | `NEXT_PUBLIC_SITE_URL` | URL pública final, sem barra no fim |
 
    **Não** cadastrar `SUPABASE_SERVICE_ROLE_KEY` na Vercel: o app não usa.
+
+   Situação em 5/12/2026: projeto `maxima-contabilidade-ms` criado na Vercel, ligado ao `main` do GitHub (cada push
+   publica), com as três variáveis acima e `NEXT_PUBLIC_SITE_URL=https://maxima-contabilidade-ms.vercel.app`.
 3. Deploy. Conferir no endereço `*.vercel.app`:
    - páginas públicas, busca do glossário, um artigo e um termo;
-   - `/robots.txt`: nos deploys de Preview da Vercel (`VERCEL_ENV` diferente de `production`) ele bloqueia toda a
-     indexação; em Production libera o site e bloqueia só `/admin` e `/auth`. Enquanto o domínio final não estiver
-     apontado, mantenha a proteção de deploy da Vercel ligada no endereço `*.vercel.app`;
+   - **Indexação**: o Google só é liberado quando as duas condições valem: deploy de Production (`VERCEL_ENV`) **e**
+     `NEXT_PUBLIC_SITE_URL` fora de `*.vercel.app`. Com o endereço temporário, `/robots.txt` bloqueia tudo e todas as
+     páginas enviam `X-Robots-Tag: noindex, nofollow` (`src/lib/site/indexing.ts`). Assim a cópia na Vercel não
+     compete com o site atual da cliente. No domínio final, `/robots.txt` libera o site e bloqueia só `/admin` e `/auth`;
    - login no painel, criar e publicar um rascunho de teste, depois arquivá-lo;
    - redirecionamentos antigos (`/bio`, `/alfabeto/a`, um post antigo na raiz).
 
@@ -59,7 +63,8 @@ Siga `docs/content-migration.md` para importar artigos, termos, imagens, links e
 2. Na Vercel, adicionar o domínio e o `www` (redirecionar `www` para o domínio sem `www`, ou o inverso, conforme
    preferência da cliente).
 3. Ajustar o DNS no provedor atual seguindo as instruções da Vercel (registro A/CNAME). Reduzir o TTL um dia antes.
-4. Atualizar `NEXT_PUBLIC_SITE_URL` e a Site URL do Supabase para o domínio final e fazer novo deploy.
+4. Atualizar `NEXT_PUBLIC_SITE_URL` e a Site URL do Supabase para o domínio final e fazer novo deploy. **É essa
+   troca que libera a indexação**; confira depois que `/robots.txt` não tem mais `Disallow: /`.
 5. Enviar o novo `sitemap.xml` no Google Search Console e acompanhar erros 404 por algumas semanas.
 6. Só desligar a hospedagem antiga depois de alguns dias sem problemas, mantendo uma cópia do site antigo.
 
