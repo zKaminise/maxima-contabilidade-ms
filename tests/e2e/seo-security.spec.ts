@@ -1,0 +1,64 @@
+import { expect, test } from '@playwright/test';
+
+test('robots.txt bloqueia o painel', async ({ request }) => {
+  const res = await request.get('/robots.txt');
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  expect(body).toMatch(/Disallow: \/admin/);
+});
+
+test('sitemap.xml lista as páginas principais', async ({ request }) => {
+  const res = await request.get('/sitemap.xml');
+  expect(res.status()).toBe(200);
+  const body = await res.text();
+  for (const path of ['/sobre', '/glossario', '/blog', '/contato']) expect(body).toContain(path);
+  expect(body).not.toContain('/admin');
+});
+
+test('cabeçalhos de segurança estão presentes', async ({ request }) => {
+  const res = await request.get('/');
+  const h = res.headers();
+  expect(h['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(h['x-content-type-options']).toBe('nosniff');
+  expect(h['x-frame-options']).toBe('DENY');
+  expect(h['referrer-policy']).toBe('strict-origin-when-cross-origin');
+  expect(h['x-powered-by']).toBeUndefined();
+});
+
+test('painel exige login e não é indexado', async ({ request }) => {
+  const res = await request.get('/admin/blog', { maxRedirects: 0 });
+  expect([302, 303, 307]).toContain(res.status());
+  expect(res.headers()['location']).toContain('/admin/login');
+  const login = await request.get('/admin/login');
+  expect(login.headers()['x-robots-tag']).toContain('noindex');
+});
+
+test('não existe página de cadastro público', async ({ request }) => {
+  for (const path of ['/admin/cadastro', '/signup', '/admin/signup', '/register']) {
+    const res = await request.get(path, { maxRedirects: 0 });
+    expect([307, 404], path).toContain(res.status());
+  }
+});
+
+test('redirecionamentos permanentes das URLs antigas', async ({ request }) => {
+  const cases: [string, RegExp][] = [
+    ['/home', /\/$/],
+    ['/bio', /\/sobre$/],
+    ['/pagina-de-glossario', /\/glossario$/],
+    ['/alfabeto/a', /\/glossario\?letra=a$/],
+    ['/crcs-estaduais', /\/links-uteis#conselhos$/],
+    ['/reforma-tributaria-voce-esta-preparado-saiba-como-se-adequar', /\/blog\/reforma-tributaria-voce-esta-preparado-saiba-como-se-adequar$/],
+  ];
+  for (const [from, to] of cases) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(308);
+    expect(res.headers()['location'], from).toMatch(to);
+  }
+});
+
+test('página inicial tem JSON-LD da organização', async ({ page }) => {
+  await page.goto('/');
+  const json = await page.locator('script[type="application/ld+json"]').allTextContents();
+  const parsed = json.map((j) => JSON.parse(j));
+  expect(parsed.some((d) => d['@type'] === 'AccountingService')).toBe(true);
+});

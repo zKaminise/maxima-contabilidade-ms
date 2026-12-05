@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest';
+import { buildToc, countWords, docToPlainText, readingMinutes, summarize } from '@/lib/content/analysis';
+import type { Doc } from '@/lib/content/types';
+
+const doc: Doc = {
+  type: 'doc',
+  content: [
+    { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'Quem precisa declarar' }] },
+    { type: 'paragraph', content: [{ type: 'text', text: 'Pessoas com rendimentos tributáveis.' }] },
+    { type: 'heading', attrs: { level: 3 }, content: [{ type: 'text', text: 'Quem precisa declarar' }] },
+  ],
+};
+
+describe('análise de conteúdo', () => {
+  it('extrai o texto puro', () => {
+    const text = docToPlainText(doc);
+    expect(text).toContain('Quem precisa declarar');
+    expect(text).toContain('Pessoas com rendimentos tributáveis.');
+  });
+  it('conta palavras e calcula o tempo de leitura (mínimo de 1 minuto)', () => {
+    expect(countWords('um dois  três')).toBe(3);
+    expect(readingMinutes('palavra')).toBe(1);
+    expect(readingMinutes('palavra '.repeat(1000))).toBe(5);
+  });
+  it('gera sumário com ids únicos', () => {
+    const toc = buildToc(doc);
+    expect(toc).toHaveLength(2);
+    expect(toc[0].id).not.toBe(toc[1].id);
+    expect(toc.map((t) => t.level)).toEqual([2, 3]);
+  });
+  it('resume sem cortar no meio da palavra', () => {
+    const s = summarize('A contabilidade organiza as finanças da empresa e ajuda a pagar menos impostos dentro da lei.', 40);
+    expect(s.length).toBeLessThanOrEqual(41);
+    expect(s.endsWith('…')).toBe(true);
+  });
+});

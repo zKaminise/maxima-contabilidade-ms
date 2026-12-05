@@ -6,7 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run typecheck && npm run test",
+    "migrate:fetch": "node scripts/migration/01-fetch-legacy.mjs",
+    "migrate:extract": "tsx scripts/migration/02-extract.ts",
+    "migrate:import": "tsx scripts/migration/03-import.ts",
+    "migrate:import:apply": "tsx scripts/migration/03-import.ts --apply"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

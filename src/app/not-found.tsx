@@ -4,7 +4,8 @@ import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { getSiteSettings, whatsappUrl } from '@/lib/site/settings';
 
-export const metadata = { title: 'Página não encontrada', robots: { index: false } };
+// O Next.js já adiciona <meta name="robots" content="noindex"> às respostas 404.
+export const metadata = { title: 'Página não encontrada' };
 
 export default async function NotFound() {
   const settings = await getSiteSettings();
