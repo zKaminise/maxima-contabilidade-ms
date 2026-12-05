@@ -9,9 +9,9 @@ Execução em 5/12/2026, Windows 11, Node.js 22, Chrome instalado (Playwright `c
 | Lint (ESLint + regras do React Compiler) | `npm run lint` | 0 erros, 0 avisos |
 | Tipos (TypeScript estrito) | `npm run typecheck` | 0 erros |
 | Testes unitários (Vitest) | `npm run test` | 41 de 41 passaram (6 arquivos) |
-| Build de produção | `npm run build` | Sucesso; 40 rotas geradas |
-| Testes de ponta a ponta (Playwright, desktop + celular) | `npm run test:e2e` | 56 passaram, 4 ignorados (fluxos logados, sem usuário de teste) |
-| Acessibilidade automática (axe, WCAG 2.0/2.1/2.2 A e AA) | dentro do E2E | 0 violações nas 14 páginas públicas, nas duas larguras |
+| Build de produção | `npm run build` | Sucesso; 1.287 páginas geradas (com o conteúdo importado) |
+| Testes de ponta a ponta (Playwright, desktop + celular) | `npm run test:e2e` | 66 passaram, 4 ignorados (2 do fluxo logado, sem usuário de teste; 2 testes só de celular, que não rodam no desktop) |
+| Acessibilidade automática (axe, WCAG 2.0/2.1/2.2 A e AA) | dentro do E2E | 0 violações nas 14 páginas públicas, numa página de artigo e numa de termo, nas duas larguras |
 
 ## Testes unitários
 
@@ -43,8 +43,14 @@ Execução em 5/12/2026, Windows 11, Node.js 22, Chrome instalado (Playwright `c
   `/crcs-estaduais`, post antigo na raiz).
 - JSON-LD `AccountingService` na página inicial.
 
+`tests/e2e/content.spec.ts` (com o conteúdo importado; ignorado se o banco estiver vazio)
+- Página de termo: um H1, `canonical` próprio, JSON-LD `DefinedTerm`, axe sem violações.
+- Página de artigo: um H1, `canonical` próprio, JSON-LD `BlogPosting`, axe sem violações.
+- Busca do glossário encontra termos; `sitemap.xml` lista artigos e termos.
+
 `tests/e2e/admin.spec.ts`
 - Tela de login em português, sem link de cadastro; login inválido mostra erro genérico.
+- O destino pós-login (`next`) vai junto com o formulário.
 - **Ignorado nesta execução**: criar, salvar e arquivar um artigo. Exige `E2E_ADMIN_EMAIL` e `E2E_ADMIN_PASSWORD` de
   um usuário de teste em um projeto Supabase de testes. Por regra do projeto, nenhuma conta com senha foi criada
   automaticamente.
@@ -52,6 +58,9 @@ Execução em 5/12/2026, Windows 11, Node.js 22, Chrome instalado (Playwright `c
 ## Correções feitas a partir dos testes
 
 - Meta `robots` duplicada na página 404 (o Next.js já adiciona `noindex`): removida a declaração própria.
+- **Login apagava o que foi digitado**: a tela mostrava um formulário provisório e o trocava por outro quando os
+  parâmetros da URL chegavam. Quem começava a digitar cedo (comum no celular) perdia o e-mail e a senha. Agora o
+  formulário é um só; o aviso de link expirado e o destino `next` são lidos à parte.
 - Regras do React Compiler no editor: leitura de `ref` durante a renderização, `setState` dentro de efeitos e chamada
   recursiva do salvamento automático foram reescritas.
 
@@ -60,8 +69,6 @@ Execução em 5/12/2026, Windows 11, Node.js 22, Chrome instalado (Playwright `c
 - **Painel com usuário real**: o código compila, tipa e passa no lint, e as rotas redirecionam para o login, mas o uso
   completo (salvamento automático, conflito de versão, agendamento, restauração, envio de imagens) precisa ser testado
   manualmente depois de criar o primeiro administrador. Roteiro sugerido abaixo.
-- **Páginas de artigo e termo com conteúdo**: o banco ainda não tem o conteúdo importado; as listas aparecem vazias.
-  Rodar o E2E de novo depois da importação.
 - **Leitores de tela**: o axe cobre regras automáticas; recomenda-se um teste manual com NVDA (Windows) ou VoiceOver
   (iPhone) nas páginas de termo e no editor.
 - **Lighthouse/Core Web Vitals em produção**: medir no domínio da Vercel após o deploy.

@@ -14,15 +14,17 @@ Atualizado em 5/12/2026.
   versões com restauração, conflito de edição, revisão técnica, mídia, categorias, links úteis, configurações, perguntas
   frequentes, usuários e conta.
 - **Banco** Supabase com RLS, grants por coluna, funções editoriais transacionais e seed base.
-- **Migração**: scripts de coleta, extração e importação idempotente; simulação sem erros.
-- **Qualidade**: lint, tipos e 41 testes unitários; 56 testes E2E com axe sem violações; build de produção.
+- **Conteúdo importado** em 5/12/2026: 7 artigos, 1.242 termos publicados e 6 em rascunho, 346 links, 7 imagens e
+  6 redirecionamentos, conferidos no banco. O script é idempotente (segunda execução não gravou nada).
+- **Qualidade**: lint, tipos e 41 testes unitários; 66 testes E2E com axe sem violações (inclui páginas de artigo e
+  de termo); build de produção com 1.287 páginas.
 - **Documentação** completa em `docs/`.
 
 ## Pendente (depende da equipe ou da cliente)
 
 | Item | Responsável | Como |
 | --- | --- | --- |
-| Importar o conteúdo (7 artigos, 1.248 termos, 346 links) | Equipe técnica | Colocar `SUPABASE_SERVICE_ROLE_KEY` em `.env.local` e rodar `npm run migrate:import:apply` (`docs/content-migration.md`) |
+| Revogar a chave secreta usada na importação e tirá-la do `.env.local` | Equipe técnica | Supabase › Project Settings › API Keys |
 | Criar o primeiro administrador | Equipe técnica | Convite no Supabase + `bootstrap_first_admin` (`docs/deployment.md`) |
 | Configurar Auth no Supabase hospedado (cadastro desligado, URLs, modelos de e-mail, senha mínima) | Equipe técnica | `docs/deployment.md`, passo 1 |
 | Testar o painel com usuário real | Equipe técnica | Roteiro em `docs/testing-report.md` |
@@ -42,8 +44,7 @@ Atualizado em 5/12/2026.
 
 ## Próximos passos sugeridos
 
-1. Importar o conteúdo e rodar o E2E de novo com as páginas cheias.
-2. Testar o painel com o primeiro administrador.
-3. Deploy em Preview na Vercel e validação com a cliente.
-4. Revisão técnica dos termos mais acessados (priorizar pelos dados do Google Search Console do site atual).
-5. Troca de domínio após aprovação.
+1. Testar o painel com o primeiro administrador.
+2. Deploy em Preview na Vercel e validação com a cliente.
+3. Revisão técnica dos termos mais acessados (priorizar pelos dados do Google Search Console do site atual).
+4. Troca de domínio após aprovação.

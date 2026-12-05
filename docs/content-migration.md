@@ -31,7 +31,8 @@ limita as etapas.
    npm run migrate:import:apply
    ```
 4. Confira o relatório `.migration-cache/import-report-apply.json` (seção `verification` com as contagens no banco).
-5. **Remova a chave** do `.env.local` se não for rodar a importação de novo.
+5. **Remova a chave** do `.env.local` e revogue-a no Supabase (Project Settings › API Keys) se não for rodar a
+   importação de novo. Use uma chave secreta criada só para isso: revogá-la não afeta o site nem o painel.
 
 A chave service role é usada só por este script, na máquina de quem roda. Ela nunca vai para a Vercel.
 
@@ -51,8 +52,23 @@ A chave service role é usada só por este script, na máquina de quem roda. Ela
 Simulação de importação: 0 erros de validação; plano de 7 imagens, 7 artigos, 1.248 termos, 346 links e
 6 redirecionamentos.
 
-**Situação atual do banco**: só o conteúdo base (categorias, configurações e perguntas frequentes). A importação
-(etapa 4) aguarda a chave service role ser colocada em `.env.local` pela equipe responsável.
+## Importação realizada (5/12/2026)
+
+Rodada com `npm run migrate:import:apply`, sem erros. Contagens conferidas direto no banco:
+
+| Item | No banco |
+| --- | ---: |
+| Artigos publicados | 7 (todos marcados para revisão) |
+| Termos publicados | 1.242 (248 marcados para revisão) |
+| Termos em rascunho | 6 |
+| Links úteis | 346 (160 links úteis, 159 certidões, 27 conselhos) |
+| Imagens | 7 |
+| Redirecionamentos de termos sem conteúdo | 6 (307) |
+| Slugs de termos duplicados | 0 |
+
+Uma segunda execução logo depois não gravou nada (tudo `skipped`): o script pode ser rodado de novo sem duplicar
+conteúdo. Termos relacionados ficaram vazios, porque o site anterior não tinha essa ligação; podem ser
+preenchidos no painel.
 
 ## Regras aplicadas na extração
 
