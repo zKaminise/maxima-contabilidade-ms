@@ -48,6 +48,9 @@ Siga `docs/content-migration.md` para importar artigos, termos, imagens, links e
 
    Situação em 5/12/2026: projeto `maxima-contabilidade-ms` criado na Vercel, ligado ao `main` do GitHub (cada push
    publica), com as três variáveis acima e `NEXT_PUBLIC_SITE_URL=https://maxima-contabilidade-ms.vercel.app`.
+
+   As funções rodam em São Paulo (`gru1`, definido em `vercel.json`), a mesma região do banco Supabase
+   (`sa-east-1`). Em outra região, cada consulta ao banco atravessaria o continente.
 3. Deploy. Conferir no endereço `*.vercel.app`:
    - páginas públicas, busca do glossário, um artigo e um termo;
    - **Indexação**: o Google só é liberado quando as duas condições valem: deploy de Production (`VERCEL_ENV`) **e**
