@@ -21,8 +21,15 @@ test('login inválido mostra mensagem genérica', async ({ page }) => {
   await page.getByLabel(/e-mail/i).fill('ninguem@exemplo.com');
   await page.getByLabel(/senha/i).fill('senha-errada-123');
   await page.getByRole('button', { name: /entrar/i }).click();
-  await expect(page.getByRole('alert')).toBeVisible();
+  // O anunciador de rotas do Next também tem role="alert"; por isso o id.
+  await expect(page.locator('#login-erro')).toBeVisible();
+  await expect(page.locator('#login-erro')).not.toHaveText(/e-mail válido/i);
   await expect(page).toHaveURL(/\/admin\/login/);
+});
+
+test('destino pós-login (next) é enviado junto com o formulário', async ({ page }) => {
+  await page.goto('/admin/login?next=/admin/blog');
+  await expect(page.locator('input[type="hidden"][name="next"][form="login-form"]')).toHaveValue('/admin/blog');
 });
 
 test.describe('com usuário de teste', () => {
