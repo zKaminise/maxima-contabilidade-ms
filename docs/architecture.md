@@ -1,0 +1,100 @@
+# Arquitetura
+
+## Visão geral
+
+```
+Visitante ──► Vercel (Next.js 16) ──► Supabase (Postgres + Storage)
+                 │  páginas públicas: HTML pré-renderizado + cache por tags
+                 │  /admin: renderizado sob demanda, sessão em cookie
+Equipe ─────► /admin ── Server Actions ── RLS com a sessão do usuário
+```
+
+- **Uma única aplicação Next.js** serve o site e o painel. Não há API própria além das Server Actions e da rota
+  `/auth/confirm` (links de convite e recuperação de senha).
+- **Supabase** guarda conteúdo, usuários, mídia e histórico. Todas as tabelas têm RLS. O site público lê com a chave
+  publicável (papel `anon`); o painel escreve com a sessão do usuário logado (papel `authenticated` + função
+  `is_staff()`/`is_admin()`).
+- **A chave service role não é usada pelo app.** Só os scripts locais de migração a usam, a partir de `.env.local`.
+
+## Renderização e cache
+
+O projeto usa `cacheComponents` (Partial Prerendering) e `partialPrefetching`.
+
+| Parte | Estratégia |
+| --- | --- |
+| Páginas institucionais | Estáticas; dados de `site_settings` em cache (`cacheLife('days')`, tag `site-settings`) |
+| Blog e glossário | Consultas com `'use cache'` + `cacheTag` (`articles`, `glossary`, ...) e `cacheLife('hours')` |
+| Busca e filtros (`?busca=`, `?letra=`, `?pagina=`) | Lidos dentro de `<Suspense>`; o resto da página continua pré-renderizado |
+| `/admin/*` | Dinâmico (`export const instant = false`), cabeçalho `Cache-Control: private, no-store` no `proxy.ts` |
+
+**Invalidação**: toda Server Action que grava chama `updateTag()` das tags afetadas. Publicar um artigo atualiza o
+site em segundos. A exceção é o **agendamento**: um conteúdo com `published_at` no futuro aparece quando o cache
+expirar depois desse horário (até 1 hora), porque não há tarefa agendada para invalidar no minuto exato.
+
+**Slugs desconhecidos**: as páginas `/blog/[slug]` e `/glossario/[slug]` são streamadas; um slug inexistente mostra a
+página 404 com `noindex`. O código HTTP pode chegar como 200 nesse streaming ("soft 404"); o `noindex` evita
+indexação. Antes do 404, a página consulta a tabela `redirects` (troca de slug, termos sem conteúdo) e redireciona.
+
+## Fluxo editorial
+
+```
+Novo (rascunho) ──salvar──► rascunho atualizado
+      │
+   publicar ──► publicado ──editar+salvar──► content_drafts (rascunho pendente; o site continua igual)
+      │              │                         │
+      │              │                  "Atualizar publicação" aplica o rascunho
+      │              ├─ despublicar ─► rascunho
+      │              └─ arquivar ─────► arquivado ─► "voltar para rascunho"
+   agendar (publicado com published_at futuro)
+```
+
+- **Rascunho separado do publicado**: conteúdo nunca publicado é editado direto na linha; conteúdo publicado recebe
+  as edições em `content_drafts` até alguém clicar em "Atualizar publicação" (ou descartar).
+- **Concorrência otimista**: cada gravação envia a `version` esperada. Se outra aba ou pessoa salvou antes, o banco
+  responde `40001` e o editor mostra "Conflito de edição" com opção de recarregar. Nada é sobrescrito em silêncio.
+- **Versões**: publicar, atualizar, despublicar, arquivar, restaurar e importar gravam um snapshot completo em
+  `content_revisions` (as 25 mais recentes por conteúdo). Restaurar copia o snapshot para a versão de trabalho, sem
+  publicar.
+- **Salvamento automático** 3 s depois da última alteração, `Ctrl+S` para salvar na hora e aviso ao fechar a aba com
+  alterações não salvas.
+- **Troca de slug** de conteúdo já publicado cria um redirecionamento 308 automático (gatilho `register_slug_redirect`).
+- **Revisão técnica**: campos `last_reviewed_at`, `next_review_at`, `reviewed_by`, `review_notes`, `review_pending`.
+  A tela "Revisões" lista o que está marcado ou vencido. Toda página de artigo e termo mostra a data de publicação,
+  a data da última revisão (quando informada) e um aviso de que regras e prazos mudam.
+- **Exclusão** é lógica (`deleted_at`) e só para administradores; o histórico permanece no banco.
+
+## Conteúdo rico
+
+- O editor (Tiptap 3, só extensões open-source) grava JSON. Antes de gravar, `sanitizeDoc()` aplica uma lista de
+  permissões de nós, marcas e atributos: links só `http(s)`, `mailto`, `tel`, internos e âncoras; imagens só `https` ou
+  caminhos locais; nenhum atributo `style`, `on*` ou HTML bruto.
+- O site renderiza o JSON com `<RichText>` (componentes React), sem `dangerouslySetInnerHTML`. O único HTML injetado é
+  o JSON-LD, com `<`, `>` e `&` escapados.
+- `content_text` (texto puro) alimenta a busca em português (`tsvector` + `unaccent`) e o tempo de leitura.
+
+## Autenticação
+
+- Login por e-mail e senha (Supabase Auth). **Cadastro público desativado** no Supabase; contas são criadas por
+  convite no painel do Supabase e liberadas em `/admin/usuarios`.
+- `proxy.ts` renova a sessão e manda quem não está logado para `/admin/login?next=...`.
+- Cada página do painel chama `requireStaff()`/`requireAdmin()` (que validam a sessão com o servidor de Auth e o
+  perfil ativo). Logado sem papel → `forbidden()` (página 403 própria).
+- Cada Server Action chama `assertStaff()` de novo. O RLS é a última barreira.
+
+## Imagens
+
+Envio no navegador: a imagem é redimensionada (até 1920 px) e convertida para WebP com `canvas`, depois gravada no
+bucket público `media` (limite de 5 MB, só tipos de imagem) e registrada em `media_assets` com texto alternativo
+obrigatório. O site usa `next/image` com AVIF/WebP.
+
+## Decisões e alternativas descartadas
+
+| Decisão | Motivo |
+| --- | --- |
+| JSON do Tiptap em vez de HTML | Permite sanitizar por lista de permissões e renderizar sem HTML bruto |
+| Server Actions em vez de API REST | Menos superfície exposta; validação Zod no servidor; RLS como segunda barreira |
+| Funções Postgres para o fluxo editorial | Versão, rascunho, snapshot e redirecionamento acontecem numa transação só |
+| Sem formulário de contato | Evita guardar dados pessoais (LGPD); o contato é por WhatsApp, telefone e e-mail |
+| Sem analytics nem cookies de terceiros | Nenhum banner de consentimento necessário; pode ser adicionado depois com aprovação |
+| Sem mapa embutido | Evita cookies e scripts de terceiros; o endereço leva ao Google Maps em nova aba |
+| Fotos e marca no repositório | Imagens institucionais raramente mudam e ficam otimizadas no build |

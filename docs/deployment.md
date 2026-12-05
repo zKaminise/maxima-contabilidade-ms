@@ -1,0 +1,70 @@
+# Publicação (Vercel + Supabase)
+
+> Nada aqui altera o site atual. A troca de domínio (DNS) só acontece com aprovação explícita da cliente, depois da
+> validação completa em um endereço de testes. A hospedagem antiga continua no ar até lá.
+
+## 1. Supabase
+
+1. Projeto `maxima-contabilidade-ms` já criado (plano gratuito, `sa-east-1`) com todas as migrações aplicadas.
+2. **Authentication › Sign In / Providers**: desligar "Allow new users to sign up". Manter só e-mail.
+3. **Authentication › URL Configuration**:
+   - Site URL: o domínio final (ex.: `https://maximacontabilidadems.com.br`) ou, antes da troca, o domínio da Vercel.
+   - Redirect URLs: `https://<domínio>/auth/confirm`, `https://<projeto>.vercel.app/auth/confirm` e
+     `http://localhost:3000/auth/confirm`.
+4. **Authentication › Policies/Passwords**: mínimo de 12 caracteres, exigir letras e números.
+5. **Authentication › Email Templates** (Invite user e Reset password): trocar o link por
+   `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type={{ .Type }}&next=/admin/conta`
+   e traduzir o texto para português.
+6. Para envio de e-mail em produção, configurar um SMTP próprio (o SMTP padrão do Supabase tem limite baixo de
+   envios por hora). Decisão e custo ficam com a cliente.
+
+## 2. Primeiro administrador
+
+1. Em **Authentication › Users › Invite user**, convide o e-mail da pessoa responsável.
+2. A pessoa abre o convite, cai em `/admin/conta` e cria a própria senha.
+3. No **SQL Editor**, rode uma única vez:
+   ```sql
+   select public.bootstrap_first_admin('email-da-pessoa@dominio.com.br');
+   ```
+4. Os demais usuários são convidados do mesmo jeito e liberados em `/admin/usuarios` (sem SQL).
+
+## 3. Conteúdo
+
+Siga `docs/content-migration.md` para importar artigos, termos, imagens, links e redirecionamentos (uma vez).
+
+## 4. Vercel
+
+1. Importar o repositório do GitHub (framework detectado: Next.js). Plano Hobby é suficiente para começar; avaliar Pro
+   se a cliente exigir uso comercial formal conforme os termos da Vercel.
+2. Variáveis de ambiente (Production e Preview):
+
+   | Variável | Valor |
+   | --- | --- |
+   | `NEXT_PUBLIC_SUPABASE_URL` | URL do projeto Supabase |
+   | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Chave publicável (`sb_publishable_...`) |
+   | `NEXT_PUBLIC_SITE_URL` | URL pública final, sem barra no fim |
+
+   **Não** cadastrar `SUPABASE_SERVICE_ROLE_KEY` na Vercel: o app não usa.
+3. Deploy. Conferir no endereço `*.vercel.app`:
+   - páginas públicas, busca do glossário, um artigo e um termo;
+   - `/robots.txt`: nos deploys de Preview da Vercel (`VERCEL_ENV` diferente de `production`) ele bloqueia toda a
+     indexação; em Production libera o site e bloqueia só `/admin` e `/auth`. Enquanto o domínio final não estiver
+     apontado, mantenha a proteção de deploy da Vercel ligada no endereço `*.vercel.app`;
+   - login no painel, criar e publicar um rascunho de teste, depois arquivá-lo;
+   - redirecionamentos antigos (`/bio`, `/alfabeto/a`, um post antigo na raiz).
+
+## 5. Troca de domínio (somente com aprovação)
+
+1. Validação da cliente concluída (`docs/client-validation.md`).
+2. Na Vercel, adicionar o domínio e o `www` (redirecionar `www` para o domínio sem `www`, ou o inverso, conforme
+   preferência da cliente).
+3. Ajustar o DNS no provedor atual seguindo as instruções da Vercel (registro A/CNAME). Reduzir o TTL um dia antes.
+4. Atualizar `NEXT_PUBLIC_SITE_URL` e a Site URL do Supabase para o domínio final e fazer novo deploy.
+5. Enviar o novo `sitemap.xml` no Google Search Console e acompanhar erros 404 por algumas semanas.
+6. Só desligar a hospedagem antiga depois de alguns dias sem problemas, mantendo uma cópia do site antigo.
+
+## Reversão
+
+- Código: na Vercel, "Promote to Production" de um deploy anterior.
+- DNS: voltar os registros anteriores (por isso a hospedagem antiga não é desligada de imediato).
+- Conteúdo: ver `docs/backup-and-restore.md`.
