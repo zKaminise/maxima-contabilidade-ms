@@ -73,6 +73,15 @@ export function buildToc(doc: Doc): TocEntry[] {
 export function summarize(text: string, max = 160): string {
   const clean = text.replace(/\s+/g, ' ').trim();
   if (clean.length <= max) return clean;
+  // Prefere terminar numa frase completa (ponto seguido de espaço e maiúscula), desde que
+  // sobre pelo menos 35% do espaço: resumos lidos pelo Google e por assistentes de IA
+  // ficam melhores sem reticências no meio da ideia.
+  let sentenceEnd = -1;
+  for (const m of clean.matchAll(/[.!?](?=\s+[A-ZÀ-Ý"“(])/g)) {
+    if (m.index + 1 > max) break;
+    sentenceEnd = m.index + 1;
+  }
+  if (sentenceEnd >= max * 0.35) return clean.slice(0, sentenceEnd);
   const cut = clean.slice(0, max - 1);
   const lastSpace = cut.lastIndexOf(' ');
   return `${cut.slice(0, lastSpace > max * 0.6 ? lastSpace : cut.length).replace(/[,;:.\s]+$/, '')}…`;

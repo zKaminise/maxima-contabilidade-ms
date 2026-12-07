@@ -15,6 +15,7 @@ import { getArticle, getArticleSlugs, getRelatedArticles } from '@/lib/data/cont
 import { findRedirect } from '@/lib/data/redirects';
 import { SITE_NAME, absoluteUrl, pageMetadata } from '@/lib/site/seo';
 import { getSiteSettings } from '@/lib/site/settings';
+import { summarize } from '@/lib/content/analysis';
 
 export async function generateStaticParams() {
   const slugs = await getArticleSlugs();
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>) {
   if (!article) return { title: 'Artigo não encontrado', robots: { index: false } };
   return pageMetadata({
     title: article.seo_title || article.title,
-    description: article.seo_description || article.excerpt,
+    description: summarize(article.seo_description || article.excerpt, 160),
     path: `/blog/${article.slug}`,
     image: article.cover?.public_url,
     type: 'article',

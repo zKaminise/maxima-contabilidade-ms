@@ -180,7 +180,8 @@ async function main() {
       if (existsSync(pageFile)) {
         const $p = cheerio.load(await readFile(pageFile, 'utf8'));
         seoDescription = $p('meta[name="description"]').attr('content')?.trim() || null;
-        seoTitle = $p('title').text().replace(/\s*-\s*Máxima Contabilidade MS\s*$/, '').trim() || null;
+        // O <title> antigo vinha do Yoast ("Título - Máxima Contabilidade MS"), às vezes já cortado.
+        seoTitle = $p('title').text().replace(/\s*[-–|]\s*M[aá]xim[a-z]*(\s.*)?$/i, '').replace(/\s*[-–|]\s*$/, '').trim() || null;
       }
       // Muitos artigos trazem um documento HTML inteiro colado; o <meta description>
       // interno é a melhor fonte de resumo escrita pela própria cliente.
@@ -191,7 +192,9 @@ async function main() {
       const cover = post.featured_media ? registerMedia(post.featured_media) : null;
       const flags = reviewFlags(text, title);
       if (flags.length) report.review_flagged.articles++;
-      const excerpt = summarize(innerDesc || seoDescription || text, 300);
+      // A descrição do Yoast às vezes vinha cortada no meio da frase; nesse caso usa o texto.
+      const completeSeoDescription = seoDescription && /[.!?]$/.test(seoDescription) ? seoDescription : null;
+      const excerpt = summarize(innerDesc || completeSeoDescription || text, 300);
       articles.push({
         legacy_id: post.id,
         title,
@@ -210,8 +213,9 @@ async function main() {
         cover_alt: cover?.alt || title,
         original_published_at: new Date(post.date_gmt + 'Z').toISOString(),
         published_at: new Date(post.date_gmt + 'Z').toISOString(),
-        seo_title: seoTitle && seoTitle !== title ? seoTitle.slice(0, 70) : null,
-        seo_description: seoDescription ? summarize(seoDescription, 165) : null,
+        // Só guarda um título de SEO próprio se não for o título do artigo (inteiro ou cortado).
+        seo_title: seoTitle && !title.startsWith(seoTitle) ? seoTitle : null,
+        seo_description: completeSeoDescription ? summarize(completeSeoDescription, 160) : null,
         original_url: url,
         review_pending: flags.length > 0,
         review_notes: flags.length ? `Migrado do site anterior. Verificar atualidade: ${flags.join('; ')}.` : null,

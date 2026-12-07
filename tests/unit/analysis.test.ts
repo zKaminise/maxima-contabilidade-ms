@@ -33,4 +33,14 @@ describe('análise de conteúdo', () => {
     expect(s.length).toBeLessThanOrEqual(41);
     expect(s.endsWith('…')).toBe(true);
   });
+  it('prefere terminar numa frase completa', () => {
+    const text =
+      'O Simples Nacional é um regime tributário para micro e pequenas empresas. Ele unifica vários impostos em uma única guia, o que reduz a burocracia do empreendedor.';
+    expect(summarize(text, 120)).toBe('O Simples Nacional é um regime tributário para micro e pequenas empresas.');
+  });
+  it('não corta em abreviação seguida de número nem em frase curta demais', () => {
+    const text = 'Segundo a regra prevista no art. 5 da lei, a empresa deve manter os livros contábeis organizados por cinco anos.';
+    expect(summarize(text, 60).endsWith('…')).toBe(true);
+    expect(summarize('Sim. ' + 'a'.repeat(10) + ' palavra '.repeat(30), 160).endsWith('…')).toBe(true);
+  });
 });

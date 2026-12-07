@@ -11,6 +11,7 @@ import { getRelatedTerms, getTerm, getTermSlugs } from '@/lib/data/content';
 import { findRedirect } from '@/lib/data/redirects';
 import { absoluteUrl, pageMetadata } from '@/lib/site/seo';
 import { getSiteSettings } from '@/lib/site/settings';
+import { summarize } from '@/lib/content/analysis';
 
 export async function generateStaticParams() {
   const slugs = await getTermSlugs();
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<'/glossario/[slug]'
   if (!term) return { title: 'Termo não encontrado', robots: { index: false } };
   return pageMetadata({
     title: term.seo_title || term.title,
-    description: term.seo_description || term.short_definition,
+    description: summarize(term.seo_description || term.short_definition, 160),
     path: `/glossario/${term.slug}`,
     type: 'article',
     publishedTime: term.published_at,
