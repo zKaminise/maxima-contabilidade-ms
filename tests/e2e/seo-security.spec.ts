@@ -62,3 +62,32 @@ test('página inicial tem JSON-LD da organização', async ({ page }) => {
   const parsed = json.map((j) => JSON.parse(j));
   expect(parsed.some((d) => d['@type'] === 'AccountingService')).toBe(true);
 });
+
+test('JSON-LD traz serviços, área atendida e a busca do site', async ({ page }) => {
+  await page.goto('/');
+  const parsed = (await page.locator('script[type="application/ld+json"]').allTextContents()).map((j) => JSON.parse(j));
+  const org = parsed.find((d) => d['@type'] === 'AccountingService');
+  expect(org.description).toMatch(/Campo Grande/);
+  expect(org.hasOfferCatalog.itemListElement.length).toBeGreaterThan(3);
+  expect(org.areaServed.map((a: { name: string }) => a.name)).toContain('Mato Grosso do Sul');
+  const site = parsed.find((d) => d['@type'] === 'WebSite');
+  expect(site.potentialAction.target.urlTemplate).toContain('/glossario?busca=');
+});
+
+test('/llms.txt resume a empresa em Markdown para assistentes de IA', async ({ request }) => {
+  const res = await request.get('/llms.txt');
+  expect(res.status()).toBe(200);
+  expect(res.headers()['content-type']).toContain('text/markdown');
+  const body = await res.text();
+  expect(body).toMatch(/^# Máxima Contabilidade MS/);
+  expect(body).toContain('CNPJ');
+  expect(body).toContain('## Serviços');
+});
+
+test('ícones, manifesto e imagem de compartilhamento existem', async ({ request, page }) => {
+  for (const path of ['/favicon.ico', '/manifest.webmanifest', '/icons/icon-192.png', '/images/og/maxima-og.jpg']) {
+    expect((await request.get(path)).status(), path).toBe(200);
+  }
+  await page.goto('/');
+  await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', /maxima-og\.jpg$/);
+});

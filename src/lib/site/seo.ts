@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { env } from '@/lib/env';
+import { SERVICES, SPECIALTIES } from '@/lib/site/content';
 import type { SiteSettings } from '@/lib/site/settings';
 
 export const SITE_NAME = 'Máxima Contabilidade MS';
@@ -21,7 +22,9 @@ export function pageMetadata(input: {
   /** Usa o título sem o sufixo " | Máxima Contabilidade MS". */
   absoluteTitle?: boolean;
 }): Metadata {
-  const images = input.image ? [{ url: input.image }] : [{ url: '/images/equipe/equipe-logo.webp', width: 1600, height: 900 }];
+  const images = input.image
+    ? [{ url: input.image }]
+    : [{ url: '/images/og/maxima-og.jpg', width: 1200, height: 630, alt: 'Máxima Assessoria Contábil, escritório de contabilidade em Campo Grande (MS)' }];
   return {
     title: input.absoluteTitle ? { absolute: input.title } : input.title,
     description: input.description,
@@ -39,8 +42,13 @@ export function pageMetadata(input: {
         ? { publishedTime: input.publishedTime ?? undefined, modifiedTime: input.modifiedTime ?? undefined }
         : {}),
     },
-    twitter: { card: 'summary_large_image', title: input.title, description: input.description },
+    twitter: { card: 'summary_large_image', title: input.title, description: input.description, images: images.map((i) => i.url) },
   };
+}
+
+/** Frase que descreve a empresa em uma linha: usada no JSON-LD e no /llms.txt. */
+export function companySummary(s: SiteSettings) {
+  return `${s.company.trade_name} é um escritório de contabilidade em ${s.address.city} (${s.address.state}), fundado em ${s.company.founded_at.slice(0, 4)}, que atende todo o Mato Grosso do Sul. Cuida de abertura de empresas, impostos, planejamento tributário, folha de pagamento e Imposto de Renda, com especialidade em profissionais da saúde, produtores rurais, terceiro setor e micro e pequenas empresas.`;
 }
 
 export function organizationJsonLd(s: SiteSettings) {
@@ -50,17 +58,18 @@ export function organizationJsonLd(s: SiteSettings) {
     '@id': absoluteUrl('/#organizacao'),
     name: s.company.brand_name,
     alternateName: s.company.trade_name,
+    description: companySummary(s),
     legalName: s.company.legal_name,
     taxID: s.company.cnpj,
     foundingDate: s.company.founded_at,
     url: absoluteUrl('/'),
     logo: absoluteUrl('/images/marca/logo-vertical.png'),
-    image: absoluteUrl('/images/equipe/equipe-logo.webp'),
+    image: absoluteUrl('/images/og/maxima-og.jpg'),
     telephone: s.contact.phone_e164,
     email: s.contact.email,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: s.address.street,
+      streetAddress: `${s.address.street} – ${s.address.district}`,
       addressLocality: s.address.city,
       addressRegion: s.address.state,
       postalCode: s.address.postal_code,
@@ -69,7 +78,31 @@ export function organizationJsonLd(s: SiteSettings) {
     ...(s.address.latitude && s.address.longitude
       ? { geo: { '@type': 'GeoCoordinates', latitude: s.address.latitude, longitude: s.address.longitude } }
       : {}),
-    areaServed: { '@type': 'State', name: 'Mato Grosso do Sul' },
+    hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.address.street}, ${s.address.city} - ${s.address.state}`)}`,
+    areaServed: [
+      { '@type': 'City', name: s.address.city },
+      { '@type': 'State', name: 'Mato Grosso do Sul' },
+    ],
+    knowsAbout: [
+      ...SPECIALTIES.map((sp) => sp.name),
+      'Simples Nacional',
+      'Lucro Presumido',
+      'Lucro Real',
+      'Receita Saúde',
+      'Reforma tributária',
+      'eSocial',
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Serviços contábeis',
+      itemListElement: SERVICES.map((service) => ({
+        '@type': 'Offer',
+        itemOffered: { '@type': 'Service', name: service.title, description: service.text, url: absoluteUrl('/servicos') },
+      })),
+    },
+    ...(s.team.length
+      ? { employee: s.team.map((p) => ({ '@type': 'Person', name: p.name, jobTitle: p.role })) }
+      : {}),
     openingHoursSpecification: [
       { '@type': 'OpeningHoursSpecification', dayOfWeek: s.hours.days, opens: s.hours.opens, closes: s.hours.closes },
     ],
@@ -77,6 +110,24 @@ export function organizationJsonLd(s: SiteSettings) {
       { '@type': 'ContactPoint', telephone: `+${s.contact.whatsapp_e164}`, contactType: 'customer service', availableLanguage: 'Portuguese' },
     ],
     sameAs: s.contact.instagram ? [`https://www.instagram.com/${s.contact.instagram}/`] : [],
+  };
+}
+
+/** Dados do site: nome, idioma e a busca do glossário. */
+export function websiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': absoluteUrl('/#site'),
+    name: SITE_NAME,
+    url: absoluteUrl('/'),
+    inLanguage: 'pt-BR',
+    publisher: { '@id': absoluteUrl('/#organizacao') },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: `${absoluteUrl('/glossario')}?busca={busca}` },
+      'query-input': 'required name=busca',
+    },
   };
 }
 

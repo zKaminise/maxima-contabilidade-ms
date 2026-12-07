@@ -20,13 +20,18 @@ const schibsted = Schibsted_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: {
-    default: 'Máxima Contabilidade MS | Escritório de contabilidade em Campo Grande',
+    default: 'Escritório de contabilidade em Campo Grande – MS | Máxima',
     template: '%s | Máxima Contabilidade MS',
   },
   description:
     'Escritório de contabilidade em Campo Grande (MS) especializado em profissionais da saúde, produtores rurais, terceiro setor e micro e pequenas empresas.',
   applicationName: 'Máxima Contabilidade MS',
   formatDetection: { telephone: false, email: false, address: false },
+  // Sinais de localização para buscadores locais (Campo Grande, MS).
+  other: {
+    'geo.region': 'BR-MS',
+    'geo.placename': 'Campo Grande',
+  },
   openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Máxima Contabilidade MS' },
 };
 
