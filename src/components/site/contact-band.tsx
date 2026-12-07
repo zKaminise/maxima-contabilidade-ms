@@ -1,5 +1,5 @@
 import { MessageCircle, Phone } from 'lucide-react';
-import { type SiteSettings, whatsappUrl } from '@/lib/site/settings';
+import { type SiteSettings, whatsappTextUrl, whatsappUrl } from '@/lib/site/settings';
 
 /** Faixa de contato no fim das páginas: a ação principal do site. */
 export function ContactBand({
@@ -13,9 +13,7 @@ export function ContactBand({
   text?: string;
   message?: string;
 }) {
-  const href = message
-    ? `https://wa.me/${settings.contact.whatsapp_e164}?text=${encodeURIComponent(message)}`
-    : whatsappUrl(settings);
+  const href = message ? whatsappTextUrl(settings, message) : whatsappUrl(settings);
   return (
     <section aria-labelledby="contato-faixa" className="on-navy bg-ink text-on-navy">
       <div className="container-site grid gap-8 py-14 md:grid-cols-12 md:items-end md:py-16">
@@ -24,11 +22,12 @@ export function ContactBand({
           <p className="mt-3 max-w-xl text-on-navy-muted">{text}</p>
         </div>
         <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
-          <a href={href} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
-            <MessageCircle aria-hidden size={18} />
-            Falar no WhatsApp
+          <a href={href} className="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+            <MessageCircle aria-hidden size={20} />
+            Falar com um contador agora
+            <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
           </a>
-          <a href={`tel:${settings.contact.phone_e164}`} className="btn btn-outline">
+          <a href={`tel:${settings.contact.phone_e164}`} className="btn btn-outline btn-lg">
             <Phone aria-hidden size={18} />
             {settings.contact.phone}
           </a>

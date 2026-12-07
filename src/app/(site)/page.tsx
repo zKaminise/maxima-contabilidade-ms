@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Fragment } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { Check, MessageCircle, Phone } from 'lucide-react';
 import { ArticleCard } from '@/components/site/article-card';
 import { ContactBand } from '@/components/site/contact-band';
 import { FaqList } from '@/components/site/faq-list';
@@ -9,14 +8,16 @@ import { formatNumber } from '@/components/site/format';
 import { GlossarySearchForm } from '@/components/site/glossary-search-form';
 import { getFaq, getLatestArticles, getLetterCounts } from '@/lib/data/content';
 import { GLOSSARY_LETTERS } from '@/lib/content/text';
-import { SERVICES, SPECIALTIES } from '@/lib/site/content';
+import { HELP_OPTIONS, SERVICES, SPECIALTIES } from '@/lib/site/content';
 import { pageMetadata } from '@/lib/site/seo';
-import { getSiteSettings, whatsappUrl } from '@/lib/site/settings';
+import { getSiteSettings, whatsappTextUrl, whatsappUrl } from '@/lib/site/settings';
+
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 export const metadata = pageMetadata({
-  title: 'Máxima Contabilidade MS | Escritório de contabilidade em Campo Grande',
+  title: 'Escritório de contabilidade em Campo Grande – MS | Máxima',
   description:
-    'Contabilidade em Campo Grande (MS) para profissionais da saúde, produtores rurais, terceiro setor e micro e pequenas empresas. Atendimento em todo o MS.',
+    'Contabilidade em Campo Grande para abrir empresa, pagar o imposto certo, folha de pagamento e Imposto de Renda. Atendimento em todo o MS desde 2013.',
   path: '/',
   absoluteTitle: true,
 });
@@ -34,49 +35,94 @@ export default async function HomePage() {
   return (
     <>
       {/* Abertura -------------------------------------------------------- */}
-      <section className="container-site grid gap-12 pb-16 pt-12 md:pt-16 lg:grid-cols-12 lg:gap-10 lg:pb-24">
-        <div className="lg:col-span-7 lg:pt-6">
-          <h1 className="text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.04] tracking-[-0.01em]">
-            Contabilidade para quem cuida de{' '}
-            {SPECIALTIES.map((s, i) => (
-              <Fragment key={s.slug}>
-                <Link href={`/especialidades/${s.slug}`} className="link-double whitespace-nowrap">
-                  {s.heroWord}
-                </Link>
-                {i < SPECIALTIES.length - 2 ? ', ' : i === SPECIALTIES.length - 2 ? ' e ' : '.'}
-              </Fragment>
-            ))}
+      <section className="container-site grid gap-10 pb-14 pt-10 md:pt-14 lg:grid-cols-12 lg:items-center lg:gap-12 lg:pb-20">
+        <div className="lg:col-span-7">
+          <h1 className="text-[clamp(2.25rem,5.2vw,4.1rem)] leading-[1.06] tracking-[-0.01em]">
+            Contabilidade em Campo Grande para abrir, organizar e fazer crescer a sua empresa
           </h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-            Somos a Máxima Assessoria Contábil, um escritório em Campo Grande que atende todo o Mato Grosso do Sul
-            desde {foundedYear}. Cuidamos dos impostos, da rotina contábil e das decisões que fazem o seu negócio crescer.
+          <p className="mt-6 max-w-xl text-[1.05rem] leading-relaxed text-muted sm:text-lg">
+            A {settings.company.trade_name} cuida dos impostos, da folha de pagamento, da abertura de empresas e do
+            Imposto de Renda, com atenção especial a profissionais da saúde, produtores rurais, terceiro setor e
+            pequenas empresas.
           </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <a href={whatsappUrl(settings, 'open_company')} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
-              <MessageCircle aria-hidden size={18} />
-              Quero abrir minha empresa
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <a href={whatsappUrl(settings)} className="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
+              <MessageCircle aria-hidden size={20} />
+              Falar com um contador agora
+              <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
             </a>
-            <a href={whatsappUrl(settings, 'change_accountant')} className="btn btn-outline" target="_blank" rel="noopener noreferrer">
-              Quero mudar de contador
+            <a href={`tel:${settings.contact.phone_e164}`} className="btn btn-outline btn-lg">
+              <Phone aria-hidden size={19} />
+              Ligar para {settings.contact.phone}
             </a>
           </div>
+          <p className="mt-3 text-sm text-muted">Atendimento de {lowerFirst(settings.hours.label)}.</p>
+          <ul className="mt-8 grid gap-2.5 border-t border-line pt-6 text-[0.98rem] text-ink">
+            <li className="flex gap-2.5">
+              <Check aria-hidden size={20} className="mt-0.5 shrink-0 text-gold-text" />
+              Escritório em Campo Grande desde {foundedYear}
+            </li>
+            <li className="flex gap-2.5">
+              <Check aria-hidden size={20} className="mt-0.5 shrink-0 text-gold-text" />
+              {settings.address.service_area}
+            </li>
+            <li className="flex gap-2.5">
+              <Check aria-hidden size={20} className="mt-0.5 shrink-0 text-gold-text" />
+              Equipe separada por área: contábil, fiscal e departamento pessoal
+            </li>
+          </ul>
         </div>
 
-        <figure className="relative lg:col-span-5">
-          <div aria-hidden className="absolute -right-[var(--gutter)] -top-6 bottom-10 left-10 bg-lilac lg:left-14" />
+        <figure className="lg:col-span-5">
           <Image
             src="/images/equipe/equipe-escritorio.webp"
             alt="Equipe da Máxima Assessoria Contábil reunida no escritório, todos com a camisa lilás da empresa"
             width={1100}
             height={1375}
             priority
-            sizes="(min-width: 1024px) 34vw, 100vw"
-            className="relative aspect-[4/5] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
+            sizes="(min-width: 1024px) 38vw, 100vw"
+            className="aspect-[5/4] w-full object-cover lg:aspect-[4/5]"
           />
-          <figcaption className="relative mt-3 text-sm text-muted">
+          <figcaption className="mt-3 text-sm text-muted">
             Equipe da Máxima no escritório da {settings.address.district}, em Campo Grande.
           </figcaption>
         </figure>
+      </section>
+
+      {/* Atalhos para o WhatsApp ----------------------------------------- */}
+      <section aria-labelledby="ajuda" className="border-t border-line">
+        <div className="container-site py-14 md:py-16">
+          <div className="grid gap-3 md:grid-cols-12 md:items-end">
+            <h2 id="ajuda" className="text-[clamp(1.9rem,3.5vw,2.75rem)] md:col-span-6">Do que você precisa?</h2>
+            <p className="max-w-lg text-muted md:col-span-6 md:col-start-7">
+              Escolha uma opção e fale direto com a equipe pelo WhatsApp, com a mensagem já escrita.
+            </p>
+          </div>
+          <ul className="mt-10 grid border-t border-line sm:grid-cols-2 sm:gap-x-6 lg:grid-cols-4 lg:gap-x-5 lg:border-t-0">
+            {HELP_OPTIONS.map((option) => (
+              <li key={option.title} className="border-b border-line lg:border-b-0 lg:border-t-[3px] lg:border-double lg:border-gold">
+                <a
+                  href={
+                    option.settingsMessage
+                      ? whatsappUrl(settings, option.settingsMessage)
+                      : whatsappTextUrl(settings, option.message ?? '')
+                  }
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-full flex-col gap-2 py-6 no-underline transition-colors hover:bg-lilac sm:px-4 lg:px-5"
+                >
+                  <span className="font-serif text-[1.45rem] leading-snug text-ink">{option.title}</span>
+                  <span className="text-[0.98rem] text-muted">{option.text}</span>
+                  <span className="mt-auto inline-flex items-center gap-2 pt-3 text-sm font-semibold text-ink group-hover:link-double">
+                    <MessageCircle aria-hidden size={17} className="text-gold-text" />
+                    Chamar no WhatsApp
+                  </span>
+                  <span className="sr-only"> (abre em nova aba)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* Especialidades ------------------------------------------------- */}

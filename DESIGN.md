@@ -27,8 +27,10 @@ A identidade nasce de três materiais reais da marca:
 3. **O lilás dos uniformes da equipe,** que aparece em todas as fotos reais.
    Ele vira a névoa dos painéis de fundo, para que as fotos e o site conversem.
 
-A ousadia fica em um lugar só: o título da home, em serifa grande, com as quatro
-especialidades sublinhadas. O resto é calmo e disciplinado.
+A ousadia fica em um lugar só: o título da home, em serifa grande, que diz em uma
+frase o que o escritório faz e onde ("Contabilidade em Campo Grande para abrir,
+organizar e fazer crescer a sua empresa"). Quem chega precisa entender isso antes de
+qualquer outra coisa. O resto é calmo e disciplinado.
 
 ## Cores
 
@@ -67,9 +69,14 @@ móvel, diálogos).
 
 - Alinhamento à esquerda. Grade de 12 colunas, com largura máxima de 76rem e
   margens laterais `clamp(1.25rem, 4vw, 3rem)`.
-- **Home:** título à esquerda (7 colunas) e foto real da equipe à direita, com
-  painel lilás deslocado. Especialidades em lista com fios, não em cartões. O
+- **Home:** título à esquerda (7 colunas) e foto real da equipe à direita, sem
+  painel atrás. Logo abaixo, "Do que você precisa?": quatro atalhos que abrem o
+  WhatsApp com a mensagem já escrita (abrir empresa, trocar de contador, pagar menos
+  imposto, Imposto de Renda). Especialidades em lista com fios, não em cartões. O
   bloco do glossário é marinho, com o alfabeto como elemento visual.
+- **Celular:** botão redondo do WhatsApp fixo no canto inferior direito (o
+  cabeçalho não tem espaço para ele). A partir de 640px ele sai e o botão volta ao
+  cabeçalho.
 - **Artigos e verbetes:** coluna de leitura única; o sumário fica à direita em
   telas largas e recolhido no celular.
 - **Raio:** 4px em campos, 6px em botões, 0 em fotos grandes e painéis. Não use o
@@ -78,11 +85,15 @@ móvel, diálogos).
 ```
 ┌ logo ───── Serviços  Especialidades  Blog  Glossário  Sobre  Contato  [WhatsApp]
 │
-│ Contabilidade para quem cuida          ┌──────────────┐
-│ de pacientes, de lavouras, de causas   │  foto real   │▒ lilás
-│ e do próprio negócio.                  │  da equipe   │▒
-│ Campo Grande (MS), desde 2013.         └──────────────┘
-│ [Quero abrir minha empresa] [Quero mudar de contador]
+│ Contabilidade em Campo Grande          ┌──────────────┐
+│ para abrir, organizar e fazer          │  foto real   │
+│ crescer a sua empresa                  │  da equipe   │
+│ O que fazemos e para quem.             │              │
+│ [Falar com um contador agora] [Ligar]  └──────────────┘
+│ ✓ desde 2013  ✓ todo o MS  ✓ equipe por área
+├──────────────────────────────────────────────────────────
+│ Do que você precisa?
+│ Abrir empresa │ Trocar de contador │ Pagar menos imposto │ Imposto de Renda
 ├──────────────────────────────────────────────────────────
 │ Profissionais da saúde ........ texto ........ ver
 │ Contabilidade rural ........... texto ........ ver
@@ -104,6 +115,8 @@ móvel, diálogos).
 ## Texto
 
 Português do Brasil, direto, em segunda pessoa ("você"). Botões dizem o que
-acontece ("Falar no WhatsApp", "Salvar rascunho", "Publicar"). Não invente
+acontece ("Falar com um contador agora", "Pedir um orçamento pelo WhatsApp",
+"Salvar rascunho", "Publicar"). O botão principal do site é sempre o mesmo:
+"Falar com um contador agora" (`WhatsappButton`). Não invente
 números, clientes, depoimentos ou selos: o site só mostra dados confirmados
 (veja `docs/client-validation.md`).

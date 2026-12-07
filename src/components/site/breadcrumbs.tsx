@@ -17,7 +17,7 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
                   <span aria-current="page" className="line-clamp-1">{item.name}</span>
                 ) : (
                   <>
-                    <Link href={item.path} className="hover:text-ink hover:underline">{item.name}</Link>
+                    <Link href={item.path} className="inline-flex min-h-6 items-center hover:text-ink hover:underline">{item.name}</Link>
                     <ChevronRight aria-hidden size={14} className="text-line-strong" />
                   </>
                 )}

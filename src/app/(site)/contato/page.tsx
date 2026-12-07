@@ -1,5 +1,6 @@
 import { AtSign, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { PageHeader } from '@/components/site/page-header';
+import { WhatsappButton } from '@/components/site/whatsapp-button';
 import { pageMetadata } from '@/lib/site/seo';
 import { fullAddress, getSiteSettings, mapsUrl, whatsappUrl } from '@/lib/site/settings';
 
@@ -27,10 +28,7 @@ export default async function ContactPage() {
         intro="O jeito mais rápido é o WhatsApp. Conte o que você precisa e a equipe responde em horário comercial."
         breadcrumbs={[{ name: 'Contato', path: '/contato' }]}
       >
-        <a href={whatsappUrl(settings)} className="btn btn-primary mt-8" target="_blank" rel="noopener noreferrer">
-          <MessageCircle aria-hidden size={18} />
-          Falar no WhatsApp
-        </a>
+        <WhatsappButton href={whatsappUrl(settings)} className="mt-8" />
       </PageHeader>
 
       <div className="container-site grid gap-14 py-16 md:py-20 lg:grid-cols-12">
@@ -45,8 +43,20 @@ export default async function ContactPage() {
                   className="group flex min-h-16 items-center gap-4 py-4"
                 >
                   <c.icon aria-hidden size={22} className="shrink-0 text-gold-text" />
-                  <span className="w-24 shrink-0 text-sm text-muted">{c.label}</span>
-                  <span className="break-all font-serif text-xl text-ink group-hover:link-double">{c.value}</span>
+                  <span className="flex min-w-0 flex-col sm:flex-row sm:items-center sm:gap-4">
+                  <span className="text-sm text-muted sm:w-24 sm:shrink-0">{c.label}</span>
+                  <span className="min-w-0 font-serif text-xl text-ink [overflow-wrap:anywhere] group-hover:link-double">
+                    {/* E-mail quebra depois do @, não no meio do nome. */}
+                    {c.value.includes('@') && !c.value.startsWith('@') ? (
+                      <>
+                        {c.value.split('@')[0]}
+                        <wbr />@{c.value.split('@')[1]}
+                      </>
+                    ) : (
+                      c.value
+                    )}
+                  </span>
+                  </span>
                 </a>
               </li>
             ))}

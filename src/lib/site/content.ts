@@ -9,8 +9,6 @@
 export type Specialty = {
   slug: 'profissionais-da-saude' | 'contabilidade-rural' | 'terceiro-setor' | 'micro-e-pequenas-empresas';
   name: string;
-  /** Palavra usada no título da home ("quem cuida de …"). */
-  heroWord: string;
   short: string;
   title: string;
   description: string;
@@ -27,7 +25,6 @@ export const SPECIALTIES: Specialty[] = [
   {
     slug: 'profissionais-da-saude',
     name: 'Profissionais da saúde',
-    heroWord: 'pacientes',
     short: 'Médicos, dentistas, fisioterapeutas, psicólogos, clínicas e consultórios.',
     title: 'Contabilidade para profissionais da saúde em Campo Grande',
     description:
@@ -51,7 +48,6 @@ export const SPECIALTIES: Specialty[] = [
   {
     slug: 'contabilidade-rural',
     name: 'Contabilidade rural',
-    heroWord: 'lavouras',
     short: 'Produtores rurais e fazendas, do pequeno ao grande.',
     title: 'Contabilidade rural para produtores e fazendas do MS',
     description:
@@ -74,7 +70,6 @@ export const SPECIALTIES: Specialty[] = [
   {
     slug: 'terceiro-setor',
     name: 'Terceiro setor',
-    heroWord: 'causas',
     short: 'Associações, ONGs e entidades sem fins lucrativos.',
     title: 'Contabilidade para o terceiro setor em Campo Grande',
     description:
@@ -97,7 +92,6 @@ export const SPECIALTIES: Specialty[] = [
   {
     slug: 'micro-e-pequenas-empresas',
     name: 'Micro e pequenas empresas',
-    heroWord: 'do próprio negócio',
     short: 'Abertura, Simples Nacional e a rotina contábil da sua empresa.',
     title: 'Contabilidade para micro e pequenas empresas em Campo Grande',
     description:
@@ -154,6 +148,38 @@ export const SERVICES: { title: string; text: string; items: string[] }[] = [
     title: 'Consultoria contábil estratégica',
     text: 'Leitura dos números da empresa para apoiar decisões de crescimento.',
     items: ['Análise de resultados', 'Orientação para decisões', 'Atendimento próximo'],
+  },
+];
+
+/**
+ * Atalhos da home: cada opção abre o WhatsApp com a mensagem já escrita.
+ * `settingsMessage` usa a mensagem editável em /admin/configuracoes; as demais são fixas.
+ */
+export const HELP_OPTIONS: {
+  title: string;
+  text: string;
+  settingsMessage?: 'open_company' | 'change_accountant';
+  message?: string;
+}[] = [
+  {
+    title: 'Quero abrir uma empresa',
+    text: 'Do tipo de empresa ao regime tributário e aos registros nos órgãos competentes.',
+    settingsMessage: 'open_company',
+  },
+  {
+    title: 'Quero trocar de contador',
+    text: 'Conte como está a sua contabilidade hoje e veja como a Máxima pode assumir.',
+    settingsMessage: 'change_accountant',
+  },
+  {
+    title: 'Quero pagar menos imposto',
+    text: 'Planejamento tributário para encontrar o regime mais vantajoso, dentro da lei.',
+    message: 'Olá! Vim do site e quero saber se a minha empresa pode pagar menos imposto.',
+  },
+  {
+    title: 'Preciso declarar o Imposto de Renda',
+    text: 'Declaração de pessoa física, inclusive carnê-leão e atividade rural.',
+    message: 'Olá! Vim do site e preciso declarar o meu Imposto de Renda.',
   },
 ];
 

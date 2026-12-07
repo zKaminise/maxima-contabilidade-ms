@@ -79,3 +79,15 @@ test('não há rolagem horizontal na largura do celular', async ({ page, isMobil
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
 });
+
+test('home diz o que o escritório faz e oferece atalhos para o WhatsApp', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('h1')).toHaveText(/Contabilidade em Campo Grande/);
+  const shortcuts = page.locator('section[aria-labelledby="ajuda"] a[href^="https://wa.me/"]');
+  await expect(shortcuts).toHaveCount(4);
+  for (const link of await shortcuts.all()) {
+    await expect(link).toHaveAttribute('target', '_blank');
+    expect(decodeURIComponent((await link.getAttribute('href')) ?? '')).toContain('Vim do site');
+  }
+});
+

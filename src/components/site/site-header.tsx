@@ -108,7 +108,7 @@ export function SiteHeader({ whatsappHref, whatsappLabel }: { whatsappHref: stri
           </ul>
           <a href={whatsappHref} className="btn btn-primary mt-4 w-full sm:hidden" target="_blank" rel="noopener noreferrer">
             <MessageCircle aria-hidden size={18} />
-            Falar no WhatsApp
+            Falar com um contador
           </a>
         </nav>
       </div>

@@ -90,8 +90,8 @@ export function SettingsForm({ settings }: { settings: SiteSettings }) {
         {(v, set) => (
           <div className="space-y-4">
             <Area label="Mensagem padrão" value={v.default} onChange={(x) => set({ ...v, default: x })} rows={2} max={300} />
-            <Area label="Quero mudar de contador" value={v.change_accountant} onChange={(x) => set({ ...v, change_accountant: x })} rows={2} max={300} />
-            <Area label="Quero abrir minha empresa" value={v.open_company} onChange={(x) => set({ ...v, open_company: x })} rows={2} max={300} />
+            <Area label="Quero trocar de contador (home)" value={v.change_accountant} onChange={(x) => set({ ...v, change_accountant: x })} rows={2} max={300} />
+            <Area label="Quero abrir uma empresa (home)" value={v.open_company} onChange={(x) => set({ ...v, open_company: x })} rows={2} max={300} />
           </div>
         )}
       </Section>

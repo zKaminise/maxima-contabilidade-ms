@@ -98,6 +98,11 @@ export async function getSiteSettings(): Promise<SiteSettings> {
 
 export function whatsappUrl(settings: SiteSettings, message: keyof SiteSettings['whatsapp_messages'] = 'default') {
   const text = settings.whatsapp_messages[message] ?? settings.whatsapp_messages.default;
+  return whatsappTextUrl(settings, text);
+}
+
+/** Link do WhatsApp com uma mensagem livre já escrita. */
+export function whatsappTextUrl(settings: SiteSettings, text: string) {
   return `https://wa.me/${settings.contact.whatsapp_e164}?text=${encodeURIComponent(text)}`;
 }
 
