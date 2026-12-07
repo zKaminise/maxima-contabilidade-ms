@@ -1,9 +1,9 @@
-import { MessageCircle } from 'lucide-react';
+import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 
 /** Botão principal do site: abre o WhatsApp com a mensagem já escrita. */
 export function WhatsappButton({
   href,
-  label = 'Falar com um contador agora',
+  label = 'Chamar no WhatsApp',
   className = '',
   size = 'lg',
 }: {
@@ -19,7 +19,7 @@ export function WhatsappButton({
       rel="noopener noreferrer"
       className={`btn btn-primary ${size === 'lg' ? 'btn-lg' : ''} ${className}`.trim()}
     >
-      <MessageCircle aria-hidden size={size === 'lg' ? 20 : 18} />
+      <WhatsappIcon size={size === 'lg' ? 21 : 18} />
       {label}
       <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
     </a>

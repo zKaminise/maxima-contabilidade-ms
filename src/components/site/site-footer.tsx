@@ -82,7 +82,8 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           <p>
             {company.legal_name}, CNPJ {company.cnpj}
           </p>
-          <p>
+          {/* A margem à direita deixa o link fora do botão flutuante do WhatsApp. */}
+          <p className="sm:mr-20">
             <Link className="inline-flex min-h-11 items-center hover:text-on-navy sm:min-h-0" href="/politica-de-privacidade">Política de privacidade</Link>
           </p>
         </div>

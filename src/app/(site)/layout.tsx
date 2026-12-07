@@ -1,7 +1,7 @@
-import { MessageCircle } from 'lucide-react';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { JsonLd } from '@/components/site/json-ld';
+import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/site/seo';
 import { getSiteSettings, whatsappUrl } from '@/lib/site/settings';
 
@@ -15,21 +15,21 @@ export default async function SiteLayout({ children }: LayoutProps<'/'>) {
       >
         Pular para o conteúdo
       </a>
-      <SiteHeader whatsappHref={whatsappUrl(settings)} whatsappLabel="Falar com um contador" />
+      <SiteHeader whatsappHref={whatsappUrl(settings)} whatsappLabel="Chamar no WhatsApp" />
       <main id="conteudo" className="flex-1">
         {children}
       </main>
       <SiteFooter settings={settings} />
-      {/* No celular o cabeçalho não tem espaço para o botão: ele flutua no canto. */}
+      {/* WhatsApp sempre à mão, em qualquer página e tamanho de tela. */}
       <a
         href={whatsappUrl(settings)}
         target="_blank"
         rel="noopener noreferrer"
-        className="btn btn-primary fixed right-4 z-30 size-14 rounded-full p-0 shadow-[0_6px_20px_rgb(27_47_78/0.28)] sm:hidden"
+        className="fixed right-4 z-30 inline-flex size-14 items-center justify-center rounded-full bg-whatsapp text-white shadow-[0_6px_20px_rgb(27_47_78/0.3)] transition-[background-color,transform] duration-150 hover:bg-whatsapp-hover active:translate-y-px sm:right-6 sm:size-15"
         style={{ bottom: 'max(1rem, env(safe-area-inset-bottom))' }}
       >
-        <MessageCircle aria-hidden size={26} />
-        <span className="sr-only">Falar com um contador pelo WhatsApp (abre em nova aba)</span>
+        <WhatsappIcon size={30} />
+        <span className="sr-only">Chamar no WhatsApp (abre em nova aba)</span>
       </a>
       <JsonLd data={organizationJsonLd(settings)} />
       <JsonLd data={websiteJsonLd()} />

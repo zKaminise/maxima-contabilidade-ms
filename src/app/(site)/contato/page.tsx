@@ -1,6 +1,7 @@
-import { AtSign, Clock, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { AtSign, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { PageHeader } from '@/components/site/page-header';
 import { WhatsappButton } from '@/components/site/whatsapp-button';
+import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { pageMetadata } from '@/lib/site/seo';
 import { fullAddress, getSiteSettings, mapsUrl, whatsappUrl } from '@/lib/site/settings';
 
@@ -14,7 +15,7 @@ export default async function ContactPage() {
   const settings = await getSiteSettings();
   const { contact, hours } = settings;
   const channels = [
-    { icon: MessageCircle, label: 'WhatsApp', value: contact.whatsapp, href: whatsappUrl(settings), external: true },
+    { icon: WhatsappIcon, label: 'WhatsApp', value: contact.whatsapp, href: whatsappUrl(settings), external: true },
     { icon: Phone, label: 'Telefone', value: contact.phone, href: `tel:${contact.phone_e164}` },
     { icon: Mail, label: 'E-mail', value: contact.email, href: `mailto:${contact.email}` },
     ...(contact.instagram

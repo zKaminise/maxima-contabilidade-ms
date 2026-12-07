@@ -2,7 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { MessageCircle } from 'lucide-react';
+import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { ArticleCard } from '@/components/site/article-card';
 import { ContactBand } from '@/components/site/contact-band';
 import { FaqList } from '@/components/site/faq-list';
@@ -57,8 +57,9 @@ async function Specialty({ params }: { params: PageProps<'/especialidades/[slug]
           ))}
         </div>
         <a href={whatsappHref} className="btn btn-primary mt-8" target="_blank" rel="noopener noreferrer">
-          <MessageCircle aria-hidden size={18} />
-          Falar com um contador
+          <WhatsappIcon size={18} />
+          Chamar no WhatsApp
+          <span className="sr-only"> (abre em nova aba)</span>
         </a>
       </PageHeader>
 

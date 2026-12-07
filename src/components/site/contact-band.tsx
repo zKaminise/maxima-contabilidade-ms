@@ -1,4 +1,5 @@
-import { MessageCircle, Phone } from 'lucide-react';
+import { Phone } from 'lucide-react';
+import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { type SiteSettings, whatsappTextUrl, whatsappUrl } from '@/lib/site/settings';
 
 /** Faixa de contato no fim das páginas: a ação principal do site. */
@@ -23,9 +24,9 @@ export function ContactBand({
         </div>
         <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
           <a href={href} className="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
-            <MessageCircle aria-hidden size={20} />
-            Falar com um contador agora
-            <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
+            <WhatsappIcon size={21} />
+            Chamar no WhatsApp
+            <span className="sr-only"> (abre em nova aba)</span>
           </a>
           <a href={`tel:${settings.contact.phone_e164}`} className="btn btn-outline btn-lg">
             <Phone aria-hidden size={18} />

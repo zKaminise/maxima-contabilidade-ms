@@ -25,6 +25,9 @@
   --success: #2c6a3f;
   --success-bg: #e9f4ec;
   --warning-bg: #fdf5df;
+  /* Verde do WhatsApp escurecido: o símbolo branco fica com contraste 3:1. */
+  --whatsapp: #1da851;
+  --whatsapp-hover: #168a42;
 
   --gutter: clamp(1.25rem, 4vw, 3rem);
   --max: 76rem;
@@ -53,6 +56,8 @@
   --color-success: var(--success);
   --color-success-bg: var(--success-bg);
   --color-warning-bg: var(--warning-bg);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
 
   --font-serif: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
   --font-sans: var(--font-schibsted), "Segoe UI", system-ui, sans-serif;

@@ -46,6 +46,7 @@ qualquer outra coisa. O resto é calmo e disciplinado.
 | `--text` | `#26303E` | Texto corrido |
 | `--muted` | `#59626F` | Texto secundário (contraste ≥ 6:1 sobre `--paper`) |
 | `--line` | `#DCE1E8` | Fios e bordas |
+| `--whatsapp` | `#1DA851` | Só o botão flutuante do WhatsApp: verde reconhecível, escurecido para o símbolo branco ter contraste 3:1 |
 
 Não use dourado claro para texto sobre fundo claro. Não use gradientes
 decorativos nem sombras como enfeite. Sombras só em elementos que flutuam (menu
@@ -70,13 +71,15 @@ móvel, diálogos).
 - Alinhamento à esquerda. Grade de 12 colunas, com largura máxima de 76rem e
   margens laterais `clamp(1.25rem, 4vw, 3rem)`.
 - **Home:** título à esquerda (7 colunas) e foto real da equipe à direita, sem
-  painel atrás. Logo abaixo, "Do que você precisa?": quatro atalhos que abrem o
+  painel atrás. Três botões: "Chamar no WhatsApp" (dourado, linha inteira) e, abaixo,
+  "Abrir minha empresa" e "Trocar de contador", que abrem o WhatsApp com a mensagem
+  pronta. O telefone fica numa linha de texto ("Prefere ligar?"). Logo abaixo, "Do que você precisa?": quatro atalhos que abrem o
   WhatsApp com a mensagem já escrita (abrir empresa, trocar de contador, pagar menos
   imposto, Imposto de Renda). Especialidades em lista com fios, não em cartões. O
   bloco do glossário é marinho, com o alfabeto como elemento visual.
-- **Celular:** botão redondo do WhatsApp fixo no canto inferior direito (o
-  cabeçalho não tem espaço para ele). A partir de 640px ele sai e o botão volta ao
-  cabeçalho.
+- **WhatsApp flutuante:** botão redondo verde, com o símbolo do WhatsApp, fixo no
+  canto inferior direito em todas as páginas e tamanhos de tela. No rodapé, o link
+  da direita tem margem para não ficar embaixo dele.
 - **Artigos e verbetes:** coluna de leitura única; o sumário fica à direita em
   telas largas e recolhido no celular.
 - **Raio:** 4px em campos, 6px em botões, 0 em fotos grandes e painéis. Não use o
@@ -89,8 +92,10 @@ móvel, diálogos).
 │ para abrir, organizar e fazer          │  foto real   │
 │ crescer a sua empresa                  │  da equipe   │
 │ O que fazemos e para quem.             │              │
-│ [Falar com um contador agora] [Ligar]  └──────────────┘
-│ ✓ desde 2013  ✓ todo o MS  ✓ equipe por área
+│ [      Chamar no WhatsApp       ]      │              │
+│ [Abrir minha empresa] [Trocar de contador]            │
+│ Prefere ligar? (67) ...                └──────────────┘
+│ ✓ desde 2013  ✓ todo o MS  ✓ equipe por área       (◉) ← WhatsApp flutuante
 ├──────────────────────────────────────────────────────────
 │ Do que você precisa?
 │ Abrir empresa │ Trocar de contador │ Pagar menos imposto │ Imposto de Renda
@@ -115,8 +120,9 @@ móvel, diálogos).
 ## Texto
 
 Português do Brasil, direto, em segunda pessoa ("você"). Botões dizem o que
-acontece ("Falar com um contador agora", "Pedir um orçamento pelo WhatsApp",
-"Salvar rascunho", "Publicar"). O botão principal do site é sempre o mesmo:
-"Falar com um contador agora" (`WhatsappButton`). Não invente
+acontece ("Chamar no WhatsApp", "Abrir minha empresa", "Pedir um orçamento pelo
+WhatsApp", "Salvar rascunho", "Publicar"). O botão principal do site é sempre o
+mesmo: "Chamar no WhatsApp" (`WhatsappButton`), com o símbolo do WhatsApp
+(`WhatsappIcon`) para o visitante saber para onde o clique leva. Não invente
 números, clientes, depoimentos ou selos: o site só mostra dados confirmados
 (veja `docs/client-validation.md`).

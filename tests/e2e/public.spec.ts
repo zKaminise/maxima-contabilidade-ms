@@ -80,6 +80,34 @@ test('não há rolagem horizontal na largura do celular', async ({ page, isMobil
   }
 });
 
+test('home tem os botões de WhatsApp: geral, abrir empresa e trocar de contador', async ({ page }) => {
+  await page.goto('/');
+  const hero = page.locator('main section').first();
+  const geral = hero.getByRole('link', { name: /^Chamar no WhatsApp/ });
+  const abrir = hero.getByRole('link', { name: /^Abrir minha empresa/ });
+  const trocar = hero.getByRole('link', { name: /^Trocar de contador/ });
+  for (const link of [geral, abrir, trocar]) {
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+    await expect(link).toHaveAttribute('target', '_blank');
+  }
+  // Os dois específicos chegam com a mensagem pronta das Configurações.
+  await expect(abrir).toHaveAttribute('href', /text=/);
+  await expect(trocar).toHaveAttribute('href', /text=/);
+  await expect(hero.getByRole('link', { name: /3042-3017/ })).toHaveAttribute('href', /^tel:/);
+});
+
+test('botão flutuante do WhatsApp aparece em todas as páginas', async ({ page }) => {
+  for (const path of ['/', '/servicos', '/glossario', '/contato']) {
+    await page.goto(path);
+    // Vem depois do rodapé no HTML; o mesmo nome aparece nos outros botões de WhatsApp.
+    const flutuante = page.getByRole('link', { name: 'Chamar no WhatsApp (abre em nova aba)', exact: true }).last();
+    await expect(flutuante, path).toBeVisible();
+    await expect(flutuante, path).toHaveCSS('position', 'fixed');
+    await expect(flutuante, path).toHaveAttribute('href', /^https:\/\/wa\.me\//);
+  }
+});
+
 test('home diz o que o escritório faz e oferece atalhos para o WhatsApp', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('h1')).toHaveText(/Contabilidade em Campo Grande/);

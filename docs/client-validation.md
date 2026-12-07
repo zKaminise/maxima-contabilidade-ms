@@ -59,6 +59,7 @@ existia no site anterior, o novo site deixa o campo vazio ou usa um texto neutro
 | # | Ponto | Situação |
 | --- | --- | --- |
 | 27 | Título da home: "Contabilidade em Campo Grande para abrir, organizar e fazer crescer a sua empresa" | Escrito para dizer logo o que o escritório faz. Aprovar |
+| 27a | Botões da home: "Chamar no WhatsApp", "Abrir minha empresa" e "Trocar de contador", mais o botão verde do WhatsApp flutuando em todas as páginas | Pedido na revisão. Os dois últimos usam as mensagens prontas editáveis em Configurações |
 | 28 | Atalhos da home ("Quero abrir uma empresa", "Quero trocar de contador", "Quero pagar menos imposto", "Preciso declarar o Imposto de Renda") | Cada um abre o WhatsApp com uma mensagem pronta. Confirmar se querem receber pedidos de Imposto de Renda de pessoa física |
 | 29 | Botão "Pedir um orçamento pelo WhatsApp" na página Serviços | Confirmar que passam orçamento pelo WhatsApp |
 | 30 | "Equipe separada por área: contábil, fiscal e departamento pessoal" | Tirado da descrição de serviços do site anterior. Confirmar |

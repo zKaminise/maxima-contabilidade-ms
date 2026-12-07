@@ -1,11 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Check, MessageCircle, Phone } from 'lucide-react';
+import { ArrowLeftRight, Building2, Check, Phone } from 'lucide-react';
 import { ArticleCard } from '@/components/site/article-card';
 import { ContactBand } from '@/components/site/contact-band';
 import { FaqList } from '@/components/site/faq-list';
 import { formatNumber } from '@/components/site/format';
 import { GlossarySearchForm } from '@/components/site/glossary-search-form';
+import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { getFaq, getLatestArticles, getLetterCounts } from '@/lib/data/content';
 import { GLOSSARY_LETTERS } from '@/lib/content/text';
 import { HELP_OPTIONS, SERVICES, SPECIALTIES } from '@/lib/site/content';
@@ -45,19 +46,51 @@ export default async function HomePage() {
             Imposto de Renda, com atenção especial a profissionais da saúde, produtores rurais, terceiro setor e
             pequenas empresas.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <a href={whatsappUrl(settings)} className="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
-              <MessageCircle aria-hidden size={20} />
-              Falar com um contador agora
+          {/* Uma ação geral e duas com a mensagem já escrita para os pedidos mais comuns. */}
+          <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
+            <a
+              href={whatsappUrl(settings)}
+              className="btn btn-primary btn-lg sm:col-span-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <WhatsappIcon size={21} />
+              Chamar no WhatsApp
+              <span className="sr-only"> (abre em nova aba)</span>
+            </a>
+            <a
+              href={whatsappUrl(settings, 'open_company')}
+              className="btn btn-outline btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Building2 aria-hidden size={19} />
+              Abrir minha empresa
               <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
             </a>
-            <a href={`tel:${settings.contact.phone_e164}`} className="btn btn-outline btn-lg">
-              <Phone aria-hidden size={19} />
-              Ligar para {settings.contact.phone}
+            <a
+              href={whatsappUrl(settings, 'change_accountant')}
+              className="btn btn-outline btn-lg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <ArrowLeftRight aria-hidden size={19} />
+              Trocar de contador
+              <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
             </a>
           </div>
-          <p className="mt-3 text-sm text-muted">Atendimento de {lowerFirst(settings.hours.label)}.</p>
-          <ul className="mt-8 grid gap-2.5 border-t border-line pt-6 text-[0.98rem] text-ink">
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[0.95rem] text-muted">
+            Prefere ligar?
+            <a
+              href={`tel:${settings.contact.phone_e164}`}
+              className="link-double inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink"
+            >
+              <Phone aria-hidden size={15} />
+              {settings.contact.phone}
+            </a>
+          </p>
+          <p className="text-sm text-muted">Atendimento de {lowerFirst(settings.hours.label)}.</p>
+          <ul className="mt-7 grid gap-2.5 border-t border-line pt-6 text-[0.98rem] text-ink">
             <li className="flex gap-2.5">
               <Check aria-hidden size={20} className="mt-0.5 shrink-0 text-gold-text" />
               Escritório em Campo Grande desde {foundedYear}
@@ -114,7 +147,7 @@ export default async function HomePage() {
                   <span className="font-serif text-[1.45rem] leading-snug text-ink">{option.title}</span>
                   <span className="text-[0.98rem] text-muted">{option.text}</span>
                   <span className="mt-auto inline-flex items-center gap-2 pt-3 text-sm font-semibold text-ink group-hover:link-double">
-                    <MessageCircle aria-hidden size={17} className="text-gold-text" />
+                    <WhatsappIcon size={17} className="text-gold-text" />
                     Chamar no WhatsApp
                   </span>
                   <span className="sr-only"> (abre em nova aba)</span>

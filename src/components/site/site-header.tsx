@@ -4,7 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
-import { Menu, MessageCircle, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
+import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { NAVIGATION } from '@/lib/site/content';
 
 export function SiteHeader({ whatsappHref, whatsappLabel }: { whatsappHref: string; whatsappLabel: string }) {
@@ -69,7 +70,7 @@ export function SiteHeader({ whatsappHref, whatsappLabel }: { whatsappHref: stri
 
         <div className="flex items-center gap-2">
           <a href={whatsappHref} className="btn btn-primary btn-sm hidden sm:inline-flex" target="_blank" rel="noopener noreferrer">
-            <MessageCircle aria-hidden size={18} strokeWidth={2} />
+            <WhatsappIcon size={17} />
             <span>{whatsappLabel}</span>
             <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
           </a>
@@ -107,8 +108,8 @@ export function SiteHeader({ whatsappHref, whatsappLabel }: { whatsappHref: stri
             ))}
           </ul>
           <a href={whatsappHref} className="btn btn-primary mt-4 w-full sm:hidden" target="_blank" rel="noopener noreferrer">
-            <MessageCircle aria-hidden size={18} />
-            Falar com um contador
+            <WhatsappIcon size={18} />
+            Chamar no WhatsApp
           </a>
         </nav>
       </div>
