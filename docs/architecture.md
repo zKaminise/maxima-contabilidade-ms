@@ -9,8 +9,8 @@ Visitante ──► Vercel (Next.js 16) ──► Supabase (Postgres + Storage)
 Equipe ─────► /admin ── Server Actions ── RLS com a sessão do usuário
 ```
 
-- **Uma única aplicação Next.js** serve o site e o painel. Não há API própria além das Server Actions e da rota
-  `/auth/confirm` (links de convite e recuperação de senha).
+- **Uma única aplicação Next.js** serve o site e o painel. Não há API própria além das Server Actions e das
+  rotas `/auth/confirm` e `/auth/callback` (links de convite e recuperação de senha).
 - **Supabase** guarda conteúdo, usuários, mídia e histórico. Todas as tabelas têm RLS. O site público lê com a chave
   publicável (papel `anon`); o painel escreve com a sessão do usuário logado (papel `authenticated` + função
   `is_staff()`/`is_admin()`).

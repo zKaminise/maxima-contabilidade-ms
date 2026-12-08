@@ -12,16 +12,21 @@
    - Redirect URLs: `https://<domínio>/auth/confirm`, `https://<projeto>.vercel.app/auth/confirm` e
      `http://localhost:3000/auth/confirm`.
 4. **Authentication › Policies/Passwords**: mínimo de 12 caracteres, exigir letras e números.
-5. **Authentication › Email Templates** (Invite user e Reset password): trocar o link por
-   `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type={{ .Type }}&next=/admin/conta`
-   e traduzir o texto para português.
-6. Para envio de e-mail em produção, configurar um SMTP próprio (o SMTP padrão do Supabase tem limite baixo de
-   envios por hora). Decisão e custo ficam com a cliente.
+5. **SMTP próprio** (**Authentication › Emails › SMTP Settings**). O envio padrão do Supabase só entrega para os
+   e-mails dos membros da equipe do projeto no Supabase (os demais recebem "Email address not authorized") e tem
+   limite baixo por hora. Para o convite e a recuperação de senha chegarem à cliente, configure um serviço de envio
+   (Resend, Brevo ou Gmail com senha de app, por exemplo). Decisão e eventual custo ficam com a cliente. Enviar em
+   nome do domínio dela exige registros de DNS, que só entram com aprovação.
+6. **Authentication › Email Templates** (Invite user e Reset password), editável só com SMTP próprio: trocar o link
+   por `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type={{ .Type }}&next=/admin/conta` e traduzir o
+   texto para português. É opcional: o site também aceita o link padrão. O convite padrão volta para a página
+   inicial e segue por `/auth/callback`. A recuperação pedida em `/admin/recuperar-senha` chega a `/auth/confirm`
+   com `code` e só vale no mesmo navegador em que foi pedida.
 
 ## 2. Primeiro administrador
 
-Antes, conclua os passos 2 a 5 da seção 1: sem a URL de `/auth/confirm` e os modelos de e-mail, o link do convite não
-funciona.
+Antes, conclua os passos 2, 3 e 5 da seção 1 (o 6 é opcional). Sem SMTP próprio, o convite só chega se o e-mail for
+de um membro da equipe do projeto no Supabase.
 
 1. Em **Authentication › Users › Add user › Send invitation**, convide o e-mail da pessoa responsável. Precisa ser uma
    caixa de e-mail real e da própria cliente: convite e recuperação de senha chegam por ela, e quem controla esse

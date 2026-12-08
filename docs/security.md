@@ -20,8 +20,9 @@
 - Contas novas entram por convite do Supabase. O papel é dado antes de a pessoa abrir o convite (`docs/deployment.md`);
   senha digitada direto no Supabase não passa pelas regras do painel.
 - Login com mensagens genéricas (não revela se o e-mail existe); recuperação de senha com resposta neutra.
-- Links de convite/recuperação passam por `/auth/confirm` (verificação do token no servidor) e levam à tela "Minha
-  conta" para definir a senha.
+- Links de convite/recuperação passam por `/auth/confirm` (verificação do token no servidor) ou, com os modelos
+  padrão do Supabase, por `/auth/callback`: o token que vem depois do "#" sai da barra de endereço antes de tudo e é
+  conferido no Supabase por `setSession`. Os dois levam à tela "Minha conta" para definir a senha.
 - Papéis: `editor` (conteúdo) e `admin` (conteúdo + exclusão + configurações + usuários). Ninguém altera o próprio
   papel (gatilho `guard_profile_privileges`). Perfis bloqueados (`active = false`) recebem 403.
 - Não existem senhas fixas no código. O primeiro administrador é definido com `bootstrap_first_admin()` no SQL Editor.
@@ -68,8 +69,8 @@ O advisor aponta funções `SECURITY DEFINER` executáveis por `anon`/`authentic
 - **Conferido sem problemas:** RLS ativo em todas as tabelas, com escrita só para equipe/admin; bucket de mídia aceita
   só imagens (sem SVG), até 5 MB; todas as Server Actions chamam `assertStaff()`; login e recuperação não revelam se o
   e-mail existe; destino pós-login limitado a `/admin`; cabeçalhos HTTP; `npm audit` sem vulnerabilidades.
-- **Ainda em aberto:** verificação em duas etapas (MFA) no painel; desligar o cadastro público e ajustar as URLs e os
-  modelos de e-mail no Supabase (`docs/deployment.md`, seção 1).
+- **Ainda em aberto:** verificação em duas etapas (MFA) no painel; SMTP próprio no Supabase, sem o qual os e-mails
+  só chegam à equipe do projeto (`docs/deployment.md`, seção 1).
 
 ## Cabeçalhos HTTP
 
@@ -98,6 +99,7 @@ scripts de terceiros. Se algum for adicionado, revisar a CSP.
 - [ ] Na Vercel, só `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `NEXT_PUBLIC_SITE_URL`.
 - [ ] Cadastro público desligado no Supabase.
 - [ ] URL do site e `/auth/confirm` nas URLs de redirecionamento do Supabase Auth.
-- [ ] Modelos de e-mail do Supabase apontando para `/auth/confirm` (ver `docs/deployment.md`).
+- [ ] SMTP próprio configurado no Supabase (sem ele, convite e recuperação só chegam à equipe do projeto).
+- [ ] Opcional, com SMTP próprio: modelos de e-mail apontando para `/auth/confirm` (ver `docs/deployment.md`).
 - [ ] Primeiro administrador criado; demais pessoas como `editor`.
 - [ ] Advisor de segurança do Supabase revisado.

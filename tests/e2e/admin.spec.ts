@@ -27,6 +27,19 @@ test('login inválido mostra mensagem genérica', async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/login/);
 });
 
+test('link padrão de convite expirado leva ao login com aviso', async ({ page }) => {
+  await page.goto('/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired');
+  await expect(page).toHaveURL(/\/admin\/login\?erro=link$/);
+  await expect(page.getByText(/link expirou/i)).toBeVisible();
+});
+
+test('link com dados de acesso inválidos não abre sessão e some da barra de endereço', async ({ page }) => {
+  await page.goto('/auth/callback#access_token=invalido&refresh_token=invalido&type=invite');
+  await expect(page).toHaveURL(/\/admin\/login\?erro=link$/);
+  await page.goto('/admin/conta');
+  await expect(page).toHaveURL(/\/admin\/login/);
+});
+
 test('destino pós-login (next) é enviado junto com o formulário', async ({ page }) => {
   await page.goto('/admin/login?next=/admin/blog');
   await expect(page.locator('input[type="hidden"][name="next"][form="login-form"]')).toHaveValue('/admin/blog');

@@ -33,7 +33,8 @@ async function LoginParams({ searchParams }: { searchParams: PageProps<'/admin/l
       {next ? <input type="hidden" name="next" value={next} form={LOGIN_FORM_ID} /> : null}
       {linkError ? (
         <p role="alert" className="mt-6 rounded-md bg-danger-bg px-3 py-2 text-sm text-danger">
-          O link expirou ou já foi usado. Peça um novo em “Esqueci minha senha”.
+          O link expirou, já foi usado ou foi aberto em outro navegador. Peça um novo em “Esqueci minha senha” e abra o
+          e-mail neste mesmo navegador.
         </p>
       ) : null}
     </>

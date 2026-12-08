@@ -5,8 +5,13 @@ import { serverDb } from '@/lib/supabase/server';
 /**
  * Destino dos links enviados por e-mail (recuperação de senha e convite).
  * Valida o token no Supabase e abre a página de conta para definir a senha.
- * Os modelos de e-mail do Supabase devem apontar para
- * {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type={{ .Type }}&next=/admin/conta
+ *
+ * Aceita os dois formatos:
+ * - modelo próprio (exige SMTP próprio no Supabase):
+ *   {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type={{ .Type }}&next=/admin/conta
+ * - modelo padrão: a recuperação pedida em /admin/recuperar-senha chega aqui com `code`
+ *   (só vale no mesmo navegador em que foi pedida). O convite padrão chega com "#" na
+ *   página inicial e é tratado em /auth/callback.
  */
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
@@ -25,7 +30,8 @@ export async function GET(request: NextRequest) {
   url.search = '';
   if (ok) {
     url.pathname = next;
-    if (type === 'recovery' || type === 'invite') url.searchParams.set('definir-senha', '1');
+    // `code` só vem da recuperação de senha pedida no próprio site.
+    if (type === 'recovery' || type === 'invite' || code) url.searchParams.set('definir-senha', '1');
   } else {
     url.pathname = '/admin/login';
     url.searchParams.set('erro', 'link');
