@@ -36,6 +36,8 @@ npm run migrate:import # simulação da importação do conteúdo legado (não g
   invalide com `updateTag(TAGS.x)`.
 - **Rotas dinâmicas públicas**: acesso a `params`/`searchParams` dentro de `<Suspense>`.
 - **Páginas do painel**: `export const instant = false`.
+- **Contas**: no máximo 2 (gatilho no banco), criadas no Supabase. Sem cadastro, convite, recuperação ou troca de
+  senha pelo site; não recriar essas telas sem pedido da cliente.
 - **Acessibilidade** WCAG 2.2 AA: um H1 por página, rótulos em todos os campos, foco visível, alvo de toque ≥ 44 px.
   O E2E roda axe em todas as páginas públicas.
 - **Commits**: Conventional Commits em português (`feat(admin): ...`, `fix(site): ...`). Sem force push.
@@ -46,7 +48,7 @@ npm run migrate:import # simulação da importação do conteúdo legado (não g
 | Caminho | O que é |
 | --- | --- |
 | `src/app/(site)/` | Páginas públicas |
-| `src/app/admin/(auth)/` | Login e recuperação de senha |
+| `src/app/admin/(auth)/` | Login |
 | `src/app/admin/(painel)/` | CMS (dashboard, blog, glossário, revisões, mídia, categorias, links, configurações, usuários, conta) |
 | `src/app/admin/(painel)/_content/` | Editor compartilhado de artigos e termos + Server Actions editoriais |
 | `src/components/editor/` | Editor Tiptap (extensões, barra de ferramentas) |

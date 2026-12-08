@@ -27,16 +27,13 @@ test('login inválido mostra mensagem genérica', async ({ page }) => {
   await expect(page).toHaveURL(/\/admin\/login/);
 });
 
-test('link padrão de convite expirado leva ao login com aviso', async ({ page }) => {
-  await page.goto('/#error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired');
-  await expect(page).toHaveURL(/\/admin\/login\?erro=link$/);
-  await expect(page.getByText(/link expirou/i)).toBeVisible();
-});
-
-test('link com dados de acesso inválidos não abre sessão e some da barra de endereço', async ({ page }) => {
-  await page.goto('/auth/callback#access_token=invalido&refresh_token=invalido&type=invite');
-  await expect(page).toHaveURL(/\/admin\/login\?erro=link$/);
-  await page.goto('/admin/conta');
+test('sem recuperação de senha e sem rotas de link por e-mail', async ({ page, request }) => {
+  await page.goto('/admin/login');
+  await expect(page.getByRole('link', { name: /esqueci|recuperar/i })).toHaveCount(0);
+  for (const path of ['/auth/confirm', '/auth/callback']) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
+  await page.goto('/admin/recuperar-senha');
   await expect(page).toHaveURL(/\/admin\/login/);
 });
 

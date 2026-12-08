@@ -7,42 +7,30 @@
 
 1. Projeto `maxima-contabilidade-ms` já criado (plano gratuito, `sa-east-1`) com todas as migrações aplicadas.
 2. **Authentication › Sign In / Providers**: desligar "Allow new users to sign up". Manter só e-mail.
-3. **Authentication › URL Configuration**:
-   - Site URL: o domínio final (ex.: `https://maximacontabilidadems.com.br`) ou, antes da troca, o domínio da Vercel.
-   - Redirect URLs: `https://<domínio>/auth/confirm`, `https://<projeto>.vercel.app/auth/confirm` e
-     `http://localhost:3000/auth/confirm`.
+3. **Authentication › URL Configuration**: Site URL com o domínio final (ex.: `https://maximacontabilidadems.com.br`)
+   ou, antes da troca, o domínio da Vercel. Não é preciso nenhuma Redirect URL: o site não usa links por e-mail.
 4. **Authentication › Policies/Passwords**: mínimo de 12 caracteres, exigir letras e números.
-5. **SMTP próprio** (**Authentication › Emails › SMTP Settings**). O envio padrão do Supabase só entrega para os
-   e-mails dos membros da equipe do projeto no Supabase (os demais recebem "Email address not authorized") e tem
-   limite baixo por hora. Para o convite e a recuperação de senha chegarem à cliente, configure um serviço de envio
-   (Resend, Brevo ou Gmail com senha de app, por exemplo). Decisão e eventual custo ficam com a cliente. Enviar em
-   nome do domínio dela exige registros de DNS, que só entram com aprovação.
-6. **Authentication › Email Templates** (Invite user e Reset password), editável só com SMTP próprio: trocar o link
-   por `{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type={{ .Type }}&next=/admin/conta` e traduzir o
-   texto para português. É opcional: o site também aceita o link padrão. O convite padrão volta para a página
-   inicial e segue por `/auth/callback`. A recuperação pedida em `/admin/recuperar-senha` chega a `/auth/confirm`
-   com `code` e só vale no mesmo navegador em que foi pedida.
+5. **E-mail**: o site não envia e-mails (não há convite, recuperação nem troca de senha), então não é preciso SMTP
+   próprio nem editar os modelos de e-mail.
 
-## 2. Primeiro administrador
+## 2. Contas do painel
 
-Antes, conclua os passos 2, 3 e 5 da seção 1 (o 6 é opcional). Sem SMTP próprio, o convite só chega se o e-mail for
-de um membro da equipe do projeto no Supabase.
+O painel aceita **no máximo 2 contas** (a do responsável técnico e a da cliente). O gatilho `enforce_account_limit`
+recusa uma terceira. Quem cria as contas é o dono do projeto no Supabase, já com a senha definida.
 
-1. Em **Authentication › Users › Add user › Send invitation**, convide o e-mail da pessoa responsável. Precisa ser uma
-   caixa de e-mail real e da própria cliente: convite e recuperação de senha chegam por ela, e quem controla esse
-   e-mail consegue trocar a senha do painel.
-2. **Antes de a pessoa abrir o convite**, no **SQL Editor**, rode uma única vez:
+1. Em **Authentication › Users › Add user › Create new user**, informe um e-mail real e uma senha forte, de
+   preferência gerada por um gerenciador de senhas, com 16 caracteres ou mais. Marque **Auto Confirm User** e crie.
+   Nenhum e-mail é enviado.
+2. Primeira conta: no **SQL Editor**, rode uma única vez:
    ```sql
-   select public.bootstrap_first_admin('email-da-pessoa@dominio.com.br');
+   select public.bootstrap_first_admin('email-da-conta@dominio.com.br');
    ```
-   O convite já cria a conta, então a função encontra o e-mail.
-3. A pessoa abre o convite, cai em `/admin/conta` e cria a própria senha. O painel exige 12 caracteres ou mais e
-   recusa senhas óbvias (nome da empresa, "senha", "admin", 123456, o próprio e-mail).
-4. Os demais usuários são convidados do mesmo jeito e liberados em `/admin/usuarios`, sem SQL, também antes de abrirem
-   o convite (passo a passo em `docs/admin-user-guide.md`).
+3. Segunda conta: crie do mesmo jeito, entre no painel com a primeira e, em `/admin/usuarios`, escolha o papel
+   **Administrador**.
+4. Entregue a senha à pessoa por um canal seguro (pessoalmente ou por gerenciador de senhas), nunca por e-mail ou
+   mensagem que fique salva.
 
-Evite **Add user › Create new user** com senha digitada no Supabase: a senha não passa pelas regras do painel e
-precisaria ser repassada à pessoa.
+Troca de senha e troca de conta: `docs/admin-user-guide.md`, seção "Usuários".
 
 ## 3. Conteúdo
 

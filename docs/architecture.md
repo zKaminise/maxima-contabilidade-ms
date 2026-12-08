@@ -9,8 +9,7 @@ Visitante ──► Vercel (Next.js 16) ──► Supabase (Postgres + Storage)
 Equipe ─────► /admin ── Server Actions ── RLS com a sessão do usuário
 ```
 
-- **Uma única aplicação Next.js** serve o site e o painel. Não há API própria além das Server Actions e das
-  rotas `/auth/confirm` e `/auth/callback` (links de convite e recuperação de senha).
+- **Uma única aplicação Next.js** serve o site e o painel. Não há API própria além das Server Actions.
 - **Supabase** guarda conteúdo, usuários, mídia e histórico. Todas as tabelas têm RLS. O site público lê com a chave
   publicável (papel `anon`); o painel escreve com a sessão do usuário logado (papel `authenticated` + função
   `is_staff()`/`is_admin()`).
@@ -74,8 +73,9 @@ Novo (rascunho) ──salvar──► rascunho atualizado
 
 ## Autenticação
 
-- Login por e-mail e senha (Supabase Auth). **Cadastro público desativado** no Supabase; contas são criadas por
-  convite no painel do Supabase e liberadas em `/admin/usuarios`.
+- Login por e-mail e senha (Supabase Auth). **Cadastro público desativado** no Supabase. No máximo 2 contas
+  (gatilho `enforce_account_limit`), criadas no painel do Supabase já com a senha e liberadas em `/admin/usuarios`.
+  Sem convite, recuperação ou troca de senha pelo site.
 - `proxy.ts` renova a sessão e manda quem não está logado para `/admin/login?next=...`.
 - Cada página do painel chama `requireStaff()`/`requireAdmin()` (que validam a sessão com o servidor de Auth e o
   perfil ativo). Logado sem papel → `forbidden()` (página 403 própria).

@@ -37,7 +37,8 @@ Atualizado em 5/12/2026.
 
 - **Plano gratuito do Supabase**: projetos sem uso por 7 dias são pausados, e não há backup diário baixável. Fazer
   cópia manual mensal (`docs/backup-and-restore.md`) ou avaliar o plano Pro.
-- **E-mails do Supabase** têm limite baixo de envio sem SMTP próprio (afeta convites e recuperação de senha).
+- **Painel com no máximo 2 contas**, criadas no Supabase com senha fixa. Não há convite, recuperação nem troca de
+  senha pelo site; falta criar a conta da cliente quando o e-mail dela for informado.
 - **Agendamento** tem precisão de até 1 hora (expiração do cache).
 - **Slug inexistente** responde com página 404 e `noindex`, mas o status HTTP pode ser 200 por causa do streaming.
 - **Conteúdo legado** não teve revisão técnica; textos com anos, alíquotas e prazos podem estar desatualizados.

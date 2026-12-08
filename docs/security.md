@@ -13,19 +13,19 @@
 
 - Supabase Auth com e-mail e senha. **Cadastro público desativado** (`enable_signup = false`; no projeto hospedado,
   em Authentication › Sign In / Providers, "Allow new users to sign up" desligado).
-- Senha mínima de 12 caracteres com letras e números, validada no painel e configurada no Supabase. O painel também
-  recusa senhas óbvias: nome da empresa (inclusive com símbolos no lugar de letras, como "M@x1ma"), "senha", "admin",
-  sequências de teclado e o próprio e-mail (`src/lib/auth/password.ts`). Recomenda-se ativar "Leaked password
-  protection" no Supabase (plano Pro).
-- Contas novas entram por convite do Supabase. O papel é dado antes de a pessoa abrir o convite (`docs/deployment.md`);
-  senha digitada direto no Supabase não passa pelas regras do painel.
-- Login com mensagens genéricas (não revela se o e-mail existe); recuperação de senha com resposta neutra.
-- Links de convite/recuperação passam por `/auth/confirm` (verificação do token no servidor) ou, com os modelos
-  padrão do Supabase, por `/auth/callback`: o token que vem depois do "#" sai da barra de endereço antes de tudo e é
-  conferido no Supabase por `setSession`. Os dois levam à tela "Minha conta" para definir a senha.
+- **No máximo 2 contas** (responsável técnico e cliente): o gatilho `enforce_account_limit` em `auth.users` recusa a
+  terceira, venha do painel do Supabase, da API de administração ou de um cadastro público religado por engano.
+- Contas criadas só pelo dono do projeto no Supabase (**Create new user**, com **Auto Confirm User**), com senha forte
+  gerada por gerenciador de senhas. Política de senha do Supabase: 12 caracteres ou mais, com letras e números.
+- O site não envia e-mails: não há convite, recuperação nem troca de senha pelo painel, e não existem rotas de link
+  por e-mail (`/auth/*`). Troca de senha só pelo SQL Editor do Supabase (`docs/admin-user-guide.md`).
+- Limite conhecido: a API do Supabase Auth continua aceitando troca de senha por quem já está logado e o pedido de
+  recuperação por e-mail; o painel só não oferece essas opções. Por isso as contas usam e-mails pessoais reais, de
+  quem controla a caixa, de preferência com verificação em duas etapas no provedor de e-mail.
+- Login com mensagens genéricas (não revela se o e-mail existe).
 - Papéis: `editor` (conteúdo) e `admin` (conteúdo + exclusão + configurações + usuários). Ninguém altera o próprio
   papel (gatilho `guard_profile_privileges`). Perfis bloqueados (`active = false`) recebem 403.
-- Não existem senhas fixas no código. O primeiro administrador é definido com `bootstrap_first_admin()` no SQL Editor.
+- Não existem senhas no código-fonte. O primeiro administrador é definido com `bootstrap_first_admin()` no SQL Editor.
 
 ## Autorização (RLS)
 
@@ -65,12 +65,13 @@ O advisor aponta funções `SECURITY DEFINER` executáveis por `anon`/`authentic
   configuração com `</script><script>…` executaria código nas páginas públicas. Agora escapa de fato, com teste.
 - **Corrigido:** links internos como `/\outro.com` passavam pela checagem e levavam para outro domínio.
 - **Corrigido:** destinos de redirecionamento aceitavam `//outro.com` (redirecionamento aberto, só por administrador).
-- **Reforçado:** regras de senha contra senhas óbvias.
+- **Reforçado:** regras de senha contra senhas óbvias. Saíram no mesmo dia, junto com a troca de senha pelo painel.
+- **Simplificado (mesmo dia):** sem convite, recuperação ou troca de senha pelo site; no máximo 2 contas, com limite
+  no banco.
 - **Conferido sem problemas:** RLS ativo em todas as tabelas, com escrita só para equipe/admin; bucket de mídia aceita
-  só imagens (sem SVG), até 5 MB; todas as Server Actions chamam `assertStaff()`; login e recuperação não revelam se o
+  só imagens (sem SVG), até 5 MB; todas as Server Actions chamam `assertStaff()`; o login não revela se o
   e-mail existe; destino pós-login limitado a `/admin`; cabeçalhos HTTP; `npm audit` sem vulnerabilidades.
-- **Ainda em aberto:** verificação em duas etapas (MFA) no painel; SMTP próprio no Supabase, sem o qual os e-mails
-  só chegam à equipe do projeto (`docs/deployment.md`, seção 1).
+- **Ainda em aberto:** verificação em duas etapas (MFA) no painel.
 
 ## Cabeçalhos HTTP
 
@@ -98,8 +99,6 @@ scripts de terceiros. Se algum for adicionado, revisar a CSP.
 - [ ] `.env.local` fora do Git (`git check-ignore .env.local`).
 - [ ] Na Vercel, só `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` e `NEXT_PUBLIC_SITE_URL`.
 - [ ] Cadastro público desligado no Supabase.
-- [ ] URL do site e `/auth/confirm` nas URLs de redirecionamento do Supabase Auth.
-- [ ] SMTP próprio configurado no Supabase (sem ele, convite e recuperação só chegam à equipe do projeto).
-- [ ] Opcional, com SMTP próprio: modelos de e-mail apontando para `/auth/confirm` (ver `docs/deployment.md`).
-- [ ] Primeiro administrador criado; demais pessoas como `editor`.
+- [ ] Site URL do Supabase Auth com o domínio do site.
+- [ ] No máximo 2 contas, criadas no Supabase com senha forte e e-mail pessoal real; as duas como administrador.
 - [ ] Advisor de segurança do Supabase revisado.

@@ -6,11 +6,9 @@ Este manual explica como usar o painel do site da Máxima. Não é preciso saber
 
 1. Abra **seu-site/admin** no navegador (ex.: `maximacontabilidadems.com.br/admin`).
 2. Digite seu e-mail e sua senha e clique em **Entrar**.
-3. Esqueceu a senha? Clique em **Esqueci minha senha**. Você recebe um e-mail com um link. O link abre a tela
-   **Minha conta**, onde você cria uma senha nova.
 
-Não existe cadastro pelo site. Para uma pessoa nova ter acesso, um administrador precisa convidá-la (veja
-"Usuários", no fim deste manual).
+O painel tem só duas contas, com e-mail e senha fixos. Não há cadastro, convite nem recuperação de senha pelo site.
+Esqueceu a senha? Fale com o responsável técnico do site (veja "Usuários", no fim deste manual).
 
 ## O que tem em cada tela
 
@@ -25,7 +23,7 @@ Não existe cadastro pelo site. Para uma pessoa nova ter acesso, um administrado
 | **Links úteis** | Links de órgãos públicos, certidões e conselhos (CRCs) |
 | **Configurações** | Telefone, WhatsApp, endereço, horário, equipe e perguntas frequentes (só administradores) |
 | **Usuários** | Quem pode entrar no painel (só administradores) |
-| **Minha conta** | Seu nome e sua senha |
+| **Minha conta** | Seu nome e os dados do seu acesso |
 
 ## Escrever um artigo
 
@@ -139,29 +137,38 @@ Para trocar fotos da equipe ou o logotipo, fale com a equipe técnica.
 
 ## Usuários (administradores)
 
-Para dar acesso a uma pessoa nova (leva uns 3 minutos):
+O painel aceita no máximo **duas contas**: a do responsável técnico e a da cliente. O banco recusa uma terceira.
+As contas são criadas pelo responsável técnico (leva uns 3 minutos):
 
 1. Entre em [supabase.com/dashboard](https://supabase.com/dashboard), abra o projeto **maxima-contabilidade-ms** e vá
    em **Authentication › Users**.
-2. Clique em **Add user › Send invitation** (ou **Invite user**), digite o e-mail da pessoa e envie. Use uma caixa de
-   e-mail real, que ela lê: é para lá que vão o convite e os links de "Esqueci minha senha".
-3. No painel do site, abra **Usuários** e recarregue a página. A pessoa já aparece como "Sem acesso". Escolha o papel:
-   - **Editor**: escreve, publica e organiza conteúdo.
-   - **Administrador**: tudo do editor, mais excluir, configurações e usuários.
-4. Só então avise a pessoa para abrir o e-mail do convite. O link abre a tela **Minha conta**, onde ela cria a
-   própria senha. Ninguém mais precisa saber essa senha.
+2. Clique em **Add user › Create new user**. Digite o e-mail e uma senha forte (de preferência gerada por um
+   gerenciador de senhas, com 16 caracteres ou mais), marque **Auto Confirm User** e crie. Nenhum e-mail é enviado.
+3. Libere o acesso:
+   - **Primeira conta**: no **SQL Editor**, rode `select public.bootstrap_first_admin('email-da-conta@dominio.com.br');`.
+   - **Segunda conta**: entre no painel com a primeira, abra **Usuários** e escolha o papel **Administrador**.
+4. Entregue a senha à pessoa pessoalmente ou pelo gerenciador de senhas, nunca por e-mail ou mensagem salva.
 
-Se ela abrir o convite antes do passo 3, o painel mostra "acesso negado" e o link deixa de valer. Depois de escolher o
-papel, peça para ela usar **Esqueci minha senha** na tela de login.
+Para trocar uma conta (por exemplo, a cliente mudou de e-mail), exclua a antiga em **Authentication › Users** e crie
+a nova. O conteúdo continua no site; só deixa de mostrar quem o criou.
 
-Para tirar o acesso de alguém, desmarque **Ativo** ou mude para "Sem acesso". Ninguém consegue mudar o próprio papel.
-Mantenha pelo menos dois administradores.
+Para tirar o acesso de alguém sem excluir a conta, desmarque **Ativo** em **Usuários**. Ninguém consegue mudar o
+próprio papel.
 
 ### Senha
 
-O painel recusa senhas com menos de 12 caracteres, sem números, com o nome da empresa (inclusive escrito como
-"M@xima"), com "senha" ou "admin", com sequências como 123456 ou com o próprio e-mail. São as primeiras tentativas
-de quem tenta invadir. O mais simples é deixar o navegador gerar e guardar a senha.
+A senha é fixa: o painel não tem opção de trocar nem de recuperar. Se for preciso trocar (esquecimento ou suspeita de
+vazamento), o responsável técnico define uma nova no **SQL Editor** do Supabase:
+
+```sql
+update auth.users
+set encrypted_password = extensions.crypt('NOVA-SENHA', extensions.gen_salt('bf'))
+where email = 'email-da-conta@dominio.com.br';
+-- Se houver suspeita de vazamento, encerre também as sessões abertas:
+delete from auth.sessions where user_id = (select id from auth.users where email = 'email-da-conta@dominio.com.br');
+```
+
+Depois, feche a consulta sem salvar, para a senha não ficar no histórico do SQL Editor.
 
 ## Boas práticas
 

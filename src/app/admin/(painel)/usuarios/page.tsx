@@ -13,7 +13,7 @@ export default async function UsersPage() {
   const { data, error } = await db.rpc('admin_list_users');
   return (
     <>
-      <AdminHeader title="Usuários" description="Quem pode entrar no painel e o que cada pessoa pode fazer." />
+      <AdminHeader title="Usuários" description="Quem pode entrar no painel e o que cada conta pode fazer." />
       {error ? <p role="alert" className="mb-6 rounded bg-danger-bg px-4 py-3 text-sm text-danger">Não foi possível carregar a lista de usuários.</p> : null}
       <UsersTable users={data ?? []} meId={me.id} />
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
@@ -33,16 +33,12 @@ export default async function UsersPage() {
             </div>
           </dl>
         </Card>
-        <Card title="Como adicionar uma pessoa">
-          <ol className="list-decimal space-y-2 pl-5 text-sm text-text">
-            <li>No painel do Supabase do projeto, abra <strong>Authentication › Users</strong> e clique em <strong>Invite user</strong>.</li>
-            <li>Informe o e-mail da pessoa (uma caixa de e-mail real, que ela usa) e envie o convite.</li>
-            <li>Volte a esta tela e recarregue: a pessoa já aparece com “Sem acesso”. Escolha o papel <strong>Editor</strong> ou <strong>Administrador</strong>.</li>
-            <li>Só agora peça para ela abrir o e-mail do convite e criar a senha. Se ela abrir antes de ter um papel, o link é gasto: depois de liberar, ela usa “Esqueci minha senha” na tela de login.</li>
-          </ol>
-          <p className="mt-3 text-xs text-muted">
-            Não existe cadastro público no site. Por segurança, o painel não cria contas nem guarda chaves de administração do banco.
-          </p>
+        <Card title="Acessos ao painel">
+          <ul className="list-disc space-y-2 pl-5 text-sm text-text">
+            <li>O painel aceita no máximo <strong>2 contas</strong>. O banco recusa uma terceira.</li>
+            <li>As contas são criadas pelo responsável técnico no Supabase, já com a senha definida. Não há cadastro, convite nem recuperação de senha pelo site.</li>
+            <li>Uma conta nova aparece aqui como “Sem acesso”. Escolha o papel para liberar a entrada.</li>
+          </ul>
         </Card>
       </div>
     </>

@@ -1,4 +1,3 @@
-import { AuthHashForwarder } from '@/components/site/auth-hash-forwarder';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { JsonLd } from '@/components/site/json-ld';
@@ -34,7 +33,6 @@ export default async function SiteLayout({ children }: LayoutProps<'/'>) {
       </a>
       <JsonLd data={organizationJsonLd(settings)} />
       <JsonLd data={websiteJsonLd()} />
-      <AuthHashForwarder />
     </>
   );
 }

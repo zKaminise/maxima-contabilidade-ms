@@ -12,6 +12,7 @@ As migrações ficam em `supabase/migrations/` e devem ser aplicadas em ordem:
 | `20261205120400_public_search_definer.sql` | Funções de busca pública como `SECURITY DEFINER` |
 | `20261205120500_media_usage.sql` | Função que informa onde uma imagem é usada |
 | `20261208120000_harden_redirect_destination.sql` | Destino de redirecionamento só pode ser caminho do próprio site (sem `//` nem barra invertida) |
+| `20261208130000_limit_two_accounts.sql` | Gatilho em `auth.users` que recusa uma terceira conta |
 
 Para aplicar em outro projeto: `npx supabase link --project-ref <ref>` e `npx supabase db push`, ou cole os arquivos
 em ordem no SQL Editor.
@@ -52,6 +53,7 @@ colunas internas, mesmo em linhas publicadas. Por isso as consultas públicas li
 | `media_usage(id)` | Equipe | Conteúdos que usam uma imagem |
 | `admin_list_users()` | Admin | Lista perfis com e-mail e último acesso |
 | `bootstrap_first_admin(email)` | SQL Editor | Promove o primeiro administrador (só funciona se não houver nenhum) |
+| `enforce_account_limit()` | Gatilho | Recusa a criação de uma terceira conta em `auth.users` |
 | `search_articles`, `search_glossary`, `glossary_letter_counts` | Público | Busca e contagens (`SECURITY DEFINER`, só retornam publicados) |
 
 Funções internas (`apply_content_data`, `lock_content`, `log_revision`, `content_snapshot`, gatilhos) não podem ser

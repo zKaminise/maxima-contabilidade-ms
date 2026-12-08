@@ -9,7 +9,7 @@ import { type NextRequest, NextResponse } from 'next/server';
  * acontece no servidor em cada página e ação do painel, e as políticas RLS do
  * banco valem mesmo que alguém contorne o front-end.
  */
-const PUBLIC_ADMIN_PATHS = ['/admin/login', '/admin/recuperar-senha'];
+const PUBLIC_ADMIN_PATHS = ['/admin/login'];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -55,5 +55,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/auth/:path*'],
+  matcher: ['/admin/:path*'],
 };

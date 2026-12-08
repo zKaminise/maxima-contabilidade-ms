@@ -50,9 +50,9 @@ existia no site anterior, o novo site deixa o campo vazio ou usa um texto neutro
 | --- | --- | --- |
 | 22 | Encarregado de dados (DPO) | Política de privacidade aponta o e-mail geral. Indicar o encarregado |
 | 23 | Data de atualização da política de privacidade | 5 de dezembro de 2026. Confirmar após a revisão jurídica |
-| 24 | Envio de e-mails do painel (convites e senhas) | Usa o envio padrão do Supabase, com limite baixo. Contratar SMTP próprio? |
+| 24 | Envio de e-mails do painel (convites e senhas) | Não se aplica: o painel não envia e-mails. Contas criadas no Supabase, com senha fixa |
 | 25 | Backups diários automáticos | Exigem plano pago do Supabase. Manter cópia manual mensal ou contratar? |
-| 26 | Quem serão os administradores e editores | Indicar pelo menos dois administradores |
+| 26 | Contas do painel | Duas contas, as duas administradoras: responsável técnico e cliente. Falta o e-mail pessoal da cliente |
 
 ## Textos novos da revisão de 7/12/2026
 
