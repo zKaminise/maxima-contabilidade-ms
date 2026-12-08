@@ -49,7 +49,7 @@ npm run migrate:import # simulação da importação do conteúdo legado (não g
 | --- | --- |
 | `src/app/(site)/` | Páginas públicas |
 | `src/app/admin/(auth)/` | Login |
-| `src/app/admin/(painel)/` | CMS (dashboard, blog, glossário, revisões, mídia, categorias, links, configurações, usuários, conta) |
+| `src/app/admin/(painel)/` | CMS (dashboard, blog, glossário, revisões, categorias, links, configurações, usuários, conta) |
 | `src/app/admin/(painel)/_content/` | Editor compartilhado de artigos e termos + Server Actions editoriais |
 | `src/components/editor/` | Editor Tiptap (extensões, barra de ferramentas) |
 | `src/lib/content/` | Sanitização, schemas Zod, utilitários de texto |

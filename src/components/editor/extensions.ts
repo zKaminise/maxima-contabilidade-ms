@@ -1,11 +1,11 @@
 import { Node, mergeAttributes } from '@tiptap/core';
-import Image from '@tiptap/extension-image';
 import { TableKit } from '@tiptap/extension-table';
 import TextAlign from '@tiptap/extension-text-align';
 import { CharacterCount, Placeholder } from '@tiptap/extensions';
 import StarterKit from '@tiptap/starter-kit';
 import { CALLOUT_VARIANTS, type CalloutVariant } from '@/lib/content/types';
 import { isSafeHref } from '@/lib/content/sanitize';
+import { ContentImage } from './image';
 
 declare module '@tiptap/core' {
   interface Commands<ReturnType> {
@@ -55,18 +55,6 @@ export const Callout = Node.create({
     };
   },
 });
-
-/** Imagem com legenda, alinhamento e vínculo com a biblioteca de mídia. */
-export const ContentImage = Image.extend({
-  addAttributes() {
-    return {
-      ...this.parent?.(),
-      caption: { default: null, parseHTML: (el) => el.getAttribute('data-caption'), renderHTML: (a) => (a.caption ? { 'data-caption': a.caption } : {}) },
-      align: { default: 'center', parseHTML: (el) => el.getAttribute('data-align') ?? 'center', renderHTML: (a) => ({ 'data-align': a.align }) },
-      mediaId: { default: null, parseHTML: (el) => el.getAttribute('data-media-id'), renderHTML: (a) => (a.mediaId ? { 'data-media-id': a.mediaId } : {}) },
-    };
-  },
-}).configure({ inline: false, allowBase64: false });
 
 export function buildExtensions(placeholder: string) {
   return [

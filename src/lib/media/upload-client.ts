@@ -9,7 +9,8 @@ const MAX_INPUT_BYTES = 20 * 1024 * 1024;
 const MAX_OUTPUT_BYTES = 5 * 1024 * 1024;
 const MAX_WIDTH = 1920;
 
-export type UploadInput = { file: File; altText: string; caption?: string; source?: string; license?: string };
+/** `altText` é opcional: a descrição pode ser preenchida depois, no editor. */
+export type UploadInput = { file: File; altText?: string; caption?: string; source?: string; license?: string };
 
 /** Redimensiona e converte para WebP no navegador (menos peso, sem depender do servidor). */
 async function toWebp(file: File): Promise<{ blob: Blob; width: number; height: number }> {
@@ -31,10 +32,9 @@ async function toWebp(file: File): Promise<{ blob: Blob; width: number; height: 
   throw new Error('A imagem continua grande demais mesmo depois de otimizada. Use uma imagem menor.');
 }
 
-export async function uploadImage({ file, altText, caption, source, license }: UploadInput): Promise<MediaAssetRow> {
+export async function uploadImage({ file, altText = '', caption, source, license }: UploadInput): Promise<MediaAssetRow> {
   if (!ACCEPTED.includes(file.type)) throw new Error('Formato não aceito. Envie JPG, PNG, WebP, AVIF ou GIF.');
   if (file.size > MAX_INPUT_BYTES) throw new Error('Arquivo muito grande. O limite é 20 MB antes da otimização.');
-  if (!altText.trim()) throw new Error('Descreva a imagem no texto alternativo. Ele é lido por leitores de tela e pelo Google.');
 
   const db = browserDb();
   const { data: auth } = await db.auth.getUser();

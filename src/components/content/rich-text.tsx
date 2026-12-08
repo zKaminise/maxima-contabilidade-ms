@@ -76,9 +76,10 @@ function Block({ node, headingId }: { node: DocNode; headingId: () => string | u
       const caption = typeof node.attrs?.caption === 'string' ? node.attrs.caption : null;
       const width = Number(node.attrs?.width) || undefined;
       const height = Number(node.attrs?.height) || undefined;
-      const align = String(node.attrs?.align ?? 'center');
+      const rawSize = Number(node.attrs?.size);
+      const size = Number.isFinite(rawSize) && rawSize >= 10 && rawSize <= 100 ? Math.round(rawSize) : null;
       return (
-        <figure className="figure" data-align={align}>
+        <figure className="figure" data-size={size ?? undefined} style={size ? { width: `${size}%` } : undefined}>
           {/* Imagens do conteúdo vêm do Storage já otimizadas em WebP no upload. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />

@@ -359,15 +359,21 @@
   .prose-content th > * + * {
     margin-top: 0.4em;
   }
+  /* Imagens do texto: sempre centralizadas; data-size = largura em % da coluna. */
+  .prose-content .figure {
+    max-width: 100%;
+    margin-inline: auto;
+  }
+  .prose-content .figure[data-size] {
+    min-width: min(100%, 12rem);
+  }
   .prose-content .figure img {
     display: block;
     margin-inline: auto;
   }
-  .prose-content .figure[data-align="left"] img {
-    margin-left: 0;
-  }
-  .prose-content .figure[data-align="right"] img {
-    margin-right: 0;
+  .prose-content .figure[data-size] img {
+    width: 100%;
+    height: auto;
   }
   .prose-content figcaption {
     font-family: var(--font-sans);
@@ -452,20 +458,80 @@
   background: rgb(36 59 94 / 0.12);
   pointer-events: none;
 }
-.editor-content img {
+/* Imagem no editor: centralizada, com o quadradinho do canto para redimensionar. */
+.editor-content .editor-figure {
+  margin-block: 1.75rem;
+  text-align: center;
+}
+.editor-content .editor-figure-frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  line-height: 0;
+}
+.editor-content .editor-figure img {
   display: block;
-  margin-inline: auto;
-  max-height: 32rem;
+  max-width: 100%;
+  height: auto;
+  margin: 0;
 }
-.editor-content img[data-align="left"] {
-  margin-left: 0;
+.editor-content .editor-figure[data-sized="true"] img {
+  width: 100%;
 }
-.editor-content img[data-align="right"] {
-  margin-right: 0;
-}
-.editor-content img.ProseMirror-selectednode {
+.editor-content .editor-figure.ProseMirror-selectednode img,
+.editor-content .editor-figure.is-resizing img {
   outline: 3px solid var(--gold-bright);
   outline-offset: 2px;
+}
+.editor-resize-handle {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--white);
+  border-radius: 5px;
+  background: var(--gold-bright);
+  box-shadow: 0 1px 4px rgb(27 47 78 / 0.45);
+  cursor: nwse-resize;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 120ms var(--ease);
+}
+.editor-figure:hover .editor-resize-handle,
+.editor-figure.ProseMirror-selectednode .editor-resize-handle,
+.editor-figure.is-resizing .editor-resize-handle {
+  opacity: 1;
+}
+@media (hover: none) {
+  .editor-resize-handle {
+    opacity: 1;
+  }
+}
+.editor-size-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  background: var(--ink);
+  color: var(--white);
+  font: 600 0.75rem/1 var(--font-sans);
+}
+.editor-content .editor-figure figcaption {
+  text-align: center;
+}
+.editor-upload-placeholder {
+  display: block;
+  margin-block: 1rem;
+  padding: 1.25rem;
+  border: 1px dashed var(--line-strong);
+  border-radius: 0.375rem;
+  background: var(--lilac);
+  color: var(--muted);
+  font: 0.875rem/1.4 var(--font-sans);
+  text-align: center;
 }
 .editor-content hr.ProseMirror-selectednode {
   border-top-color: var(--gold-text);

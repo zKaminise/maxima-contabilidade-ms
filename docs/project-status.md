@@ -9,9 +9,10 @@ Atualizado em 5/12/2026.
   política de privacidade, 404 e 403 próprias.
 - **SEO**: metadados por página, `canonical`, Open Graph, `sitemap.xml`, `robots.txt`, JSON-LD (AccountingService,
   BreadcrumbList, FAQPage, BlogPosting, DefinedTerm, Service), redirecionamentos de todas as URLs antigas.
-- **Painel `/admin`**: login em português sem cadastro público, recuperação de senha, visão geral, blog, glossário,
+- **Painel `/admin`**: login em português sem cadastro nem recuperação de senha (no máximo 2 contas), visão geral, blog, glossário,
   editor Tiptap com salvamento automático, pré-visualização, rascunho separado do publicado, agendamento, histórico de
-  versões com restauração, conflito de edição, revisão técnica, mídia, categorias, links úteis, configurações, perguntas
+  versões com restauração, conflito de edição, revisão técnica, imagens enviadas e redimensionadas no próprio editor, endereço
+  (slug) automático, categorias com ordem por arrastar, links úteis, configurações, perguntas
   frequentes, usuários e conta.
 - **Banco** Supabase com RLS, grants por coluna, funções editoriais transacionais e seed base.
 - **Conteúdo importado** em 5/12/2026: 7 artigos, 1.242 termos publicados e 6 em rascunho, 346 links, 7 imagens e

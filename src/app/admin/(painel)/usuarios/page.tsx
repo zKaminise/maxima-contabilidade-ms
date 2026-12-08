@@ -21,7 +21,7 @@ export default async function UsersPage() {
           <dl className="space-y-3 text-sm">
             <div>
               <dt className="font-medium text-ink">Editor</dt>
-              <dd className="text-muted">Cria, edita, publica e arquiva artigos e termos; gerencia mídia, categorias, links e perguntas frequentes.</dd>
+              <dd className="text-muted">Cria, edita, publica e arquiva artigos e termos; gerencia categorias, links e perguntas frequentes.</dd>
             </div>
             <div>
               <dt className="font-medium text-ink">Administrador</dt>

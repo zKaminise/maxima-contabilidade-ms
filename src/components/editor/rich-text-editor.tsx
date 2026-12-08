@@ -1,7 +1,7 @@
 'use client';
 
 import { EditorContent, useEditor, useEditorState, type Editor } from '@tiptap/react';
-import { useState, type ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import {
   AlignCenter,
   AlignJustify,
@@ -33,9 +33,9 @@ import {
   Undo2,
   Unlink,
 } from 'lucide-react';
-import { MediaPicker } from '@/components/admin/media-picker';
 import { Modal } from '@/components/admin/modal';
 import { buildExtensions } from '@/components/editor/extensions';
+import { insertImageFiles } from '@/components/editor/image';
 import { isSafeHref } from '@/lib/content/sanitize';
 import type { Doc } from '@/lib/content/types';
 
@@ -113,7 +113,7 @@ const Sep = () => <span aria-hidden className="mx-1 h-6 w-px bg-line" />;
 
 function Toolbar({ editor }: { editor: Editor }) {
   const [linkOpen, setLinkOpen] = useState(false);
-  const [mediaOpen, setMediaOpen] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
   const s = useEditorState({
     editor,
     selector: ({ editor: e }) => ({
@@ -175,25 +175,35 @@ function Toolbar({ editor }: { editor: Editor }) {
         <ToolButton label="Caixa de atenção" onClick={() => c().setCallout('atencao').run()}><TriangleAlert size={s16} /></ToolButton>
         <ToolButton label="Caixa de dica" onClick={() => c().setCallout('dica').run()}><Lightbulb size={s16} /></ToolButton>
         <Sep />
-        <ToolButton label="Inserir imagem" onClick={() => setMediaOpen(true)}><ImagePlus size={s16} /></ToolButton>
+        <ToolButton label="Inserir imagem do computador (ou cole com Ctrl+V)" onClick={() => fileRef.current?.click()}><ImagePlus size={s16} /></ToolButton>
         <ToolButton label="Inserir tabela" onClick={() => c().insertTable({ rows: 3, cols: 3, withHeaderRow: true }).run()} disabled={s.table}><TableIcon size={s16} /></ToolButton>
       </div>
-      <LinkModal editor={editor} open={linkOpen} onClose={() => setLinkOpen(false)} />
-      <MediaPicker
-        open={mediaOpen}
-        onClose={() => setMediaOpen(false)}
-        title="Inserir imagem no texto"
-        onPick={(m) =>
-          editor
-            .chain()
-            .focus()
-            .insertContent({ type: 'image', attrs: { src: m.public_url, alt: m.alt_text, mediaId: m.id, caption: m.caption, width: m.width, height: m.height, align: 'center' } })
-            .run()
-        }
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+        multiple
+        hidden
+        aria-hidden
+        tabIndex={-1}
+        onChange={(e) => {
+          const files = Array.from(e.target.files ?? []);
+          e.target.value = '';
+          void insertImageFiles(editor, files);
+        }}
       />
+      <LinkModal editor={editor} open={linkOpen} onClose={() => setLinkOpen(false)} />
     </>
   );
 }
+
+/** Atalhos de tamanho da imagem (% da largura do texto). */
+const IMAGE_SIZES: [number, string][] = [
+  [33, 'Pequena'],
+  [50, 'Média'],
+  [75, 'Grande'],
+  [100, 'Largura total'],
+];
 
 /** Barra contextual: aparece quando há tabela, imagem ou caixa de destaque selecionada. */
 function ContextBar({ editor }: { editor: Editor }) {
@@ -203,7 +213,7 @@ function ContextBar({ editor }: { editor: Editor }) {
       table: e.isActive('table'),
       image: e.isActive('image'),
       callout: e.isActive('callout'),
-      imageAttrs: e.isActive('image') ? (e.getAttributes('image') as { alt?: string; caption?: string; align?: string }) : null,
+      imageAttrs: e.isActive('image') ? (e.getAttributes('image') as { alt?: string | null; caption?: string | null; size?: number | null }) : null,
     }),
   });
   if (!s.table && !s.image && !s.callout) return null;
@@ -226,10 +236,24 @@ function ContextBar({ editor }: { editor: Editor }) {
       {s.image && s.imageAttrs ? (
         <>
           <span className="mr-1 font-medium text-ink">Imagem:</span>
+          <span role="group" aria-label="Tamanho da imagem" className="flex flex-wrap gap-1">
+            {IMAGE_SIZES.map(([size, name]) => (
+              <button
+                key={size}
+                type="button"
+                className={`${btn} aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white`}
+                aria-pressed={s.imageAttrs?.size === size}
+                onClick={() => c().updateAttributes('image', { size }).run()}
+              >
+                {name}
+              </button>
+            ))}
+          </span>
           <label className="flex items-center gap-1">
-            <span className="text-xs">Texto alternativo</span>
+            <span className="text-xs">Descrição</span>
             <input
-              className="field h-8 min-h-8 w-56 py-1 text-sm"
+              className="field h-8 min-h-8 w-52 py-1 text-sm"
+              placeholder="O que a imagem mostra"
               defaultValue={s.imageAttrs.alt ?? ''}
               key={`alt-${s.imageAttrs.alt}`}
               onBlur={(e) => editor.chain().updateAttributes('image', { alt: e.target.value.slice(0, 300) }).run()}
@@ -238,23 +262,15 @@ function ContextBar({ editor }: { editor: Editor }) {
           <label className="flex items-center gap-1">
             <span className="text-xs">Legenda</span>
             <input
-              className="field h-8 min-h-8 w-56 py-1 text-sm"
+              className="field h-8 min-h-8 w-52 py-1 text-sm"
+              placeholder="Opcional"
               defaultValue={s.imageAttrs.caption ?? ''}
               key={`cap-${s.imageAttrs.caption}`}
               onBlur={(e) => editor.chain().updateAttributes('image', { caption: e.target.value.slice(0, 500) || null }).run()}
             />
           </label>
-          <select
-            aria-label="Alinhamento da imagem"
-            className="field h-8 min-h-8 w-auto py-0 text-sm"
-            value={s.imageAttrs.align ?? 'center'}
-            onChange={(e) => editor.chain().focus().updateAttributes('image', { align: e.target.value }).run()}
-          >
-            <option value="center">Centralizada</option>
-            <option value="left">À esquerda</option>
-            <option value="right">À direita</option>
-            <option value="wide">Largura total</option>
-          </select>
+          <button type="button" className={`${btn} text-danger`} onClick={() => c().deleteSelection().run()}><Trash2 aria-hidden size={14} /> Excluir imagem</button>
+          <span className="basis-full text-xs text-muted">Dica: para ajustar o tamanho, arraste o quadradinho dourado no canto da imagem.</span>
         </>
       ) : null}
       {s.callout && !s.table ? (

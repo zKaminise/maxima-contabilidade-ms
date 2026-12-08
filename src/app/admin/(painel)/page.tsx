@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { BookA, CalendarClock, Images, Newspaper } from 'lucide-react';
+import { BookA, CalendarClock, Newspaper } from 'lucide-react';
 import { requireStaff } from '@/lib/auth/staff';
 import { serverDb } from '@/lib/supabase/server';
 import { AdminHeader, Card, formatDateTime, formatDay } from '../_components/ui';
@@ -22,12 +22,11 @@ export default async function DashboardPage() {
     return q;
   };
 
-  const [artPub, artDraft, termPub, termDraft, media, reviewArticles, reviewTerms, recentArticles, recentTerms, scheduled] = await Promise.all([
+  const [artPub, artDraft, termPub, termDraft, reviewArticles, reviewTerms, recentArticles, recentTerms, scheduled] = await Promise.all([
     count('articles', 'published'),
     count('articles', 'draft'),
     count('glossary_terms', 'published'),
     count('glossary_terms', 'draft'),
-    db.from('media_assets').select('id', { count: 'exact', head: true }),
     db.from('articles').select('id, title, next_review_at, review_pending').is('deleted_at', null).or(`review_pending.eq.true,next_review_at.lte.${today}`).limit(5),
     db.from('glossary_terms').select('id, term, next_review_at, review_pending', { count: 'exact' }).is('deleted_at', null).or(`review_pending.eq.true,next_review_at.lte.${today}`).order('term').limit(5),
     db.from('articles').select('id, title, status, published_at, updated_at').is('deleted_at', null).order('updated_at', { ascending: false }).limit(5),
@@ -54,7 +53,6 @@ export default async function DashboardPage() {
     { label: 'Artigos publicados', value: artPub.count ?? 0, extra: `${artDraft.count ?? 0} em rascunho`, href: '/admin/blog', icon: Newspaper },
     { label: 'Termos publicados', value: termPub.count ?? 0, extra: `${termDraft.count ?? 0} em rascunho`, href: '/admin/glossario', icon: BookA },
     { label: 'Itens para revisar', value: (reviewArticles.data?.length ?? 0) + (reviewTerms.count ?? 0), extra: 'revisão marcada ou vencida', href: '/admin/revisoes', icon: CalendarClock },
-    { label: 'Imagens na biblioteca', value: media.count ?? 0, extra: 'fotos e ilustrações', href: '/admin/midia', icon: Images },
   ];
 
   return (
@@ -77,7 +75,7 @@ export default async function DashboardPage() {
         </div>
       ) : null}
 
-      <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <ul className="grid gap-4 sm:grid-cols-3">
         {stats.map(({ label, value, extra, href, icon: Icon }) => (
           <li key={label}>
             <Link href={href} className="group block rounded-md border border-line bg-white p-5 transition-colors hover:border-ink">

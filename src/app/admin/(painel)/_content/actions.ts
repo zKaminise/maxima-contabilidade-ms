@@ -13,7 +13,33 @@ import { REDIRECTS_TAG } from '@/lib/data/redirects';
 import { serverDb } from '@/lib/supabase/server';
 import type { ContentKind, Json } from '@/types/database';
 
-type SaveResult = { version: number; hasPendingDraft: boolean };
+type SaveResult = { version: number; hasPendingDraft: boolean; slug: string };
+type Db = Awaited<ReturnType<typeof serverDb>>;
+
+/**
+ * Endereço da página (slug), sempre automático: segue o título enquanto o conteúdo nunca
+ * foi publicado e fica fixo depois da primeira publicação, para não quebrar links já
+ * compartilhados. Se outro conteúdo já usa o endereço, acrescenta -2, -3…
+ */
+async function resolveSlug(db: Db, kind: ContentKind, id: string, raw: unknown): Promise<string> {
+  const table = kind === 'article' ? 'articles' : 'glossary_terms';
+  const { data: row, error } = await db.from(table).select('slug, published_at').eq('id', id).maybeSingle();
+  if (error) throw error;
+  if (!row) throw new ActionError('Conteúdo não encontrado. Recarregue a página.');
+  if (row.published_at) return row.slug;
+  const title = raw && typeof raw === 'object' && typeof (raw as { title?: unknown }).title === 'string' ? (raw as { title: string }).title : '';
+  const base = slugify(title, 150);
+  if (!base || base === row.slug) return row.slug;
+  const candidates = [base, ...Array.from({ length: 49 }, (_, i) => `${base}-${i + 2}`)];
+  const { data: taken, error: takenError } = await db.from(table).select('slug').neq('id', id).in('slug', candidates);
+  if (takenError) throw takenError;
+  const used = new Set((taken ?? []).map((t) => t.slug));
+  return candidates.find((c) => !used.has(c)) ?? row.slug;
+}
+
+function withSlug(raw: unknown, slug: string) {
+  return { ...(raw && typeof raw === 'object' ? raw : {}), slug };
+}
 
 /** Valida, sanitiza e completa os dados vindos do editor. */
 function buildPayload(kind: ContentKind, raw: unknown) {
@@ -73,12 +99,13 @@ async function createContent(kind: ContentKind, formData: FormData): Promise<nev
 export async function saveContentAction(kind: ContentKind, id: string, raw: unknown, expectedVersion: number): Promise<ActionResult<SaveResult>> {
   return runAction(async () => {
     await assertStaff();
-    const payload = buildPayload(kind, raw);
     const db = await serverDb();
+    const slug = await resolveSlug(db, kind, id, raw);
+    const payload = buildPayload(kind, withSlug(raw, slug));
     const { data, error } = await db.rpc('save_content', { p_kind: kind, p_id: id, p_data: payload as Json, p_expected_version: expectedVersion });
     if (error) throw error;
     const result = data as { version: number; has_pending_draft: boolean };
-    return { version: result.version, hasPendingDraft: result.has_pending_draft };
+    return { version: result.version, hasPendingDraft: result.has_pending_draft, slug };
   });
 }
 
@@ -88,10 +115,12 @@ export async function publishContentAction(
   raw: unknown,
   expectedVersion: number,
   publishAt?: string | null,
-): Promise<ActionResult<{ version: number; action: string }>> {
+): Promise<ActionResult<{ version: number; action: string; slug: string }>> {
   return runAction(async () => {
     await assertStaff();
-    const payload = buildPayload(kind, raw);
+    const db = await serverDb();
+    const slug = await resolveSlug(db, kind, id, raw);
+    const payload = buildPayload(kind, withSlug(raw, slug));
     const problems = publishProblems(kind, payload as { content_text: string; excerpt?: string; short_definition?: string });
     if (problems.length) throw new ActionError(problems.join(' '));
     let when: string | undefined;
@@ -100,7 +129,6 @@ export async function publishContentAction(
       if (Number.isNaN(date.getTime())) throw new ActionError('Data de agendamento inválida.');
       when = date.toISOString();
     }
-    const db = await serverDb();
     const { data, error } = await db.rpc('publish_content', {
       p_kind: kind,
       p_id: id,
@@ -110,7 +138,7 @@ export async function publishContentAction(
     });
     if (error) throw error;
     invalidatePublic(kind);
-    return data as { version: number; action: string };
+    return { ...(data as { version: number; action: string }), slug };
   });
 }
 

@@ -8,7 +8,7 @@ e painel administrativo próprio para a equipe publicar e revisar conteúdo.
   frequentes, contato e política de privacidade.
 - **Painel (`/admin`)**: editor de texto no estilo Word com salvamento automático, pré-visualização, rascunhos
   separados da versão publicada, agendamento, histórico de versões com restauração, fila de revisão técnica,
-  biblioteca de mídia, categorias, links úteis, perguntas frequentes, configurações e usuários.
+  envio de imagens direto no editor, categorias, links úteis, perguntas frequentes, configurações e usuários.
 - **Migração**: scripts idempotentes que trazem os 7 artigos e os 1.248 termos do site anterior, com relatório e
   redirecionamentos das URLs antigas.
 

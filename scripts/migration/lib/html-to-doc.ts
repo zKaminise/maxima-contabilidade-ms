@@ -121,7 +121,6 @@ export function htmlToDoc(html: string, options: ConvertOptions = {}): Doc {
         caption: caption ?? null,
         width: Number($(el).attr('width')) || null,
         height: Number($(el).attr('height')) || null,
-        align: 'center',
       },
     };
   };

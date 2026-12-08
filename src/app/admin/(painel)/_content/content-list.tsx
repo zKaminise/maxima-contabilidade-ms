@@ -1,11 +1,13 @@
 import Link from 'next/link';
 import { AlertCircle, Search } from 'lucide-react';
 import { Pagination } from '@/components/site/pagination';
+import { getStaff } from '@/lib/auth/staff';
 import { GLOSSARY_LETTERS } from '@/lib/content/text';
 import { buildQuery, pageParam, stringParam } from '@/lib/site/params';
 import { serverDb } from '@/lib/supabase/server';
 import type { ContentKind, ContentStatus } from '@/types/database';
 import { EmptyState, formatDateTime } from '../../_components/ui';
+import { DeleteRowButton } from './delete-row-button';
 import { StatusBadge } from './status-badge';
 
 const PAGE_SIZE = 30;
@@ -43,6 +45,8 @@ export async function ContentList({ kind, searchParams }: { kind: ContentKind; s
   const nowIso = new Date().toISOString();
 
   const db = await serverDb();
+  // Excluir é só para administradores (o banco também confere).
+  const canDelete = (await getStaff())?.role === 'admin';
   const categories = isArticle
     ? ((await db.from('categories').select('id, name').eq('content_type', 'article').order('sort_order')).data ?? [])
     : [];
@@ -170,6 +174,7 @@ export async function ContentList({ kind, searchParams }: { kind: ContentKind; s
                 <th scope="col" className="px-4 py-3 font-medium">{isArticle ? 'Título' : 'Termo'}</th>
                 <th scope="col" className="px-4 py-3 font-medium">Situação</th>
                 <th scope="col" className="px-4 py-3 font-medium">Última alteração</th>
+                {canDelete ? <th scope="col" className="px-4 py-3 font-medium"><span className="sr-only">Ações</span></th> : null}
               </tr>
             </thead>
             <tbody className="divide-y divide-line">
@@ -195,6 +200,11 @@ export async function ContentList({ kind, searchParams }: { kind: ContentKind; s
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDateTime(r.updated_at)}</td>
+                    {canDelete ? (
+                      <td className="w-px px-4 py-2 text-right">
+                        <DeleteRowButton kind={kind} id={r.id} label={r.label || 'Sem título'} live={r.status === 'published' && !scheduled} />
+                      </td>
+                    ) : null}
                   </tr>
                 );
               })}

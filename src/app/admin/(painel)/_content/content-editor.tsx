@@ -7,10 +7,10 @@ import { toast } from 'sonner';
 import {
   Archive,
   CalendarClock,
+  ChevronDown,
   Eye,
   ExternalLink,
   History,
-  ImagePlus,
   Monitor,
   Plus,
   RotateCcw,
@@ -21,15 +21,16 @@ import {
   Undo2,
   X,
 } from 'lucide-react';
-import { MediaPicker, type PickedMedia } from '@/components/admin/media-picker';
+import type { PickedMedia } from '@/components/admin/media-picker';
 import { Modal } from '@/components/admin/modal';
 import { RichText } from '@/components/content/rich-text';
 import { RichTextEditor } from '@/components/editor/rich-text-editor';
 import { sanitizeDoc } from '@/lib/content/sanitize';
 import type { ReferenceInput } from '@/lib/content/schemas';
-import { canonicalTermFromTitle, GLOSSARY_LETTERS, letterForTerm, slugify } from '@/lib/content/text';
+import { canonicalTermFromTitle, GLOSSARY_LETTERS, letterForTerm } from '@/lib/content/text';
 import type { Doc } from '@/lib/content/types';
 import type { ContentKind, ContentStatus } from '@/types/database';
+import { CoverInput } from './cover-input';
 import {
   deleteContentAction,
   discardDraftAction,
@@ -111,8 +112,7 @@ export function ContentEditor({
   const [error, setError] = useState<string | null>(null);
   const [cover, setCover] = useState<PickedMedia | null>(initial.cover);
   const [relatedTerms, setRelatedTerms] = useState(initial.relatedTerms);
-  const [slugTouched, setSlugTouched] = useState(initial.everPublished || initial.data.slug !== slugify(initial.data.title));
-  const [modal, setModal] = useState<null | 'preview' | 'history' | 'schedule' | 'delete' | 'cover'>(null);
+  const [modal, setModal] = useState<null | 'preview' | 'history' | 'schedule' | 'delete'>(null);
   const [busy, startBusy] = useTransition();
 
   const versionRef = useRef(initial.version);
@@ -129,6 +129,9 @@ export function ContentEditor({
     setSaveState((s) => (s === 'conflict' ? s : 'dirty'));
   }, []);
 
+  // O endereço (slug) é decidido no servidor a cada salvamento; aqui só acompanha o resultado.
+  const applySlug = useCallback((slug: string) => setData((prev) => (prev.slug === slug ? prev : { ...prev, slug })), []);
+
   // Salvar ---------------------------------------------------------------
   const save = useCallback(async (): Promise<boolean> => {
     // Se já está salvando, o estado "dirty" dispara um novo salvamento em seguida.
@@ -141,6 +144,7 @@ export function ContentEditor({
     if (result.ok) {
       versionRef.current = result.data.version;
       setHasPendingDraft(result.data.hasPendingDraft);
+      applySlug(result.data.slug);
       setSavedAt(new Date());
       setError(null);
       setSaveState(dirtyRef.current ? 'dirty' : 'saved');
@@ -150,7 +154,7 @@ export function ContentEditor({
     setError(result.error);
     setSaveState(result.code === 'conflict' ? 'conflict' : 'error');
     return false;
-  }, [kind, id]);
+  }, [kind, id, applySlug]);
 
   // Autosave após alguns segundos sem digitar.
   useEffect(() => {
@@ -197,7 +201,7 @@ export function ContentEditor({
       setError(null);
       const scheduled = when && new Date(when) > new Date();
       setPublishedAt(when ? new Date(when).toISOString() : publishedAt ?? new Date().toISOString());
-      setSlugTouched(true);
+      applySlug(result.data.slug);
       setModal(null);
       toast.success(scheduled ? 'Publicação agendada.' : result.data.action === 'update' ? 'Publicação atualizada.' : 'Publicado no site.');
       router.refresh();
@@ -244,10 +248,7 @@ export function ContentEditor({
     });
 
   // Campos derivados ---------------------------------------------------------
-  const onTitleChange = (value: string) => {
-    update('title', value);
-    if (!slugTouched) update('slug', slugify(value));
-  };
+  const onTitleChange = (value: string) => update('title', value);
   const onTermChange = (value: string) => {
     update('term', value);
     update('alphabet_letter', letterForTerm(value || data.title));
@@ -309,29 +310,6 @@ export function ContentEditor({
               <input id="f-subtitle" className="field" value={data.subtitle ?? ''} maxLength={300} onChange={(e) => update('subtitle', e.target.value)} />
             </Field>
           ) : null}
-          <Field
-            label="Endereço (slug)"
-            htmlFor="f-slug"
-            hint={
-              initial.everPublished
-                ? 'Se você mudar o endereço, o antigo passa a redirecionar para o novo automaticamente.'
-                : 'Gerado a partir do título. Use letras minúsculas, números e hífens.'
-            }
-          >
-            <div className="flex items-center gap-2">
-              <span className="hidden shrink-0 text-sm text-muted sm:inline">{isArticle ? '/blog/' : '/glossario/'}</span>
-              <input
-                id="f-slug"
-                className="field font-mono text-sm"
-                value={data.slug}
-                maxLength={160}
-                onChange={(e) => {
-                  setSlugTouched(true);
-                  update('slug', slugify(e.target.value, 160) || e.target.value.toLowerCase());
-                }}
-              />
-            </div>
-          </Field>
           {isArticle ? (
             <Field label="Resumo" hint="Aparece na lista do blog, ao compartilhar e no Google. Uma ou duas frases." htmlFor="f-excerpt" count={[data.excerpt?.length ?? 0, 600]}>
               <textarea id="f-excerpt" className="field" rows={3} maxLength={600} value={data.excerpt ?? ''} onChange={(e) => update('excerpt', e.target.value)} />
@@ -379,130 +357,108 @@ export function ContentEditor({
                 </select>
               </Panel>
               <Panel title="Imagem de capa">
-                {cover ? (
-                  <div>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={cover.public_url} alt="" className="aspect-[16/10] w-full rounded object-cover" />
-                    <Field label="Texto alternativo" htmlFor="f-cover-alt" className="mt-3">
-                      <textarea id="f-cover-alt" className="field text-sm" rows={2} maxLength={300} value={data.cover_alt ?? ''} onChange={(e) => update('cover_alt', e.target.value)} />
-                    </Field>
-                    <div className="mt-3 flex gap-2">
-                      <button type="button" className="btn btn-outline btn-sm" onClick={() => setModal('cover')}>Trocar</button>
-                      <button
-                        type="button"
-                        className="btn btn-outline btn-sm"
-                        onClick={() => {
-                          setCover(null);
-                          update('cover_image_id', '');
-                        }}
-                      >
-                        Remover
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <button type="button" className="flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded border border-dashed border-line-strong text-sm text-muted hover:border-ink hover:text-ink" onClick={() => setModal('cover')}>
-                    <ImagePlus aria-hidden size={22} /> Escolher imagem de capa
-                  </button>
-                )}
-              </Panel>
-              <Panel title="Autoria">
-                <Field label="Nome do autor (opcional)" hint="Se ficar vazio, o artigo aparece como da Máxima Assessoria Contábil." htmlFor="f-author">
-                  <input id="f-author" className="field" maxLength={120} value={data.author_name ?? ''} onChange={(e) => update('author_name', e.target.value)} />
-                </Field>
-              </Panel>
-            </>
-          ) : (
-            <>
-              <Panel title="Letra do glossário">
-                <label className="sr-only" htmlFor="f-letter">Letra</label>
-                <select id="f-letter" className="field" value={data.alphabet_letter ?? 'A'} onChange={(e) => update('alphabet_letter', e.target.value)}>
-                  {GLOSSARY_LETTERS.map((l) => (
-                    <option key={l} value={l}>{l === '#' ? '# (números e símbolos)' : l}</option>
-                  ))}
-                </select>
-                <p className="mt-2 text-xs text-muted">Definida automaticamente pela primeira letra do termo.</p>
-              </Panel>
-              <Panel title="Sinônimos e palavras-chave">
-                <ListInput label="Sinônimos" hint="Separe por vírgula." value={data.synonyms ?? []} onChange={(v) => update('synonyms', v)} max={20} />
-                <ListInput label="Palavras-chave para a busca" hint="Separe por vírgula." value={data.keywords ?? []} onChange={(v) => update('keywords', v)} max={30} className="mt-4" />
-              </Panel>
-              <Panel title="Termos relacionados">
-                <RelatedTermsInput
-                  excludeId={id}
-                  value={relatedTerms}
-                  onChange={(terms) => {
-                    setRelatedTerms(terms);
-                    update('related_term_ids', terms.map((t) => t.id));
+                <CoverInput
+                  cover={cover}
+                  alt={data.cover_alt ?? ''}
+                  onAltChange={(v) => update('cover_alt', v)}
+                  onChange={(m) => {
+                    setCover(m);
+                    update('cover_image_id', m?.id ?? '');
+                    update('cover_alt', m?.alt_text ?? '');
                   }}
                 />
               </Panel>
             </>
-          )}
+          ) : null}
 
-          <Panel title="Revisão técnica">
-            <div className="grid grid-cols-2 gap-3">
-              <Field label="Revisado em" htmlFor="f-reviewed">
-                <input id="f-reviewed" type="date" className="field text-sm" value={data.last_reviewed_at} onChange={(e) => update('last_reviewed_at', e.target.value)} />
+          <MoreOptions summary={isArticle ? 'Autor, revisão técnica, Google e destaque' : 'Sinônimos, termos relacionados, letra, revisão técnica, Google e destaque'}>
+            {isArticle ? (
+              <Panel flat title="Autoria">
+                <Field label="Nome do autor (opcional)" hint="Se ficar vazio, o artigo aparece como da Máxima Assessoria Contábil." htmlFor="f-author">
+                  <input id="f-author" className="field" maxLength={120} value={data.author_name ?? ''} onChange={(e) => update('author_name', e.target.value)} />
+                </Field>
+              </Panel>
+            ) : (
+              <>
+                <Panel flat title="Sinônimos e palavras-chave">
+                  <ListInput label="Sinônimos" hint="Separe por vírgula." value={data.synonyms ?? []} onChange={(v) => update('synonyms', v)} max={20} />
+                  <ListInput label="Palavras-chave para a busca" hint="Separe por vírgula." value={data.keywords ?? []} onChange={(v) => update('keywords', v)} max={30} className="mt-4" />
+                </Panel>
+                <Panel flat title="Termos relacionados">
+                  <RelatedTermsInput
+                    excludeId={id}
+                    value={relatedTerms}
+                    onChange={(terms) => {
+                      setRelatedTerms(terms);
+                      update('related_term_ids', terms.map((t) => t.id));
+                    }}
+                  />
+                </Panel>
+                <Panel flat title="Letra do glossário">
+                  <label className="sr-only" htmlFor="f-letter">Letra</label>
+                  <select id="f-letter" className="field" value={data.alphabet_letter ?? 'A'} onChange={(e) => update('alphabet_letter', e.target.value)}>
+                    {GLOSSARY_LETTERS.map((l) => (
+                      <option key={l} value={l}>{l === '#' ? '# (números e símbolos)' : l}</option>
+                    ))}
+                  </select>
+                  <p className="mt-2 text-xs text-muted">Definida automaticamente pela primeira letra do termo.</p>
+                </Panel>
+              </>
+            )}
+            <Panel flat title="Revisão técnica">
+              <div className="grid grid-cols-2 gap-3">
+                <Field label="Revisado em" htmlFor="f-reviewed">
+                  <input id="f-reviewed" type="date" className="field text-sm" value={data.last_reviewed_at} onChange={(e) => update('last_reviewed_at', e.target.value)} />
+                </Field>
+                <Field label="Próxima revisão" htmlFor="f-next">
+                  <input id="f-next" type="date" className="field text-sm" value={data.next_review_at} onChange={(e) => update('next_review_at', e.target.value)} />
+                </Field>
+              </div>
+              <Field label="Revisado por" htmlFor="f-reviewer" className="mt-3">
+                <input id="f-reviewer" className="field text-sm" maxLength={120} value={data.reviewed_by} onChange={(e) => update('reviewed_by', e.target.value)} />
               </Field>
-              <Field label="Próxima revisão" htmlFor="f-next">
-                <input id="f-next" type="date" className="field text-sm" value={data.next_review_at} onChange={(e) => update('next_review_at', e.target.value)} />
+              <Field label="Notas internas" hint="Não aparecem no site." htmlFor="f-notes" className="mt-3">
+                <textarea id="f-notes" className="field text-sm" rows={3} maxLength={2000} value={data.review_notes} onChange={(e) => update('review_notes', e.target.value)} />
               </Field>
-            </div>
-            <Field label="Revisado por" htmlFor="f-reviewer" className="mt-3">
-              <input id="f-reviewer" className="field text-sm" maxLength={120} value={data.reviewed_by} onChange={(e) => update('reviewed_by', e.target.value)} />
-            </Field>
-            <Field label="Notas internas" hint="Não aparecem no site." htmlFor="f-notes" className="mt-3">
-              <textarea id="f-notes" className="field text-sm" rows={3} maxLength={2000} value={data.review_notes} onChange={(e) => update('review_notes', e.target.value)} />
-            </Field>
-            <label className="mt-3 flex items-start gap-2 text-sm">
-              <input type="checkbox" className="mt-1 size-4 accent-[var(--ink)]" checked={data.review_pending} onChange={(e) => update('review_pending', e.target.checked)} />
-              Precisa de revisão (aparece na lista de revisões)
-            </label>
-          </Panel>
+              <label className="mt-3 flex items-start gap-2 text-sm">
+                <input type="checkbox" className="mt-1 size-4 accent-[var(--ink)]" checked={data.review_pending} onChange={(e) => update('review_pending', e.target.checked)} />
+                Precisa de revisão (aparece na lista de revisões)
+              </label>
+            </Panel>
 
-          <Panel title="Google e compartilhamento">
-            <Field label="Título para o Google (opcional)" htmlFor="f-seo-title" count={[data.seo_title.length, 70]}>
-              <input id="f-seo-title" className="field text-sm" maxLength={70} value={data.seo_title} onChange={(e) => update('seo_title', e.target.value)} placeholder={data.title} />
-            </Field>
-            <Field label="Descrição para o Google (opcional)" htmlFor="f-seo-desc" count={[data.seo_description.length, 170]} className="mt-3">
-              <textarea
-                id="f-seo-desc"
-                className="field text-sm"
-                rows={3}
-                maxLength={170}
-                value={data.seo_description}
-                onChange={(e) => update('seo_description', e.target.value)}
-                placeholder={(isArticle ? data.excerpt : data.short_definition)?.slice(0, 160)}
-              />
-            </Field>
-            <div className="mt-4 rounded border border-line bg-white p-3 text-sm" aria-label="Prévia no Google">
-              <p className="truncate text-xs text-muted">maximacontabilidadems.com.br{publicPath}</p>
-              <p className="mt-0.5 line-clamp-1 text-[#1a0dab]">{data.seo_title || data.title || 'Título'}</p>
-              <p className="line-clamp-2 text-xs text-muted">{data.seo_description || (isArticle ? data.excerpt : data.short_definition) || 'Descrição'}</p>
-            </div>
-          </Panel>
+            <Panel flat title="Google e compartilhamento">
+              <Field label="Título para o Google (opcional)" htmlFor="f-seo-title" count={[data.seo_title.length, 70]}>
+                <input id="f-seo-title" className="field text-sm" maxLength={70} value={data.seo_title} onChange={(e) => update('seo_title', e.target.value)} placeholder={data.title} />
+              </Field>
+              <Field label="Descrição para o Google (opcional)" htmlFor="f-seo-desc" count={[data.seo_description.length, 170]} className="mt-3">
+                <textarea
+                  id="f-seo-desc"
+                  className="field text-sm"
+                  rows={3}
+                  maxLength={170}
+                  value={data.seo_description}
+                  onChange={(e) => update('seo_description', e.target.value)}
+                  placeholder={(isArticle ? data.excerpt : data.short_definition)?.slice(0, 160)}
+                />
+              </Field>
+              <div className="mt-4 rounded border border-line bg-white p-3 text-sm" aria-label="Prévia no Google">
+                <p className="truncate text-xs text-muted">maximacontabilidadems.com.br{publicPath}</p>
+                <p className="mt-0.5 line-clamp-1 text-[#1a0dab]">{data.seo_title || data.title || 'Título'}</p>
+                <p className="line-clamp-2 text-xs text-muted">{data.seo_description || (isArticle ? data.excerpt : data.short_definition) || 'Descrição'}</p>
+              </div>
+            </Panel>
 
-          <Panel title="Destaque">
-            <label className="flex items-start gap-2 text-sm">
-              <input type="checkbox" className="mt-1 size-4 accent-[var(--ink)]" checked={data.featured} onChange={(e) => update('featured', e.target.checked)} />
-              {isArticle ? 'Destacar este artigo' : 'Destacar este termo no glossário'}
-            </label>
-          </Panel>
+            <Panel flat title="Destaque">
+              <label className="flex items-start gap-2 text-sm">
+                <input type="checkbox" className="mt-1 size-4 accent-[var(--ink)]" checked={data.featured} onChange={(e) => update('featured', e.target.checked)} />
+                {isArticle ? 'Destacar este artigo' : 'Destacar este termo no glossário'}
+              </label>
+            </Panel>
+          </MoreOptions>
         </aside>
       </div>
 
       {/* Diálogos ------------------------------------------------------------ */}
-      <MediaPicker
-        open={modal === 'cover'}
-        onClose={() => setModal(null)}
-        title="Imagem de capa"
-        onPick={(m) => {
-          setCover(m);
-          update('cover_image_id', m.id);
-          update('cover_alt', m.alt_text);
-        }}
-      />
       <PreviewModal open={modal === 'preview'} onClose={() => setModal(null)} data={data} kind={kind} cover={cover} />
       <HistoryModal open={modal === 'history'} onClose={() => setModal(null)} kind={kind} id={id} />
       <ScheduleModal open={modal === 'schedule'} onClose={() => setModal(null)} busy={busy} onConfirm={(when) => publish(when)} />
@@ -660,12 +616,28 @@ function PublicationActions(props: {
   );
 }
 
-function Panel({ title, children }: { title: string; children: ReactNode }) {
+function Panel({ title, children, flat }: { title: string; children: ReactNode; flat?: boolean }) {
   return (
-    <section className="rounded-md border border-line bg-white p-4" aria-label={title}>
+    <section className={flat ? 'border-t border-line p-4 first:border-t-0' : 'rounded-md border border-line bg-white p-4'} aria-label={title}>
       <h2 className="mb-3 font-sans text-sm font-semibold text-ink">{title}</h2>
       {children}
     </section>
+  );
+}
+
+/** Campos que a maioria dos conteúdos não precisa mexer: ficam recolhidos. */
+function MoreOptions({ summary, children }: { summary: string; children: ReactNode }) {
+  return (
+    <details className="group rounded-md border border-line bg-white">
+      <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-md px-4 py-3 hover:bg-paper [&::-webkit-details-marker]:hidden">
+        <span>
+          <span className="block font-sans text-sm font-semibold text-ink">Mais opções</span>
+          <span className="block text-xs text-muted">{summary}</span>
+        </span>
+        <ChevronDown aria-hidden size={18} className="shrink-0 text-muted transition-transform group-open:rotate-180" />
+      </summary>
+      <div className="border-t border-line">{children}</div>
+    </details>
   );
 }
 
@@ -884,7 +856,7 @@ function HistoryModal({ open, onClose, kind, id }: { open: boolean; onClose: () 
     <Modal open={open} onClose={onClose} title="Histórico de versões">
       <p className="text-sm text-muted">
         Cada publicação, despublicação e restauração gera uma versão. Restaurar não apaga nada: a versão escolhida vira a
-        versão de trabalho, e você decide quando publicar. O endereço (slug) atual é mantido.
+        versão de trabalho, e você decide quando publicar. O endereço da página continua o mesmo.
       </p>
       {error ? <p role="alert" className="mt-4 text-danger">{error}</p> : null}
       {!items && !error ? <p className="mt-6 text-muted">Carregando…</p> : null}

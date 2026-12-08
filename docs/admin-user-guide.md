@@ -18,8 +18,7 @@ Esqueceu a senha? Fale com o responsável técnico do site (veja "Usuários", no
 | **Blog** | Lista de artigos. Criar, editar, publicar |
 | **Glossário** | Lista de termos A–Z. Criar, editar, publicar |
 | **Revisões** | Conteúdos marcados para revisão ou com a data de revisão vencida |
-| **Mídia** | Fotos e imagens usadas no site |
-| **Categorias** | Assuntos que organizam o blog |
+| **Categorias** | Assuntos que organizam o blog (e a ordem em que aparecem) |
 | **Links úteis** | Links de órgãos públicos, certidões e conselhos (CRCs) |
 | **Configurações** | Telefone, WhatsApp, endereço, horário, equipe e perguntas frequentes (só administradores) |
 | **Usuários** | Quem pode entrar no painel (só administradores) |
@@ -32,7 +31,14 @@ Esqueceu a senha? Fale com o responsável técnico do site (veja "Usuários", no
 3. Preencha:
    - **Resumo**: uma ou duas frases. Aparece na lista do blog e no Google. É obrigatório para publicar.
    - **Conteúdo**: o texto do artigo (veja "Usar o editor de texto" abaixo).
-   - Na coluna da direita: **Categoria**, **Imagem de capa** (com texto alternativo) e, se quiser, o nome do autor.
+   - Na coluna da direita: **Categoria** e **Imagem de capa**. Para a capa, clique na área tracejada e escolha a
+     foto no computador, arraste a foto para lá ou cole com `Ctrl + V`. Para reaproveitar uma imagem já usada,
+     clique em **Usar uma imagem já enviada**.
+   - Autor, revisão técnica, Google e destaque ficam em **Mais opções**, recolhido. Só abra se precisar.
+
+O endereço da página (por exemplo, `/blog/como-abrir-um-mei`) é criado sozinho a partir do título. Enquanto o artigo
+nunca foi publicado, ele acompanha o título. Depois da primeira publicação fica fixo, para não quebrar links que já
+foram compartilhados.
 4. O painel **salva sozinho** alguns segundos depois que você para de digitar. No alto da tela aparece
    "Salvando…" e depois "Salvo às 10:42". Para salvar na hora, use o botão **Salvar** ou `Ctrl + S`.
 5. Clique em **Pré-visualizar** para ver como o artigo vai ficar no computador e no celular.
@@ -53,7 +59,8 @@ aparece um aviso amarelo. Quando terminar, clique em **Atualizar publicação**.
 
 - **Despublicar**: o artigo sai do site e volta a ser rascunho.
 - **Arquivar**: o artigo sai do site e da lista principal (dá para ver em "Situação: Arquivados" e trazer de volta).
-- **Excluir**: só administradores. Use apenas para conteúdo criado por engano.
+- **Excluir**: só administradores. Use apenas para conteúdo criado por engano. Dá para excluir de dentro do
+  editor ou direto na lista do Blog e do Glossário, pela lixeira no fim de cada linha (pede confirmação).
 
 ## Criar um termo do glossário
 
@@ -62,8 +69,10 @@ aparece um aviso amarelo. Quando terminar, clique em **Atualizar publicação**.
 3. Confira o campo **Termo**: é o nome que aparece na lista A–Z ("Pró-labore"). O painel sugere sozinho.
 4. A **letra** é escolhida automaticamente pela primeira letra do termo.
 5. Preencha a **Definição curta** (até três frases, obrigatória para publicar) e o **Conteúdo**.
-6. Em **Termos relacionados**, busque e adicione outros termos que ajudam a entender este.
-7. **Sinônimos** e **palavras-chave** ajudam a busca do site a encontrar o termo.
+6. Em **Mais opções** (recolhido, na coluna da direita) ficam **Sinônimos**, **palavras-chave** e **Termos
+   relacionados**. São opcionais: ajudam a busca do site e ligam termos parecidos.
+
+Como no blog, o endereço da página é criado sozinho a partir do título.
 
 ## Usar o editor de texto
 
@@ -75,11 +84,18 @@ A barra de ferramentas funciona como no Word:
 - **Link**: selecione o texto, clique no ícone de corrente e cole o endereço. Links para outros sites abrem em nova aba.
 - **Listas** com marcadores ou numeradas, **citação** e **linha divisória**.
 - **Caixas de destaque**: Informação (azul), Atenção (dourada) e Dica. Use para prazos e alertas importantes.
-- **Imagem**: abre a biblioteca de mídia. Toda imagem precisa de texto alternativo.
+- **Imagem**: clique no ícone de imagem e escolha a foto no computador. Também dá para **colar** (`Ctrl + V`) uma
+  imagem copiada ou um print, ou **arrastar** o arquivo para dentro do texto. A imagem fica sempre centralizada.
+  - Para mudar o tamanho, clique na imagem e arraste o **quadradinho dourado** do canto inferior direito. Ou use os
+    botões **Pequena**, **Média**, **Grande** e **Largura total** que aparecem na barra acima do texto.
+  - Na mesma barra dá para escrever uma **descrição** (opcional, ajuda quem usa leitor de tela e o Google), uma
+    **legenda** e **excluir** a imagem.
 - **Tabela**: insere uma tabela. Clique dentro dela para adicionar ou remover linhas e colunas.
 - **Desfazer** (`Ctrl + Z`) e **Refazer** (`Ctrl + Y`).
 
-Dica: ao colar texto de outro lugar, confira a formatação. O painel remove formatações que o site não usa.
+Dica: ao colar texto de outro lugar, confira a formatação. O painel remove formatações que o site não usa. Imagens
+que vierem junto com um texto copiado de outro site não são coladas (o site só mostra imagens enviadas por aqui): copie
+só a imagem e cole de novo.
 
 ## Fontes e revisão técnica
 
@@ -107,20 +123,19 @@ painel para de salvar. Copie o que você escreveu (se precisar), clique em **Rec
 Em **Google e compartilhamento** você pode escrever um título (até 70 caracteres) e uma descrição (até 170) só para o
 Google. Se deixar em branco, o site usa o título e o resumo. A prévia mostra como deve aparecer na busca.
 
-## Mídia
+## Imagens
 
-- **Enviar imagens**: arraste as fotos ou escolha no computador. Escreva o texto alternativo de cada uma e clique em
-  **Enviar**. As imagens são reduzidas e otimizadas automaticamente.
-- Clique numa imagem para editar texto alternativo, legenda, fonte e licença.
-- Uma imagem usada em algum conteúdo não pode ser excluída. A tela mostra onde ela está sendo usada.
+Não existe uma tela separada de imagens: elas são enviadas direto no editor (no texto ou na capa) e reduzidas e
+otimizadas automaticamente.
 
-**Texto alternativo** descreve a imagem para quem não enxerga: "Contadora conferindo notas fiscais na mesa". Evite
-"imagem", "foto" ou o nome do arquivo.
+A **descrição** da imagem é opcional, mas vale escrever quando a imagem traz informação: "Contadora conferindo notas
+fiscais na mesa". Evite "imagem", "foto" ou o nome do arquivo.
 
 ## Categorias e links úteis
 
-- **Categorias**: crie, renomeie ou reordene os assuntos do blog. Ao excluir uma categoria, os artigos dela ficam
-  "sem categoria".
+- **Categorias**: crie, renomeie ou exclua os assuntos do blog. A ordem da lista é a ordem dos filtros no blog:
+  arraste a categoria pelo ícone de pontinhos ou use as setas. A ordem é salva sozinha. Ao excluir uma categoria, os
+  artigos dela ficam "sem categoria".
 - **Links úteis**: escolha a seção (Links úteis, Certidões ou Conselhos), o grupo, o nome e o endereço. Desmarque
   **Mostrar no site** para esconder um link sem apagar.
 

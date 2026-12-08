@@ -32,7 +32,6 @@ const BLOCK_TYPES = new Set([
 ]);
 const INLINE_TYPES = new Set(['text', 'hardBreak']);
 const ALIGNS = new Set(['left', 'center', 'right', 'justify']);
-const IMAGE_ALIGNS = new Set(['center', 'left', 'right', 'wide']);
 
 const LOCAL_BASE = 'https://local.invalid';
 
@@ -111,6 +110,7 @@ function str(value: unknown, max: number): string | null {
 }
 
 function num(value: unknown, min: number, max: number): number | null {
+  if (value === null || value === undefined || value === '') return null;
   const n = typeof value === 'number' ? value : Number(value);
   if (!Number.isFinite(n)) return null;
   return Math.min(max, Math.max(min, Math.round(n)));
@@ -253,7 +253,6 @@ function cleanBlock(node: DocNode, ctx: Ctx): DocNode | DocNode[] | null {
       return { type: 'horizontalRule' };
     case 'image': {
       if (!isSafeImageSrc(attrs.src)) return null;
-      const align = str(attrs.align, 10);
       return {
         type: 'image',
         attrs: {
@@ -263,7 +262,8 @@ function cleanBlock(node: DocNode, ctx: Ctx): DocNode | DocNode[] | null {
           caption: str(attrs.caption, 500),
           width: num(attrs.width, 40, 2400),
           height: num(attrs.height, 40, 2400),
-          align: align && IMAGE_ALIGNS.has(align) ? align : 'center',
+          // Largura em % da coluna de texto; vazio = tamanho natural.
+          size: num(attrs.size, 10, 100),
           mediaId: typeof attrs.mediaId === 'string' && /^[0-9a-f-]{36}$/i.test(attrs.mediaId) ? attrs.mediaId : null,
         },
       };
