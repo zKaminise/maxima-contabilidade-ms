@@ -1,5 +1,6 @@
 import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
+import { isSameOriginPath } from '@/lib/content/sanitize';
 import { publicDb } from '@/lib/supabase/public';
 
 export const REDIRECTS_TAG = 'redirects';
@@ -13,7 +14,9 @@ export async function getRedirectMap(): Promise<Record<string, { to: string; sta
   return Object.fromEntries((data ?? []).map((r) => [r.source_path, { to: r.destination_path, status: r.status_code }]));
 }
 
+/** Só segue destinos do próprio site: um registro com `//outro.com` não vira redirecionamento aberto. */
 export async function findRedirect(path: string) {
   const map = await getRedirectMap();
-  return map[path] ?? null;
+  const target = map[path];
+  return target && isSameOriginPath(target.to) ? target : null;
 }

@@ -34,11 +34,27 @@ const INLINE_TYPES = new Set(['text', 'hardBreak']);
 const ALIGNS = new Set(['left', 'center', 'right', 'justify']);
 const IMAGE_ALIGNS = new Set(['center', 'left', 'right', 'wide']);
 
+const LOCAL_BASE = 'https://local.invalid';
+
+/**
+ * Caminho do próprio site (`/blog/x`, `/glossario?letra=a`). Não basta olhar o primeiro
+ * caractere: o navegador lê `/\outro.com` e `/<tab>/outro.com` como `//outro.com`, ou seja,
+ * outro domínio. Por isso o caminho é resolvido como o navegador faria e a origem é conferida.
+ */
+export function isSameOriginPath(path: unknown): path is string {
+  if (typeof path !== 'string' || !path.startsWith('/') || path.length > 2048) return false;
+  try {
+    return new URL(path, LOCAL_BASE).origin === LOCAL_BASE;
+  } catch {
+    return false;
+  }
+}
+
 export function isSafeHref(href: unknown): href is string {
   if (typeof href !== 'string') return false;
   const value = href.trim();
   if (!value || value.length > 2048) return false;
-  if (value.startsWith('/') && !value.startsWith('//')) return true;
+  if (value.startsWith('/')) return isSameOriginPath(value);
   if (value.startsWith('#')) return true;
   try {
     const url = new URL(value);
@@ -51,7 +67,7 @@ export function isSafeHref(href: unknown): href is string {
 export function isSafeImageSrc(src: unknown): src is string {
   if (typeof src !== 'string') return false;
   const value = src.trim();
-  if (value.startsWith('/') && !value.startsWith('//')) return true;
+  if (value.startsWith('/')) return isSameOriginPath(value);
   try {
     return new URL(value).protocol === 'https:';
   } catch {

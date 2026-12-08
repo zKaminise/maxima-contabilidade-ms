@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { toast } from 'sonner';
 import { Eye, EyeOff } from 'lucide-react';
+import { PASSWORD_HINT } from '@/lib/auth/password';
 import { updateNameAction, updatePasswordAction } from './actions';
 
 export function AccountForms({ name: initialName, email, role, mustSetPassword }: { name: string; email: string; role: string; mustSetPassword: boolean }) {
@@ -60,7 +61,7 @@ export function AccountForms({ name: initialName, email, role, mustSetPassword }
         {mustSetPassword ? (
           <p className="mt-1 text-sm text-ink">Você entrou por um link de convite ou de recuperação. Defina agora a senha que vai usar nos próximos acessos.</p>
         ) : (
-          <p className="mt-1 text-sm text-muted">Use pelo menos 12 caracteres, com letras e números. Evite senhas usadas em outros sites.</p>
+          <p className="mt-1 text-sm text-muted">{PASSWORD_HINT}</p>
         )}
         <form
           className="mt-4 space-y-4"
