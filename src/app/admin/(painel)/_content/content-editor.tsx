@@ -28,7 +28,7 @@ import { RichTextEditor } from '@/components/editor/rich-text-editor';
 import { sanitizeDoc } from '@/lib/content/sanitize';
 import type { ReferenceInput } from '@/lib/content/schemas';
 import { canonicalTermFromTitle, GLOSSARY_LETTERS, letterForTerm } from '@/lib/content/text';
-import type { Doc } from '@/lib/content/types';
+import { toPlainJson, type Doc } from '@/lib/content/types';
 import type { ContentKind, ContentStatus } from '@/types/database';
 import { CoverInput } from './cover-input';
 import {
@@ -139,7 +139,7 @@ export function ContentEditor({
     savingRef.current = true;
     dirtyRef.current = false;
     setSaveState('saving');
-    const result = await saveContentAction(kind, id, dataRef.current, versionRef.current);
+    const result = await saveContentAction(kind, id, toPlainJson(dataRef.current), versionRef.current);
     savingRef.current = false;
     if (result.ok) {
       versionRef.current = result.data.version;
@@ -185,7 +185,7 @@ export function ContentEditor({
   // Ações de publicação ----------------------------------------------------
   const publish = (when?: string | null) =>
     startBusy(async () => {
-      const result = await publishContentAction(kind, id, dataRef.current, versionRef.current, when);
+      const result = await publishContentAction(kind, id, toPlainJson(dataRef.current), versionRef.current, when);
       if (!result.ok) {
         setError(result.error);
         if (result.code === 'conflict') setSaveState('conflict');

@@ -37,7 +37,7 @@ import { Modal } from '@/components/admin/modal';
 import { buildExtensions } from '@/components/editor/extensions';
 import { insertImageFiles, parseImageAlign } from '@/components/editor/image';
 import { isSafeHref } from '@/lib/content/sanitize';
-import type { Doc } from '@/lib/content/types';
+import { toPlainJson, type Doc } from '@/lib/content/types';
 
 type Props = {
   value: Doc;
@@ -62,7 +62,7 @@ export function RichTextEditor({ value, onChange, placeholder = 'Comece a escrev
         lang: 'pt-BR',
       },
     },
-    onUpdate: ({ editor }) => onChange(editor.getJSON() as Doc),
+    onUpdate: ({ editor }) => onChange(toPlainJson(editor.getJSON()) as Doc),
   });
 
   if (!editor) {

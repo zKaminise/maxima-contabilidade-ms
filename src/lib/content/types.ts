@@ -22,6 +22,15 @@ export type DocNode = {
 
 export type Doc = { type: 'doc'; content: DocNode[] };
 
+/**
+ * Cópia em objetos simples. O ProseMirror cria os `attrs` com `Object.create(null)`, e o React
+ * não manda esse tipo de objeto para Server Actions como dado: no servidor ele vira uma
+ * "referência temporária" e ler `attrs.level` ou `attrs.src` quebra o salvamento.
+ */
+export function toPlainJson<T>(value: T): T {
+  return JSON.parse(JSON.stringify(value)) as T;
+}
+
 export const EMPTY_DOC: Doc = { type: 'doc', content: [] };
 
 export const CALLOUT_VARIANTS = ['info', 'atencao', 'dica'] as const;

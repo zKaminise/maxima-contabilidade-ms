@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { isSafeHref, isSafeImageSrc, sanitizeDoc } from '@/lib/content/sanitize';
+import { toPlainJson } from '@/lib/content/types';
 
 describe('isSafeHref', () => {
   it('aceita links internos, http(s), e-mail e telefone', () => {
@@ -90,5 +91,15 @@ describe('sanitizeDoc', () => {
     expect(a).toMatchObject({ size: 50, width: null, height: null, align: 'left' });
     expect(b).toMatchObject({ size: 100, align: 'right' });
     expect(c).toMatchObject({ size: null, width: 1200, height: 800, align: null });
+  });
+});
+
+describe('toPlainJson', () => {
+  it('troca objetos sem protótipo (como os attrs do ProseMirror) por objetos simples', () => {
+    const attrs = Object.assign(Object.create(null) as Record<string, unknown>, { level: 2 });
+    const doc = { type: 'doc', content: [{ type: 'heading', attrs, content: [{ type: 'text', text: 'Título' }] }] };
+    const plain = toPlainJson(doc);
+    expect(Object.getPrototypeOf(plain.content[0].attrs)).toBe(Object.prototype);
+    expect(plain).toEqual({ type: 'doc', content: [{ type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'Título' }] }] });
   });
 });
