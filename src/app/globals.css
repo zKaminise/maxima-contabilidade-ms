@@ -375,6 +375,30 @@
     width: 100%;
     height: auto;
   }
+  .prose-content .figure figcaption {
+    text-align: center;
+  }
+  /* data-align: posição na linha (sem o atributo = centralizada). */
+  .prose-content .figure[data-align="left"] {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  .prose-content .figure[data-align="right"] {
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .prose-content .figure[data-align="left"] img {
+    margin-left: 0;
+  }
+  .prose-content .figure[data-align="right"] img {
+    margin-right: 0;
+  }
+  .prose-content .figure[data-align="left"] figcaption {
+    text-align: left;
+  }
+  .prose-content .figure[data-align="right"] figcaption {
+    text-align: right;
+  }
   .prose-content figcaption {
     font-family: var(--font-sans);
     font-size: 0.875rem;
@@ -519,8 +543,21 @@
   color: var(--white);
   font: 600 0.75rem/1 var(--font-sans);
 }
-.editor-content .editor-figure figcaption {
-  text-align: center;
+.editor-content .editor-figure[data-align="left"] {
+  text-align: left;
+}
+.editor-content .editor-figure[data-align="right"] {
+  text-align: right;
+}
+/* À direita, o puxador vai para o canto esquerdo (o lado que se move). */
+.editor-figure[data-align="right"] .editor-resize-handle {
+  right: auto;
+  left: -10px;
+  cursor: nesw-resize;
+}
+.editor-figure[data-align="right"] .editor-size-badge {
+  right: auto;
+  left: 0.5rem;
 }
 .editor-upload-placeholder {
   display: block;

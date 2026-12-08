@@ -8,6 +8,10 @@ import { uploadImage } from '@/lib/media/upload-client';
 /** Menor tamanho aceito ao redimensionar (porcentagem da largura do texto). */
 export const MIN_IMAGE_SIZE = 15;
 
+/** Posição da imagem na linha. `null` = centralizada (padrão). */
+export type ImageAlign = 'left' | 'right' | null;
+export const parseImageAlign = (value: unknown): ImageAlign => (value === 'left' || value === 'right' ? value : null);
+
 const isImageFile = (file: File) => file.type.startsWith('image/');
 
 // Marcadores "Enviando imagem…" que acompanham a edição enquanto o envio não termina --------------
@@ -149,12 +153,13 @@ function pastePlugin(editor: Editor) {
   });
 }
 
-// Imagem no texto: sempre centralizada, com tamanho ajustável pelo canto ---------------------
+// Imagem no texto: tamanho ajustável pelo canto e posição pelos botões de alinhamento -------
 
 /**
  * Imagem do conteúdo. `size` é a largura em porcentagem da coluna de texto (vazio = tamanho
- * natural, limitado à largura do texto). Arrastar o quadradinho do canto inferior direito muda
- * o tamanho; a barra da imagem tem atalhos de tamanho para quem prefere o teclado.
+ * natural, limitado à largura do texto) e `align` a posição na linha (esquerda, centro ou
+ * direita; vazio = centro). Arrastar o quadradinho do canto muda o tamanho; a barra da imagem
+ * tem atalhos de tamanho e os botões de alinhamento da barra principal mudam a posição.
  */
 export const ContentImage = Image.extend({
   addAttributes() {
@@ -168,6 +173,11 @@ export const ContentImage = Image.extend({
           return Number.isFinite(n) && n >= MIN_IMAGE_SIZE && n <= 100 ? Math.round(n) : null;
         },
         renderHTML: (a) => (a.size ? { 'data-size': a.size } : {}),
+      },
+      align: {
+        default: null,
+        parseHTML: (el) => parseImageAlign(el.getAttribute('data-align')),
+        renderHTML: (a) => (a.align ? { 'data-align': a.align } : {}),
       },
       mediaId: { default: null, parseHTML: (el) => el.getAttribute('data-media-id'), renderHTML: (a) => (a.mediaId ? { 'data-media-id': a.mediaId } : {}) },
     };
@@ -196,12 +206,13 @@ export const ContentImage = Image.extend({
       const caption = dom.appendChild(document.createElement('figcaption'));
 
       const render = () => {
-        const { src, alt, width, height, size, caption: text } = node.attrs as {
+        const { src, alt, width, height, size, align, caption: text } = node.attrs as {
           src: string;
           alt: string | null;
           width: number | null;
           height: number | null;
           size: number | null;
+          align: string | null;
           caption: string | null;
         };
         if (img.getAttribute('src') !== src) img.setAttribute('src', src);
@@ -215,6 +226,7 @@ export const ContentImage = Image.extend({
         }
         frame.style.width = size ? `${size}%` : '';
         dom.dataset.sized = size ? 'true' : 'false';
+        dom.dataset.align = parseImageAlign(align) ?? 'center';
         caption.textContent = text ?? '';
         caption.hidden = !text;
       };
@@ -231,6 +243,10 @@ export const ContentImage = Image.extend({
         if (!full) return;
         const startX = e.clientX;
         const startWidth = frame.getBoundingClientRect().width;
+        // Centralizada, a largura muda o dobro do que o canto anda; à esquerda, o mesmo tanto;
+        // à direita o puxador fica no canto esquerdo, então arrastar para a esquerda aumenta.
+        const align = parseImageAlign(node.attrs.align);
+        const factor = align === 'left' ? 1 : align === 'right' ? -1 : 2;
         let size = Math.round((startWidth / full) * 100);
         resizing = true;
         dom.classList.add('is-resizing');
@@ -240,8 +256,7 @@ export const ContentImage = Image.extend({
         handle.setPointerCapture(e.pointerId);
 
         const move = (ev: PointerEvent) => {
-          // A imagem é centralizada: o canto anda metade do que a largura muda.
-          const raw = ((startWidth + (ev.clientX - startX) * 2) / full) * 100;
+          const raw = ((startWidth + (ev.clientX - startX) * factor) / full) * 100;
           size = raw >= 97 ? 100 : Math.min(100, Math.max(MIN_IMAGE_SIZE, Math.round(raw)));
           frame.style.width = `${size}%`;
           badge.textContent = `${size}%`;

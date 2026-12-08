@@ -264,6 +264,8 @@ function cleanBlock(node: DocNode, ctx: Ctx): DocNode | DocNode[] | null {
           height: num(attrs.height, 40, 2400),
           // Largura em % da coluna de texto; vazio = tamanho natural.
           size: num(attrs.size, 10, 100),
+          // Posição na linha; vazio = centralizada.
+          align: attrs.align === 'left' || attrs.align === 'right' ? attrs.align : null,
           mediaId: typeof attrs.mediaId === 'string' && /^[0-9a-f-]{36}$/i.test(attrs.mediaId) ? attrs.mediaId : null,
         },
       };

@@ -76,20 +76,19 @@ describe('sanitizeDoc', () => {
     expect(json).not.toContain('style');
   });
 
-  it('guarda o tamanho da imagem em % e não inventa largura quando ela falta', () => {
+  it('guarda tamanho (%) e posição da imagem e não inventa largura quando ela falta', () => {
     const src = 'https://exemplo.supabase.co/storage/v1/object/public/media/a.webp';
     const doc = sanitizeDoc({
       type: 'doc',
       content: [
         { type: 'image', attrs: { src, alt: '', size: 50, width: null, height: null, align: 'left' } },
-        { type: 'image', attrs: { src, size: 400 } },
-        { type: 'image', attrs: { src, size: 'abc', width: 1200, height: 800 } },
+        { type: 'image', attrs: { src, size: 400, align: 'right' } },
+        { type: 'image', attrs: { src, size: 'abc', width: 1200, height: 800, align: 'wide' } },
       ],
     });
     const [a, b, c] = doc.content.map((n) => n.attrs ?? {});
-    expect(a).toMatchObject({ size: 50, width: null, height: null });
-    expect(a).not.toHaveProperty('align');
-    expect(b.size).toBe(100);
-    expect(c).toMatchObject({ size: null, width: 1200, height: 800 });
+    expect(a).toMatchObject({ size: 50, width: null, height: null, align: 'left' });
+    expect(b).toMatchObject({ size: 100, align: 'right' });
+    expect(c).toMatchObject({ size: null, width: 1200, height: 800, align: null });
   });
 });

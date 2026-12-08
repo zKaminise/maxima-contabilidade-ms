@@ -35,7 +35,7 @@ import {
 } from 'lucide-react';
 import { Modal } from '@/components/admin/modal';
 import { buildExtensions } from '@/components/editor/extensions';
-import { insertImageFiles } from '@/components/editor/image';
+import { insertImageFiles, parseImageAlign } from '@/components/editor/image';
 import { isSafeHref } from '@/lib/content/sanitize';
 import type { Doc } from '@/lib/content/types';
 
@@ -135,6 +135,8 @@ function Toolbar({ editor }: { editor: Editor }) {
       justify: e.isActive({ textAlign: 'justify' }),
       table: e.isActive('table'),
       callout: e.isActive('callout'),
+      image: e.isActive('image'),
+      imageAlign: e.isActive('image') ? (parseImageAlign(e.getAttributes('image').align) ?? 'center') : null,
       canUndo: e.can().undo(),
       canRedo: e.can().redo(),
     }),
@@ -161,10 +163,31 @@ function Toolbar({ editor }: { editor: Editor }) {
         {s.link ? <ToolButton label="Remover link" onClick={() => c().extendMarkRange('link').unsetLink().run()}><Unlink size={s16} /></ToolButton> : null}
         <ToolButton label="Limpar formatação" onClick={() => c().unsetAllMarks().clearNodes().run()}><RemoveFormatting size={s16} /></ToolButton>
         <Sep />
-        <ToolButton label="Alinhar à esquerda" onClick={() => c().setTextAlign('left').run()} active={s.left}><AlignLeft size={s16} /></ToolButton>
-        <ToolButton label="Centralizar" onClick={() => c().setTextAlign('center').run()} active={s.center}><AlignCenter size={s16} /></ToolButton>
-        <ToolButton label="Alinhar à direita" onClick={() => c().setTextAlign('right').run()} active={s.right}><AlignRight size={s16} /></ToolButton>
-        <ToolButton label="Justificar" onClick={() => c().setTextAlign('justify').run()} active={s.justify}><AlignJustify size={s16} /></ToolButton>
+        {/* Com uma imagem selecionada, os mesmos botões mudam a posição da imagem na linha. */}
+        <ToolButton
+          label={s.image ? 'Imagem à esquerda' : 'Alinhar à esquerda'}
+          onClick={() => (s.image ? c().updateAttributes('image', { align: 'left' }).run() : c().setTextAlign('left').run())}
+          active={s.image ? s.imageAlign === 'left' : s.left}
+        >
+          <AlignLeft size={s16} />
+        </ToolButton>
+        <ToolButton
+          label={s.image ? 'Imagem no centro' : 'Centralizar'}
+          onClick={() => (s.image ? c().updateAttributes('image', { align: null }).run() : c().setTextAlign('center').run())}
+          active={s.image ? s.imageAlign === 'center' : s.center}
+        >
+          <AlignCenter size={s16} />
+        </ToolButton>
+        <ToolButton
+          label={s.image ? 'Imagem à direita' : 'Alinhar à direita'}
+          onClick={() => (s.image ? c().updateAttributes('image', { align: 'right' }).run() : c().setTextAlign('right').run())}
+          active={s.image ? s.imageAlign === 'right' : s.right}
+        >
+          <AlignRight size={s16} />
+        </ToolButton>
+        <ToolButton label="Justificar" onClick={() => c().setTextAlign('justify').run()} active={!s.image && s.justify} disabled={s.image}>
+          <AlignJustify size={s16} />
+        </ToolButton>
         <Sep />
         <ToolButton label="Lista com marcadores" onClick={() => c().toggleBulletList().run()} active={s.bullet}><List size={s16} /></ToolButton>
         <ToolButton label="Lista numerada" onClick={() => c().toggleOrderedList().run()} active={s.ordered}><ListOrdered size={s16} /></ToolButton>
@@ -270,7 +293,10 @@ function ContextBar({ editor }: { editor: Editor }) {
             />
           </label>
           <button type="button" className={`${btn} text-danger`} onClick={() => c().deleteSelection().run()}><Trash2 aria-hidden size={14} /> Excluir imagem</button>
-          <span className="basis-full text-xs text-muted">Dica: para ajustar o tamanho, arraste o quadradinho dourado no canto da imagem.</span>
+          <span className="basis-full text-xs text-muted">
+            Dica: arraste o quadradinho dourado no canto para mudar o tamanho. Para pôr a imagem à esquerda, no centro ou à
+            direita, use os botões de alinhamento da barra acima.
+          </span>
         </>
       ) : null}
       {s.callout && !s.table ? (

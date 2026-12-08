@@ -85,9 +85,11 @@ A barra de ferramentas funciona como no Word:
 - **Listas** com marcadores ou numeradas, **citação** e **linha divisória**.
 - **Caixas de destaque**: Informação (azul), Atenção (dourada) e Dica. Use para prazos e alertas importantes.
 - **Imagem**: clique no ícone de imagem e escolha a foto no computador. Também dá para **colar** (`Ctrl + V`) uma
-  imagem copiada ou um print, ou **arrastar** o arquivo para dentro do texto. A imagem fica sempre centralizada.
-  - Para mudar o tamanho, clique na imagem e arraste o **quadradinho dourado** do canto inferior direito. Ou use os
-    botões **Pequena**, **Média**, **Grande** e **Largura total** que aparecem na barra acima do texto.
+  imagem copiada ou um print, ou **arrastar** o arquivo para dentro do texto. A imagem entra centralizada.
+  - Para mudar o tamanho, clique na imagem e arraste o **quadradinho dourado** do canto. Ou use os botões
+    **Pequena**, **Média**, **Grande** e **Largura total** que aparecem na barra acima do texto.
+  - Para mudar a posição, clique na imagem e use os botões de **alinhamento** da barra de ferramentas: à esquerda,
+    no centro ou à direita. O texto não fica ao lado da imagem: ela ocupa a própria linha.
   - Na mesma barra dá para escrever uma **descrição** (opcional, ajuda quem usa leitor de tela e o Google), uma
     **legenda** e **excluir** a imagem.
 - **Tabela**: insere uma tabela. Clique dentro dela para adicionar ou remover linhas e colunas.
