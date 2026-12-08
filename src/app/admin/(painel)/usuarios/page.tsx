@@ -36,8 +36,9 @@ export default async function UsersPage() {
         <Card title="Como adicionar uma pessoa">
           <ol className="list-decimal space-y-2 pl-5 text-sm text-text">
             <li>No painel do Supabase do projeto, abra <strong>Authentication › Users</strong> e clique em <strong>Invite user</strong>.</li>
-            <li>Informe o e-mail da pessoa. Ela recebe um convite para criar a própria senha.</li>
-            <li>Volte a esta tela: a pessoa aparece com “Sem acesso”. Escolha o papel <strong>Editor</strong> ou <strong>Administrador</strong>.</li>
+            <li>Informe o e-mail da pessoa (uma caixa de e-mail real, que ela usa) e envie o convite.</li>
+            <li>Volte a esta tela e recarregue: a pessoa já aparece com “Sem acesso”. Escolha o papel <strong>Editor</strong> ou <strong>Administrador</strong>.</li>
+            <li>Só agora peça para ela abrir o e-mail do convite e criar a senha. Se ela abrir antes de ter um papel, o link é gasto: depois de liberar, ela usa “Esqueci minha senha” na tela de login.</li>
           </ol>
           <p className="mt-3 text-xs text-muted">
             Não existe cadastro público no site. Por segurança, o painel não cria contas nem guarda chaves de administração do banco.

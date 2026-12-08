@@ -13,8 +13,12 @@
 
 - Supabase Auth com e-mail e senha. **Cadastro público desativado** (`enable_signup = false`; no projeto hospedado,
   em Authentication › Sign In / Providers, "Allow new users to sign up" desligado).
-- Senha mínima de 12 caracteres com letras e números, validada no painel e configurada no Supabase. Recomenda-se
-  ativar "Leaked password protection" no Supabase (plano Pro).
+- Senha mínima de 12 caracteres com letras e números, validada no painel e configurada no Supabase. O painel também
+  recusa senhas óbvias: nome da empresa (inclusive com símbolos no lugar de letras, como "M@x1ma"), "senha", "admin",
+  sequências de teclado e o próprio e-mail (`src/lib/auth/password.ts`). Recomenda-se ativar "Leaked password
+  protection" no Supabase (plano Pro).
+- Contas novas entram por convite do Supabase. O papel é dado antes de a pessoa abrir o convite (`docs/deployment.md`);
+  senha digitada direto no Supabase não passa pelas regras do painel.
 - Login com mensagens genéricas (não revela se o e-mail existe); recuperação de senha com resposta neutra.
 - Links de convite/recuperação passam por `/auth/confirm` (verificação do token no servidor) e levam à tela "Minha
   conta" para definir a senha.
@@ -48,7 +52,24 @@ O advisor aponta funções `SECURITY DEFINER` executáveis por `anon`/`authentic
   gravar, e renderizado por componentes React. Testes cobrem `javascript:`, `data:`, URLs `//`, atributos `on*` e
   `style`.
 - Links externos abrem com `rel="noopener noreferrer"`.
-- JSON-LD é serializado com escape de `<`, `>` e `&`.
+- Caminhos internos (links e imagens do conteúdo, destinos de redirecionamento) são resolvidos como o navegador faria
+  e só valem se continuarem no próprio domínio (`isSameOriginPath`). Isso bloqueia `//outro.com`, `/\outro.com` e
+  variações com tabulação. A tabela `redirects` tem a mesma regra no banco.
+- JSON-LD é serializado por `serializeJsonLd()`: `<`, `>`, `&`, U+2028 e U+2029 viram sequências `\uXXXX`, então
+  nenhum texto do banco fecha a tag `<script>`. Testado em `tests/unit/security.test.ts`.
+
+### Revisão de 8/12/2026
+
+- **Corrigido:** o escape do JSON-LD não funcionava (trocava `<` por ele mesmo). Um título de artigo, termo ou
+  configuração com `</script><script>…` executaria código nas páginas públicas. Agora escapa de fato, com teste.
+- **Corrigido:** links internos como `/\outro.com` passavam pela checagem e levavam para outro domínio.
+- **Corrigido:** destinos de redirecionamento aceitavam `//outro.com` (redirecionamento aberto, só por administrador).
+- **Reforçado:** regras de senha contra senhas óbvias.
+- **Conferido sem problemas:** RLS ativo em todas as tabelas, com escrita só para equipe/admin; bucket de mídia aceita
+  só imagens (sem SVG), até 5 MB; todas as Server Actions chamam `assertStaff()`; login e recuperação não revelam se o
+  e-mail existe; destino pós-login limitado a `/admin`; cabeçalhos HTTP; `npm audit` sem vulnerabilidades.
+- **Ainda em aberto:** verificação em duas etapas (MFA) no painel; desligar o cadastro público e ajustar as URLs e os
+  modelos de e-mail no Supabase (`docs/deployment.md`, seção 1).
 
 ## Cabeçalhos HTTP
 

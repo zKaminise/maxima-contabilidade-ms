@@ -139,14 +139,29 @@ Para trocar fotos da equipe ou o logotipo, fale com a equipe técnica.
 
 ## Usuários (administradores)
 
-1. A equipe técnica (ou quem tem acesso ao Supabase) envia o convite para o e-mail da pessoa.
-2. A pessoa abre o e-mail, cria a senha e aparece na tela **Usuários** como "Sem acesso".
-3. Escolha o papel:
+Para dar acesso a uma pessoa nova (leva uns 3 minutos):
+
+1. Entre em [supabase.com/dashboard](https://supabase.com/dashboard), abra o projeto **maxima-contabilidade-ms** e vá
+   em **Authentication › Users**.
+2. Clique em **Add user › Send invitation** (ou **Invite user**), digite o e-mail da pessoa e envie. Use uma caixa de
+   e-mail real, que ela lê: é para lá que vão o convite e os links de "Esqueci minha senha".
+3. No painel do site, abra **Usuários** e recarregue a página. A pessoa já aparece como "Sem acesso". Escolha o papel:
    - **Editor**: escreve, publica e organiza conteúdo.
    - **Administrador**: tudo do editor, mais excluir, configurações e usuários.
-4. Para tirar o acesso de alguém, desmarque **Ativo** ou mude para "Sem acesso".
+4. Só então avise a pessoa para abrir o e-mail do convite. O link abre a tela **Minha conta**, onde ela cria a
+   própria senha. Ninguém mais precisa saber essa senha.
 
-Ninguém consegue mudar o próprio papel. Mantenha pelo menos dois administradores.
+Se ela abrir o convite antes do passo 3, o painel mostra "acesso negado" e o link deixa de valer. Depois de escolher o
+papel, peça para ela usar **Esqueci minha senha** na tela de login.
+
+Para tirar o acesso de alguém, desmarque **Ativo** ou mude para "Sem acesso". Ninguém consegue mudar o próprio papel.
+Mantenha pelo menos dois administradores.
+
+### Senha
+
+O painel recusa senhas com menos de 12 caracteres, sem números, com o nome da empresa (inclusive escrito como
+"M@xima"), com "senha" ou "admin", com sequências como 123456 ou com o próprio e-mail. São as primeiras tentativas
+de quem tenta invadir. O mais simples é deixar o navegador gerar e guardar a senha.
 
 ## Boas práticas
 

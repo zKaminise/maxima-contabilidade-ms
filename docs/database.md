@@ -11,6 +11,7 @@ As migrações ficam em `supabase/migrations/` e devem ser aplicadas em ordem:
 | `20261205120300_seed_base_content.sql` | Categorias, configurações do site e perguntas frequentes iniciais |
 | `20261205120400_public_search_definer.sql` | Funções de busca pública como `SECURITY DEFINER` |
 | `20261205120500_media_usage.sql` | Função que informa onde uma imagem é usada |
+| `20261208120000_harden_redirect_destination.sql` | Destino de redirecionamento só pode ser caminho do próprio site (sem `//` nem barra invertida) |
 
 Para aplicar em outro projeto: `npx supabase link --project-ref <ref>` e `npx supabase db push`, ou cole os arquivos
 em ordem no SQL Editor.

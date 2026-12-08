@@ -20,13 +20,24 @@
 
 ## 2. Primeiro administrador
 
-1. Em **Authentication › Users › Invite user**, convide o e-mail da pessoa responsável.
-2. A pessoa abre o convite, cai em `/admin/conta` e cria a própria senha.
-3. No **SQL Editor**, rode uma única vez:
+Antes, conclua os passos 2 a 5 da seção 1: sem a URL de `/auth/confirm` e os modelos de e-mail, o link do convite não
+funciona.
+
+1. Em **Authentication › Users › Add user › Send invitation**, convide o e-mail da pessoa responsável. Precisa ser uma
+   caixa de e-mail real e da própria cliente: convite e recuperação de senha chegam por ela, e quem controla esse
+   e-mail consegue trocar a senha do painel.
+2. **Antes de a pessoa abrir o convite**, no **SQL Editor**, rode uma única vez:
    ```sql
    select public.bootstrap_first_admin('email-da-pessoa@dominio.com.br');
    ```
-4. Os demais usuários são convidados do mesmo jeito e liberados em `/admin/usuarios` (sem SQL).
+   O convite já cria a conta, então a função encontra o e-mail.
+3. A pessoa abre o convite, cai em `/admin/conta` e cria a própria senha. O painel exige 12 caracteres ou mais e
+   recusa senhas óbvias (nome da empresa, "senha", "admin", 123456, o próprio e-mail).
+4. Os demais usuários são convidados do mesmo jeito e liberados em `/admin/usuarios`, sem SQL, também antes de abrirem
+   o convite (passo a passo em `docs/admin-user-guide.md`).
+
+Evite **Add user › Create new user** com senha digitada no Supabase: a senha não passa pelas regras do painel e
+precisaria ser repassada à pessoa.
 
 ## 3. Conteúdo
 
