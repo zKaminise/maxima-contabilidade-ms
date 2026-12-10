@@ -9,7 +9,7 @@ Next.js 16 (App Router, Cache Components) + React 19 + TypeScript estrito + Tail
 
 - Leia `node_modules/next/dist/docs/` antes de usar APIs do Next: esta versão difere do que você conhece
   (`proxy.ts` no lugar de middleware, `'use cache'`, `cacheTag`/`updateTag`, `instant`, `forbidden()`).
-- Visual: siga `DESIGN.md` (tokens, tipografia Archivo, treliça de cobogó; o painel `/admin` mantém o visual próprio).
+- Visual: siga `DESIGN.md` (tokens, tipografia Archivo, banners com foto do tema; sem treliça ou estampas; o painel `/admin` mantém o visual próprio).
 - Arquitetura e decisões: `docs/architecture.md`. Banco: `docs/database.md`. Segurança: `docs/security.md`.
 
 ## Comandos

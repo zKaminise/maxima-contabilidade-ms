@@ -96,7 +96,7 @@
       },
       "sun-soft": {
         "role": "primary",
-        "displayName": "Luz da treliça",
+        "displayName": "Sol claro",
         "canonical": "#f3dfa2",
         "tonalRamp": [
           "#3a3012",
@@ -431,7 +431,7 @@
       },
       "admin-heading": {
         "displayName": "admin-heading",
-        "purpose": "Títulos do painel (Newsreader), fora do mundo Cobogó."
+        "purpose": "Títulos do painel (Newsreader), fora do mundo do site."
       },
       "admin-body": {
         "displayName": "admin-body",
@@ -460,11 +460,6 @@
         "purpose": "Painéis brancos sobre o balcão (atalhos da home, canais de Contato)."
       },
       {
-        "name": "bubble",
-        "value": "0 1px 1px rgb(19 36 63 / 0.06), 0 6px 14px -10px rgb(19 36 63 / 0.35)",
-        "purpose": "Balão da mensagem do WhatsApp."
-      },
-      {
         "name": "float",
         "value": "0 2px 4px rgb(19 36 63 / 0.2), 0 10px 24px -6px rgb(19 36 63 / 0.45)",
         "purpose": "Botão flutuante do WhatsApp (com anel branco de 4px a 70%)."
@@ -479,7 +474,7 @@
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Curva do site (mundo Cobogó)."
+        "purpose": "Curva do site."
       },
       {
         "name": "ease",
@@ -487,19 +482,9 @@
         "purpose": "Curva do painel e transições antigas."
       },
       {
-        "name": "cobogo-sweep",
-        "value": "1400ms por abertura, atraso 85ms por coluna (da direita) + 22ms por linha + 250ms",
-        "purpose": "Momento de abertura da home; uma vez."
-      },
-      {
         "name": "sun-settle",
         "value": "1800ms, 150ms de atraso, desliza 40px",
         "purpose": "Entrada da luz no concreto (abertura e cabeçalho interno)."
-      },
-      {
-        "name": "wa-preview",
-        "value": "balão 360ms (+120ms), pontos 520ms (+220ms), texto 380ms (+680ms)",
-        "purpose": "A mensagem do WhatsApp se escreve."
       },
       {
         "name": "sun-pass",
@@ -509,7 +494,7 @@
       {
         "name": "lattice-hover",
         "value": "opacidade 240ms, clip-path 560ms",
-        "purpose": "Sombra da treliça sob linhas clicáveis."
+        "purpose": "Hover de linhas clicáveis: fundo concreto-soft varre da esquerda e fio sun de 3px cresce no topo."
       },
       {
         "name": "sent-in",
@@ -525,6 +510,16 @@
         "name": "reduced-motion",
         "value": "animation/transition-duration 0.01ms, delay 0",
         "purpose": "Tudo aparece no estado final."
+      },
+      {
+        "name": "hero-reveal",
+        "value": "clip-path 1100ms (+120ms)",
+        "purpose": "Abertura da home: a foto da equipe se abre da esquerda para a direita, uma vez."
+      },
+      {
+        "name": "banner-settle",
+        "value": "scale 1.06 → 1, 1600ms",
+        "purpose": "Cabeçalho interno: a foto do tema assenta ao abrir a página, uma vez."
       }
     ],
     "breakpoints": [
@@ -588,37 +583,21 @@
       "css": ".ds-nav{display:flex;gap:.25rem;padding:.75rem 1rem;background:#fbfbfa;border-bottom:1px solid #dce1e8;font-family:Archivo,'Segoe UI',system-ui,sans-serif}.ds-nav a{display:inline-flex;align-items:center;min-height:2.75rem;padding:0 .75rem;border-radius:4px;color:#1b2f4e;font-weight:500;font-size:.98rem;text-decoration:none}.ds-nav a:hover{text-decoration:underline;text-decoration-color:#b8964a;text-decoration-thickness:2px;text-underline-offset:.4em}.ds-nav a[aria-current=page]{background:#f4e7bd;text-decoration:none}.ds-nav a:focus-visible{outline:2px solid #7a6124;outline-offset:2px}"
     },
     {
-      "name": "Cobogó",
-      "kind": "custom",
-      "refersTo": "",
-      "description": "Bloco de 72px com abertura em infinito e aro dourado duplo; sempre na borda, nunca sobre rostos.",
-      "html": "<svg class=\"ds-cobogo\" viewBox=\"0 0 216 72\" aria-hidden=\"true\"><defs><g id=\"ds-cb\"><path fill=\"#13243f\" fill-rule=\"evenodd\" d=\"M0 0H72V72H0Z M8 36a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z M36 36a14 14 0 1 0 28 0a14 14 0 1 0 -28 0Z\"/><g fill=\"none\" stroke=\"#b8964a\"><circle cx=\"22\" cy=\"36\" r=\"14\" stroke-width=\"1.6\"/><circle cx=\"50\" cy=\"36\" r=\"14\" stroke-width=\"1.6\"/><circle cx=\"22\" cy=\"36\" r=\"10\" stroke-width=\".8\" opacity=\".7\"/><circle cx=\"50\" cy=\"36\" r=\"10\" stroke-width=\".8\" opacity=\".7\"/></g></g></defs><use href=\"#ds-cb\"/><use href=\"#ds-cb\" x=\"72\"/><use href=\"#ds-cb\" x=\"144\"/></svg>",
-      "css": ".ds-cobogo{display:block;width:216px;height:72px;background:#e5e7e6}"
-    },
-    {
-      "name": "Prévia da mensagem do WhatsApp",
-      "kind": "custom",
-      "refersTo": "whatsapp-bubble",
-      "description": "Balão com a mensagem que o botão envia, ao lado do botão principal.",
-      "html": "<figure class=\"ds-wa\"><figcaption>Mensagem que o botão envia</figcaption><blockquote class=\"ds-wa-bubble\">Olá! Vim do site da Máxima Contabilidade e gostaria de falar com um contador.</blockquote></figure>",
-      "css": ".ds-wa{max-width:17rem;margin:0;font-family:Archivo,'Segoe UI',system-ui,sans-serif;animation:ds-wa 360ms cubic-bezier(.16,1,.3,1) 120ms both}.ds-wa figcaption{font-size:.8rem;font-weight:500;color:#59626f}.ds-wa-bubble{margin:.4rem 0 0;padding:.7rem .9rem;border:1px solid #dce1e8;border-radius:0 12px 12px 12px;background:#fff;color:#1b2f4e;font-size:.98rem;line-height:1.45;box-shadow:0 1px 1px rgb(19 36 63/.06),0 6px 14px -10px rgb(19 36 63/.35)}@keyframes ds-wa{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.ds-wa{animation:none}}"
-    },
-    {
-      "name": "Linha com hover de treliça",
+      "name": "Linha com hover",
       "kind": "card",
       "refersTo": "",
-      "description": "Linha de especialidade: fio, título semiexpandido; no hover a sombra da treliça se desenha por baixo.",
+      "description": "Linha de especialidade: fio, título semiexpandido; no hover um fundo concreto suave varre a linha e um fio dourado cresce no topo.",
       "html": "<a class=\"ds-row\" href=\"#\"><span class=\"ds-row-t\">Profissionais da saúde</span><span class=\"ds-row-d\">Médicos, dentistas, clínicas e consultórios.</span><span class=\"ds-row-a\">Ver especialidade →</span></a>",
       "css": ".ds-row{position:relative;isolation:isolate;display:grid;grid-template-columns:5fr 5fr 2fr;gap:1.5rem;align-items:center;padding:1.75rem .75rem;border-top:3px solid #1b2f4e;border-bottom:1px solid #dce1e8;color:#1b2f4e;text-decoration:none;font-family:Archivo,'Segoe UI',system-ui,sans-serif}.ds-row::before{content:'';position:absolute;inset:0;z-index:-1;background:#f4e7bd url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath fill='%23ead494' d='M8 36a14 14 0 1 0 28 0a14 14 0 1 0-28 0M36 36a14 14 0 1 0 28 0a14 14 0 1 0-28 0'/%3E%3C/svg%3E\");background-size:72px 72px;opacity:0;clip-path:inset(0 100% 0 0);transition:opacity 240ms cubic-bezier(.16,1,.3,1),clip-path 560ms cubic-bezier(.16,1,.3,1)}.ds-row:hover::before,.ds-row:focus-visible::before{opacity:1;clip-path:inset(0 0 0 0)}.ds-row:focus-visible{outline:2px solid #7a6124;outline-offset:2px}.ds-row-t{font-size:1.8rem;font-weight:620;font-stretch:114%;letter-spacing:-.022em;line-height:1.1}.ds-row-d{color:#59626f}.ds-row-a{font-weight:600;font-size:.95rem;text-align:right}"
     }
   ],
   "narrative": {
-    "northStar": "Cobogó, sombra boa",
-    "overview": "**Creative North Star: \"Cobogó, sombra boa\"**\n\nO site público é um prédio modernista de Campo Grande. Uma treliça de cobogó, desenhada a partir do infinito de traço duplo do logotipo (um bloco quadrado com duas aberturas circulares que se tocam, com aro dourado duplo), filtra luz dourada sobre a equipe real. O chão é concreto claro e papel; a sombra é marinha e ocupa campos inteiros (painel da treliça, glossário, faixa de contato, rodapé); o dourado aparece como luz: no botão principal, nas manchas de luz projetadas no concreto e no tom aceso dos estados ativos.\n\nA letra é Archivo com eixo de largura: títulos semiexpandidos (114%) em peso 620, como letreiro de fachada; texto em largura normal. As faixas abrem com um fio marinho de 3px. Controles têm raio de 4px; painéis e fotos têm canto vivo. A home abre com um único momento autoral: a treliça acende da direita para a esquerda, como o sol atravessando o brise, e ao lado do botão a mensagem do WhatsApp aparece \"digitando\" e depois se escreve. Todo o resto é calmo.\n\nEste mundo substituiu o visual editorial anterior do site (Newsreader nos títulos, Schibsted Grotesk, o \"sublinhado duplo dourado\" como assinatura e os painéis de névoa lilás). **O painel (`/admin`) não foi redesenhado** e continua nesse visual; veja \"Painel administrativo\" em Components.",
+    "northStar": "Marinho e luz",
+    "overview": "**Creative North Star: \"Marinho e luz\"**\n\nO site público é um escritório sério de Campo Grande visto em boa luz: marinho do logo em campos inteiros, papel e\nconcreto claro como chão, e dourado só onde há ação (o botão principal, o estado ativo, os fios sobre marinho). As\nimagens são reais: a equipe na home e, nas páginas internas, fotos do tema de cada página. Nada de estampas: a\ntreliça de cobogó com aros dourados das primeiras versões foi retirada a pedido da cliente (10/12/2026) e não volta.\n\nA letra é Archivo com eixo de largura: títulos semiexpandidos (114%) em peso 620, como letreiro de fachada; texto em\nlargura normal. As faixas abrem com um fio marinho de 3px. Controles têm raio de 4px; painéis e fotos têm canto vivo.\nA home abre com um único momento autoral: a foto da equipe se abre da esquerda para a direita. Todo o resto é calmo e\nsó responde a ações.\n\nEste mundo substituiu o visual editorial anterior do site (Newsreader nos títulos, Schibsted Grotesk, o\n\"sublinhado duplo dourado\" como assinatura e os painéis de névoa lilás). **O painel (`/admin`) não foi redesenhado**\ne continua nesse visual; veja \"Painel administrativo\" em Components.",
     "keyCharacteristics": [
       "Concreto claro (`concrete`, `concrete-soft`) e papel (`paper`) como chão; marinho de sombra (`shade`, `ink`) em campos inteiros.",
-      "Dourado sol (`sun`) só como luz e ação; dourado metálico (`gold`) só em aros, fios e marcadores.",
-      "Treliça de cobogó no módulo de 72px, sempre na borda de uma foto ou de um campo marinho, nunca como estampa.",
+      "Dourado sol (`sun`) só como luz e ação; dourado metálico (`gold`) só em fios, sublinhados e marcadores.",
+      "Fotos reais e do tema, nunca estampa: sem treliça, aros, bolinhas ou padrões decorativos.",
       "Archivo semiexpandido nos títulos, Archivo normal no texto; nada de serifa no site.",
       "Fio marinho de 3px no topo de listas, tabelas, cartões e faixas.",
       "Um momento animado por página, na abertura; o resto só responde a ações."
@@ -626,17 +605,17 @@
     "rules": [
       {
         "name": "The Sun-Is-Light Rule",
-        "body": "O dourado sol só aparece onde há luz ou ação: o botão principal, as aberturas acesas, o estado ativo. Nunca como fundo de seção, nunca como texto sobre fundo claro.",
+        "body": "O dourado sol só aparece onde há luz ou ação: o botão principal, o estado ativo, os fios sobre marinho. Nunca como fundo de seção, nunca como texto sobre fundo claro.",
         "section": "colors"
       },
       {
         "name": "The Whole-Field Shade Rule",
-        "body": "O marinho entra em campos inteiros, de borda a borda (faixa de contato, glossário, rodapé, painel da foto), nunca em cartões soltos ou em faixas laterais finas.",
+        "body": "O marinho entra em campos inteiros, de borda a borda (faixa de contato, glossário, rodapé, cabeçalho das páginas internas), nunca em cartões soltos ou em faixas laterais finas.",
         "section": "colors"
       },
       {
         "name": "The Legacy Lilac Rule",
-        "body": "`--lilac` e o valor `tone=\"lilac\"` do `PageHeader` são nomes antigos mantidos por compatibilidade. No site, `tone=\"lilac\"` desenha a faixa de concreto com treliça e foto; não traga o lilás de volta ao site e não renomeie o token sem migrar o painel, que ainda usa `bg-lilac`.",
+        "body": "`--lilac` é token do painel, que ainda usa `bg-lilac`. Não traga o lilás de volta ao site e não renomeie o token sem migrar o painel.",
         "section": "colors"
       },
       {
@@ -656,16 +635,16 @@
       },
       {
         "name": "The Material-Not-Shadow Rule",
-        "body": "Para dar profundidade, use treliça, luz ou um campo marinho. Sombra só nos quatro papéis acima.",
+        "body": "Para dar profundidade, use um campo marinho ou uma foto. Sombra só nos quatro papéis acima.",
         "section": "elevation"
       }
     ],
     "dos": [
       "**Do** começar toda página pública dentro de `.site-world` (o layout de `(site)` já faz isso) e usar os tokens de `globals.css`.",
-      "**Do** manter um só momento animado por página, na abertura: a treliça acende e a mensagem se escreve (home), ou a luz entra no cabeçalho (páginas internas). Abaixo da dobra, use `.sun-light-still` e nada de animação de entrada.",
+      "**Do** manter um só momento animado por página, na abertura: a foto da equipe se abre (home) ou a foto do banner assenta (páginas internas). O resto só responde a ações (hover, foco, clique).",
       "**Do** animar com `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`) entre 180 e 760ms nas respostas a ações e até 1,8s no momento da abertura; o conteúdo é sempre visível sem animação.",
-      "**Do** respeitar `prefers-reduced-motion`: a regra global zera duração e atraso de animações e transições, e treliça, luz e balão aparecem já no estado final.",
-      "**Do** manter a treliça fora dos rostos: ou ao lado da foto, como coluna própria (cabeçalho interno), ou só na borda, apagada por máscara antes de qualquer pessoa (abertura da home). Confira em 390, 820 e 1440 de largura.",
+      "**Do** respeitar `prefers-reduced-motion`: a regra global zera duração e atraso de animações e transições, e as fotos aparecem já no estado final.",
+      "**Do** escolher fotos de banner que digam o tema da página, sem texto ou marca visíveis, e conferir o enquadramento em 390, 820 e 1440 de largura.",
       "**Do** usar fotos e nomes reais da equipe e só dados confirmados (desde 2013, CNPJ, endereço, equipe por área, número de verbetes vindo do banco).",
       "**Do** garantir WCAG 2.2 AA: contraste verificado nos tokens, foco visível com anel de 2px em `gold-text` (`sun` sobre marinho) a 2px de distância, áreas de toque de pelo menos 44 × 44px, link \"Pular para o conteúdo\", H1 único e axe passando nos testes E2E (`tests/e2e/public.spec.ts`).",
       "**Do** marcar estado com algo além da cor: check no clique do WhatsApp, letra riscada sem termos, ícone que gira no FAQ, tom aceso fixo no item ativo.",
@@ -676,13 +655,13 @@
       "**Don't** usar cartões com faixa lateral colorida; destaque é fio superior de 3px.",
       "**Don't** usar texto com gradiente.",
       "**Don't** usar emoji como ícone; os ícones são Lucide e o símbolo do WhatsApp em SVG.",
-      "**Don't** usar o cobogó como papel de parede ou estampa de fundo de seção; ele aparece só onde há luz ou ação (abertura, cabeçalho interno, faixa de contato, quadros marinhos de Sobre e Contato).",
-      "**Don't** deixar a treliça (nenhum aro) passar por cima de um rosto.",
-      "**Don't** inventar dados de cliente: nada de nota ou quantidade de avaliações, depoimentos, selos, número de clientes ou logotipos de clientes. Avaliações do Google só quando a cliente enviar link, nota e quantidade (veja `docs/client-validation.md`).",
+      "**Don't** usar treliça, aros dourados, bolinhas ou qualquer estampa decorativa em fundos, fotos, cartões ou hovers (pedido da cliente).",
+      "**Don't** pôr texto sobre a foto do banner; ele fica sempre sobre marinho liso.",
+      "**Don't** inventar dados de cliente: nada de nota geral ou quantidade de avaliações, depoimentos, selos, número de clientes ou logotipos de clientes. Só entram avaliações reais enviadas pela cliente (hoje, as seis de `GOOGLE_REVIEWS`); nota geral e contagem só com link do perfil (veja `docs/client-validation.md`).",
       "**Don't** usar o dourado sol como texto sobre fundo claro nem como fundo de seção.",
       "**Don't** trazer de volta ao site a serifa Newsreader, a Schibsted Grotesk, os painéis lilás ou o sublinhado duplo como assinatura de título.",
       "**Don't** usar sombras deslocadas e duras nem sombra como enfeite fora dos quatro papéis de Elevation & Depth.",
-      "**Don't** aplicar o mundo Cobogó ao painel."
+      "**Don't** aplicar o visual do site ao painel."
     ]
   }
 }

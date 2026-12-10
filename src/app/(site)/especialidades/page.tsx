@@ -21,6 +21,8 @@ export default async function SpecialtiesPage() {
         title="Especialidades"
         intro="Atendemos quatro tipos de cliente com regras muito diferentes entre si. Conhecer cada setor é o que nos permite antecipar obrigações e encontrar economia real."
         breadcrumbs={[{ name: 'Especialidades', path: '/especialidades' }]}
+        image="/images/banners/especialidades.webp"
+        imagePosition="50% 45%"
       >
         <WhatsappButton href={whatsappUrl(settings)} className="mt-8" />
       </PageHeader>

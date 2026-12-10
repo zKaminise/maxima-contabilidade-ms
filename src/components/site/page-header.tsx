@@ -1,28 +1,31 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Breadcrumbs } from '@/components/site/breadcrumbs';
-import { Cobogo } from '@/components/site/cobogo';
 
 /**
- * Cabeçalho das páginas internas: trilha, título e introdução sobre o concreto e,
- * em telas largas, um painel com a equipe vista através do cobogó (as aberturas são janelas, não estampa).
+ * Cabeçalho das páginas internas: trilha, título e introdução sobre marinho, com uma foto do tema da página à
+ * direita (no celular, no alto), fundida ao fundo por máscara. As fotos ficam em `public/images/banners/`
+ * e a origem de cada uma está em `docs/banners.md`.
  */
 export function PageHeader({
   title,
   intro,
   breadcrumbs,
   children,
-  tone = 'lilac',
-  photo = '/images/equipe/equipe-recepcao.webp',
+  tone = 'banner',
+  image = '/images/banners/servicos.webp',
+  imagePosition = '50% 50%',
 }: {
   title: ReactNode;
   intro?: ReactNode;
   breadcrumbs: { name: string; path: string }[];
   children?: ReactNode;
-  /** `lilac` (nome mantido por compatibilidade): faixa de concreto com treliça. `plain`: só o fundo do papel. */
-  tone?: 'lilac' | 'plain';
-  /** Foto da equipe vista através do cobogó (decorativa). */
-  photo?: string;
+  /** `banner`: foto do tema com véu marinho. `plain`: só o fundo do papel. */
+  tone?: 'banner' | 'plain';
+  /** Foto do tema da página (decorativa). */
+  image?: string;
+  /** Ponto da foto que fica sempre visível no recorte (CSS `object-position`). */
+  imagePosition?: string;
 }) {
   if (tone === 'plain') {
     return (
@@ -35,21 +38,26 @@ export function PageHeader({
     );
   }
   return (
-    <div className="relative isolate overflow-hidden border-b-[3px] border-ink bg-concrete">
-      {/* Painel da direita: uma coluna de cobogó (o brise) ao lado da foto da equipe. A treliça nunca passa por
-          cima da foto, para não cortar rostos. */}
-      <div aria-hidden className="absolute inset-y-0 right-0 -z-10 hidden bg-shade lg:flex lg:w-[18rem] xl:w-[22rem]">
-        <div className="w-[5rem] shrink-0 border-r-[3px] border-sun xl:w-[6rem]">
-          <Cobogo name="cabecalho" cols={1} rows={12} />
-        </div>
-        <div className="relative flex-1">
-          <Image src={photo} alt="" fill sizes="(min-width: 1280px) 16rem, 13rem" className="object-cover object-[50%_28%]" />
-        </div>
+    <div className="page-banner on-navy relative isolate overflow-hidden border-b-[3px] border-sun bg-shade text-on-navy">
+      {/* A foto fica à direita (no celular, no alto) e se funde ao marinho por máscara: o texto nunca fica sobre ela. */}
+      <div
+        aria-hidden
+        className="relative aspect-[16/7] [mask-image:linear-gradient(180deg,#000_55%,transparent)] sm:aspect-[16/5] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[46%] lg:[mask-image:linear-gradient(90deg,transparent_0,#000_38%)]"
+      >
+        <Image
+          src={image}
+          alt=""
+          fill
+          priority
+          sizes="(min-width: 1024px) 46vw, 100vw"
+          className="banner-image object-cover"
+          style={{ objectPosition: imagePosition }}
+        />
       </div>
-      <div className="container-site pb-12 pt-8 md:pb-16 md:pt-10 lg:pr-[calc(18rem-var(--gutter)+2.5rem)] xl:pr-[calc(22rem-var(--gutter)+2.5rem)]">
-        <Breadcrumbs items={breadcrumbs} />
-        <h1 className="mt-6 max-w-4xl text-[clamp(2.1rem,4.4vw,3.5rem)]">{title}</h1>
-        {intro ? <div className="mt-5 max-w-2xl text-lg leading-relaxed text-text">{intro}</div> : null}
+      <div className="container-site relative pb-14 pt-2 md:pb-20 lg:pr-[42%] lg:pt-10">
+        <Breadcrumbs items={breadcrumbs} onDark />
+        <h1 className="mt-6 max-w-4xl text-[clamp(2.1rem,4.4vw,3.5rem)] text-on-navy">{title}</h1>
+        {intro ? <div className="mt-5 max-w-2xl text-lg leading-relaxed text-on-navy-muted">{intro}</div> : null}
         {children}
       </div>
     </div>

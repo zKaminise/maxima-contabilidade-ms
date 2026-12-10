@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import { Cobogo } from '@/components/site/cobogo';
 import { ContactBand } from '@/components/site/contact-band';
 import { formatDate } from '@/components/site/format';
 import { PageHeader } from '@/components/site/page-header';
@@ -22,9 +21,10 @@ export default async function AboutPage() {
       <PageHeader
         title={`Escritório de contabilidade em Campo Grande desde ${company.founded_at.slice(0, 4)}`}
         breadcrumbs={[{ name: 'Sobre', path: '/sobre' }]}
-        photo="/images/equipe/equipe-escritorio.webp"
+        image="/images/banners/sobre.webp"
+        imagePosition="50% 75%"
       >
-        <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-text">
+        <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-on-navy-muted">
           <p>
             A Máxima Assessoria Contábil atua em Campo Grande (MS). Oferecemos
             soluções contábeis para profissionais da saúde, produtores rurais, entidades do terceiro setor e micro e
@@ -61,10 +61,7 @@ export default async function AboutPage() {
 
       {institutional.mission || institutional.vision ? (
         <section aria-labelledby="missao" className="on-navy relative isolate overflow-hidden bg-ink text-on-navy">
-          <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-24 opacity-90 md:block">
-            <Cobogo name="missao" cols={2} rows={8} tone="shade" />
-          </div>
-          <div className="container-site grid gap-12 py-16 md:grid-cols-2 md:py-24 md:pl-32">
+          <div className="container-site grid gap-12 py-16 md:grid-cols-2 md:py-24">
             {institutional.mission ? (
               <div>
                 <h2 id="missao" className="border-t-[3px] border-sun pt-5 text-[clamp(1.7rem,3vw,2.3rem)] text-on-navy">Missão</h2>

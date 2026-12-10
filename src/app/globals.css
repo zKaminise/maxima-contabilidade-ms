@@ -627,19 +627,6 @@
     background: var(--success-bg);
   }
 
-  /* Cobogó --------------------------------------------------------- */
-  .cobogo {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-  .cobogo-light {
-    fill: var(--sun-soft);
-    opacity: 0;
-  }
-  .cobogo[data-sweep] .cobogo-light {
-    animation: cobogo-light 1400ms var(--ease-out) calc(var(--d, 0ms) + 250ms) both;
-  }
 
   /* Hover das linhas e cartões: um tom de concreto varre da esquerda para a direita e um fio dourado de 3px
      cresce no topo. Sem estampa. */
@@ -697,11 +684,6 @@
 @keyframes sent-in {
   from { opacity: 0; scale: 0.6; }
   to { opacity: 1; scale: 1; }
-}
-@keyframes cobogo-light {
-  0% { opacity: 0; }
-  28% { opacity: 0.85; }
-  100% { opacity: 0; }
 }
 @keyframes hero-reveal {
   from { clip-path: inset(0 100% 0 0); }
@@ -851,4 +833,15 @@
 }
 .editor-content a {
   cursor: text;
+}
+
+/* Banner das páginas internas: a foto assenta (de 106% para 100%) uma vez, ao abrir a página. */
+@layer components {
+  .banner-image {
+    animation: banner-settle 1600ms var(--ease-out) both;
+  }
+}
+@keyframes banner-settle {
+  from { scale: 1.06; }
+  to { scale: 1; }
 }

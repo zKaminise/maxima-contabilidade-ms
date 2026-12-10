@@ -23,6 +23,8 @@ export default function BlogPage({ searchParams }: PageProps<'/blog'>) {
         title="Blog"
         intro="Impostos, obrigações e gestão explicados para quem não é contador."
         breadcrumbs={[{ name: 'Blog', path: '/blog' }]}
+        image="/images/banners/blog.webp"
+        imagePosition="50% 60%"
       />
       <div className="container-site py-12 md:py-16">
         <Suspense fallback={<BlogSkeleton />}>

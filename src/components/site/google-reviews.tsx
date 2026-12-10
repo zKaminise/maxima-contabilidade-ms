@@ -1,5 +1,4 @@
-import { Star } from 'lucide-react';
-import { Cobogo } from '@/components/site/cobogo';
+import { Quote, Star } from 'lucide-react';
 import { GOOGLE_REVIEWS } from '@/lib/site/content';
 
 /** Iniciais do nome, como o avatar do Google (sem usar a foto da pessoa). */
@@ -39,10 +38,8 @@ export function GoogleReviews({ titleClassName, className = '' }: { titleClassNa
 
         <ul className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           <li className="md:col-span-2 lg:row-span-2">
-            <figure className="on-navy relative isolate flex h-full flex-col overflow-hidden bg-ink px-7 py-8 text-on-navy sm:px-10 sm:py-10 sm:pr-28">
-              <div aria-hidden className="absolute inset-y-0 right-0 -z-10 hidden w-[4.5rem] border-l-[3px] border-sun sm:block">
-                <Cobogo name="avaliacao" cols={1} rows={8} tone="shade" />
-              </div>
+            <figure className="on-navy relative isolate flex h-full flex-col overflow-hidden bg-ink px-7 py-8 text-on-navy sm:px-10 sm:py-10">
+              <Quote aria-hidden size={120} strokeWidth={1.25} className="absolute right-6 top-6 -z-10 hidden text-sun/25 sm:block" />
               <Stars className="text-sun" />
               <blockquote className="mt-6 max-w-[34ch] font-display text-[clamp(1.45rem,2.4vw,1.95rem)] leading-[1.22] text-on-navy">
                 “{featured.text}”

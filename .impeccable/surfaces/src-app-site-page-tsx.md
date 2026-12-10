@@ -52,3 +52,9 @@ a mensagem se digita; nas linhas de especialidade, o hover desenha a sombra da t
 movimento: ease-out exponencial de 200 a 700ms, conteúdo visível por padrão, movimento reduzido = estático.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Atualização de 10/12/2026
+
+A pedido da cliente, a treliça de cobogó, os aros dourados, a luz em bolinhas e a prévia da mensagem do WhatsApp
+saíram do site. A abertura agora revela a foto limpa da equipe; o cabeçalho das páginas internas usa uma foto do tema
+da página ao lado do texto sobre marinho. O estado atual está em `DESIGN.md`.

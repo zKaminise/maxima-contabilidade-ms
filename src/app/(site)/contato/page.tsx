@@ -1,5 +1,4 @@
 import { AtSign, Clock, Mail, MapPin, Phone } from 'lucide-react';
-import { Cobogo } from '@/components/site/cobogo';
 import { PageHeader } from '@/components/site/page-header';
 import { WhatsappButton } from '@/components/site/whatsapp-button';
 import { WhatsappIcon } from '@/components/site/whatsapp-icon';
@@ -29,6 +28,8 @@ export default async function ContactPage() {
         title="Fale com a Máxima"
         intro="O jeito mais rápido é o WhatsApp. Conte o que você precisa e a equipe responde em horário comercial."
         breadcrumbs={[{ name: 'Contato', path: '/contato' }]}
+        image="/images/banners/contato.webp"
+        imagePosition="50% 55%"
       >
         <WhatsappButton href={whatsappUrl(settings)} className="btn-lg mt-8" />
       </PageHeader>
@@ -67,11 +68,8 @@ export default async function ContactPage() {
 
         <section
           aria-labelledby="escritorio"
-          className="on-navy relative isolate self-start overflow-hidden bg-ink px-6 py-8 text-on-navy sm:px-8 lg:col-span-5"
+          className="on-navy relative isolate self-start overflow-hidden border-t-[3px] border-sun bg-ink px-6 py-8 text-on-navy sm:px-8 lg:col-span-5"
         >
-          <div aria-hidden className="absolute inset-y-0 right-0 -z-10 w-40 [mask-image:linear-gradient(90deg,transparent,#000_70%)] opacity-80">
-            <Cobogo name="escritorio" cols={3} rows={6} tone="shade" />
-          </div>
           <h2 id="escritorio" className="text-[clamp(1.6rem,2.8vw,2.15rem)] text-on-navy">Escritório</h2>
           <address className="mt-6 flex gap-4 not-italic">
             <MapPin aria-hidden size={22} className="mt-1 shrink-0 text-sun" />

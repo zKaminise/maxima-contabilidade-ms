@@ -32,8 +32,10 @@ export default async function GlossaryPage({ searchParams }: PageProps<'/glossar
             : 'Termos de contabilidade, impostos e gestão, explicados em linguagem simples.'
         }
         breadcrumbs={[{ name: 'Glossário', path: '/glossario' }]}
+        image="/images/banners/glossario.webp"
+        imagePosition="50% 62%"
       >
-        <Suspense fallback={<GlossarySearchForm className="mt-8 max-w-xl" />}>
+        <Suspense fallback={<GlossarySearchForm tone="navy" className="mt-8 max-w-xl" />}>
           <SearchWithValue searchParams={searchParams} />
         </Suspense>
       </PageHeader>
@@ -55,7 +57,7 @@ export default async function GlossaryPage({ searchParams }: PageProps<'/glossar
 
 async function SearchWithValue({ searchParams }: { searchParams: PageProps<'/glossario'>['searchParams'] }) {
   const sp = await searchParams;
-  return <GlossarySearchForm className="mt-8 max-w-xl" defaultValue={stringParam(sp.busca)} />;
+  return <GlossarySearchForm tone="navy" className="mt-8 max-w-xl" defaultValue={stringParam(sp.busca)} />;
 }
 
 async function GlossaryResults({

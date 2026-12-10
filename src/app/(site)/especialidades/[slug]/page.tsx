@@ -9,9 +9,17 @@ import { FaqList } from '@/components/site/faq-list';
 import { JsonLd } from '@/components/site/json-ld';
 import { PageHeader } from '@/components/site/page-header';
 import { getCategories, getFaq, listArticles } from '@/lib/data/content';
-import { SPECIALTIES, getSpecialty } from '@/lib/site/content';
+import { SPECIALTIES, type Specialty, getSpecialty } from '@/lib/site/content';
 import { absoluteUrl, pageMetadata } from '@/lib/site/seo';
 import { getSiteSettings } from '@/lib/site/settings';
+
+/** Foto do banner de cada especialidade (origem em `docs/banners.md`). */
+const BANNERS: Record<Specialty['slug'], { src: string; position: string }> = {
+  'profissionais-da-saude': { src: '/images/banners/saude.webp', position: '50% 60%' },
+  'contabilidade-rural': { src: '/images/banners/rural.webp', position: '50% 55%' },
+  'terceiro-setor': { src: '/images/banners/terceiro-setor.webp', position: '50% 45%' },
+  'micro-e-pequenas-empresas': { src: '/images/banners/pequenas-empresas.webp', position: '50% 40%' },
+};
 
 export function generateStaticParams() {
   return SPECIALTIES.map((s) => ({ slug: s.slug }));
@@ -50,8 +58,10 @@ async function Specialty({ params }: { params: PageProps<'/especialidades/[slug]
           { name: 'Especialidades', path: '/especialidades' },
           { name: s.name, path: `/especialidades/${s.slug}` },
         ]}
+        image={BANNERS[s.slug].src}
+        imagePosition={BANNERS[s.slug].position}
       >
-        <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-text">
+        <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-on-navy-muted">
           {s.intro.map((p) => (
             <p key={p}>{p}</p>
           ))}

@@ -19,6 +19,8 @@ export default async function FaqPage() {
         title="Perguntas frequentes"
         intro="Se a sua dúvida não estiver aqui, fale com a equipe pelo WhatsApp."
         breadcrumbs={[{ name: 'Perguntas frequentes', path: '/perguntas-frequentes' }]}
+        image="/images/banners/perguntas-frequentes.webp"
+        imagePosition="50% 35%"
       />
       <div className="container-site py-14 md:py-20">
         <div className="max-w-4xl">

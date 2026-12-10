@@ -34,6 +34,8 @@ export default async function UsefulLinksPage() {
         title="Links úteis"
         intro="Atalhos para os sites oficiais que contadores, empresários e entidades mais usam. Todos os links abrem em nova aba, no site do próprio órgão."
         breadcrumbs={[{ name: 'Links úteis', path: '/links-uteis' }]}
+        image="/images/banners/links-uteis.webp"
+        imagePosition="50% 55%"
       >
         <nav aria-label="Seções desta página" className="mt-8">
           <ul className="flex flex-wrap gap-3">

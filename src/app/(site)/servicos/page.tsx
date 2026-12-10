@@ -21,6 +21,8 @@ export default async function ServicesPage() {
         title="Serviços contábeis"
         intro="Contabilidade completa para empresas, profissionais e entidades, com áreas separadas para contábil, fiscal e departamento pessoal."
         breadcrumbs={[{ name: 'Serviços', path: '/servicos' }]}
+        image="/images/banners/servicos.webp"
+        imagePosition="50% 70%"
       >
         <WhatsappButton
           href={whatsappTextUrl(settings, 'Olá! Vim do site e gostaria de um orçamento para a contabilidade da minha empresa.')}
