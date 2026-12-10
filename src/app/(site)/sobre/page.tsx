@@ -2,9 +2,8 @@ import Image from 'next/image';
 import { ContactBand } from '@/components/site/contact-band';
 import { formatDate } from '@/components/site/format';
 import { PageHeader } from '@/components/site/page-header';
-import { WhatsappButton } from '@/components/site/whatsapp-button';
 import { pageMetadata } from '@/lib/site/seo';
-import { getSiteSettings, whatsappUrl } from '@/lib/site/settings';
+import { getSiteSettings } from '@/lib/site/settings';
 
 export const metadata = pageMetadata({
   title: 'Sobre a Máxima',
@@ -35,7 +34,6 @@ export default async function AboutPage() {
             planejamento tributário, gestão de impostos e abertura e fechamento de empresas.
           </p>
         </div>
-        <WhatsappButton href={whatsappUrl(settings)} className="mt-8" />
       </PageHeader>
 
       <section className="container-site py-16 md:py-20" aria-label="Fotos do escritório">

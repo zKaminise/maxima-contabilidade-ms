@@ -1,6 +1,5 @@
 import { AtSign, Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { PageHeader } from '@/components/site/page-header';
-import { WhatsappButton } from '@/components/site/whatsapp-button';
 import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { pageMetadata } from '@/lib/site/seo';
 import { fullAddress, getSiteSettings, mapsUrl, whatsappUrl } from '@/lib/site/settings';
@@ -31,7 +30,6 @@ export default async function ContactPage() {
         image="/images/banners/contato.webp"
         imagePosition="50% 55%"
       >
-        <WhatsappButton href={whatsappUrl(settings)} className="btn-lg mt-8" />
       </PageHeader>
 
       <div className="container-site grid gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-10">

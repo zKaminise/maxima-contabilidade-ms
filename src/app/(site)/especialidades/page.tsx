@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { ContactBand } from '@/components/site/contact-band';
 import { PageHeader } from '@/components/site/page-header';
-import { WhatsappButton } from '@/components/site/whatsapp-button';
 import { SPECIALTIES } from '@/lib/site/content';
 import { pageMetadata } from '@/lib/site/seo';
-import { getSiteSettings, whatsappUrl } from '@/lib/site/settings';
+import { getSiteSettings } from '@/lib/site/settings';
 
 export const metadata = pageMetadata({
   title: 'Especialidades',
@@ -24,7 +23,6 @@ export default async function SpecialtiesPage() {
         image="/images/banners/especialidades.webp"
         imagePosition="50% 45%"
       >
-        <WhatsappButton href={whatsappUrl(settings)} className="mt-8" />
       </PageHeader>
       <div className="container-site py-14 md:py-20">
         <ul className="grid gap-x-12 gap-y-14 md:grid-cols-2">

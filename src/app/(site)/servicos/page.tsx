@@ -1,10 +1,9 @@
 import Link from 'next/link';
 import { ContactBand } from '@/components/site/contact-band';
 import { PageHeader } from '@/components/site/page-header';
-import { WhatsappButton } from '@/components/site/whatsapp-button';
 import { SERVICES, SPECIALTIES } from '@/lib/site/content';
 import { pageMetadata } from '@/lib/site/seo';
-import { getSiteSettings, whatsappTextUrl } from '@/lib/site/settings';
+import { getSiteSettings } from '@/lib/site/settings';
 
 export const metadata = pageMetadata({
   title: 'Serviços contábeis',
@@ -24,11 +23,6 @@ export default async function ServicesPage() {
         image="/images/banners/servicos.webp"
         imagePosition="50% 70%"
       >
-        <WhatsappButton
-          href={whatsappTextUrl(settings, 'Olá! Vim do site e gostaria de um orçamento para a contabilidade da minha empresa.')}
-          label="Pedir um orçamento pelo WhatsApp"
-          className="mt-8"
-        />
       </PageHeader>
       <div className="container-site py-14 md:py-20">
         <div className="divide-y divide-line border-y border-line">
@@ -61,7 +55,10 @@ export default async function ServicesPage() {
           </ul>
         </section>
       </div>
-      <ContactBand settings={settings} />
+      <ContactBand
+        settings={settings}
+        message="Olá! Vim do site e gostaria de um orçamento para a contabilidade da minha empresa."
+      />
     </>
   );
 }

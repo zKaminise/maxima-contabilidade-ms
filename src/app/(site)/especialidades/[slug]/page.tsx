@@ -2,7 +2,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { ArticleCard } from '@/components/site/article-card';
 import { ContactBand } from '@/components/site/contact-band';
 import { FaqList } from '@/components/site/faq-list';
@@ -48,7 +47,6 @@ async function Specialty({ params }: { params: PageProps<'/especialidades/[slug]
   const [settings, faq, categories] = await Promise.all([getSiteSettings(), getFaq(s.faqContext), getCategories()]);
   const category = s.blogCategory ? categories.find((c) => c.slug === s.blogCategory) : undefined;
   const articles = category ? (await listArticles({ categoryId: category.id, page: 1, perPage: 3 })).items : [];
-  const whatsappHref = `https://wa.me/${settings.contact.whatsapp_e164}?text=${encodeURIComponent(s.whatsappMessage)}`;
 
   return (
     <>
@@ -66,11 +64,6 @@ async function Specialty({ params }: { params: PageProps<'/especialidades/[slug]
             <p key={p}>{p}</p>
           ))}
         </div>
-        <a href={whatsappHref} className="btn btn-primary mt-8" target="_blank" rel="noopener noreferrer">
-          <WhatsappIcon size={18} />
-          Chamar no WhatsApp
-          <span className="sr-only"> (abre em nova aba)</span>
-        </a>
       </PageHeader>
 
       <section aria-labelledby="como-ajudamos" className="container-site grid gap-12 py-16 md:py-20 lg:grid-cols-12">

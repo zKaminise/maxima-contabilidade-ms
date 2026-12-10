@@ -305,7 +305,7 @@ canais de Contato), o botão escuro e os elementos que flutuam (menu do celular 
 ### Buttons
 Firmes e iluminados: o dourado acende, o contorno é desenhado a tinta. Todos ficam em `.btn` (altura mínima de
 2,875rem, ícone à esquerda, `gap` de 0,5rem, peso 650, largura 104%, raio de 4px no site).
-- **Principal (`.btn-primary`):** fundo `sun`, texto `shade`, borda de 1px `sun-border`, sombra de botão principal. Usado só para "Chamar no WhatsApp" e outras ações que abrem o WhatsApp (ex.: "Pedir um orçamento pelo WhatsApp"). Sempre com o símbolo do WhatsApp (`WhatsappIcon`).
+- **Principal (`.btn-primary`):** fundo `sun`, texto `shade`, borda de 1px `sun-border`, sombra de botão principal. Usado só para "Chamar no WhatsApp": no cabeçalho do site, na faixa de contato e no menu do celular. A abertura da home e os banners das páginas internas não repetem o botão. Sempre com o símbolo do WhatsApp (`WhatsappIcon`).
 - **Hover:** fundo `sun-hover`, sombra maior e uma faixa de luz branca inclinada atravessa o botão uma vez (760ms). Só em dispositivos com hover.
 - **Ativo:** desce 1px e a sombra encolhe.
 - **Contorno (`.btn-outline`):** transparente, texto `ink`, borda de 2px `ink`; hover em `lit`. Sobre marinho (`.on-navy`), texto branco e borda branca a 55%, hover com borda `sun` e fundo dourado a 14%. Usado nos atalhos "Abrir minha empresa", "Trocar de contador" e no telefone da faixa de contato.
@@ -326,8 +326,8 @@ uma vez. Com movimento reduzido, a foto já aparece inteira.
 Trilha (`Breadcrumbs` com `onDark`), H1 em branco e introdução em `on-navy-muted` sobre `shade`, fechado por fio `sun`
 de 3px. A foto do tema vem pela prop `image` (decorativa, `alt=""`) e `imagePosition` escolhe o enquadramento. Ao abrir,
 a foto assenta de 106% para 100% (1,6s, uma vez). As fotos ficam em `public/images/banners/`, uma por página, com a
-origem registrada em `docs/banners.md`; as especialidades escolhem a sua no mapa `BANNERS` da página. Conteúdo extra
-dentro do cabeçalho usa as cores sobre marinho (por exemplo, a busca do glossário com `tone="navy"`).
+origem registrada em `docs/banners.md`; as especialidades escolhem a sua no mapa `BANNERS` da página. O banner não tem botão de WhatsApp (ele já está no
+cabeçalho do site). Conteúdo extra dentro do cabeçalho usa as cores sobre marinho (por exemplo, a busca do glossário com `tone="navy"`).
 `tone="plain"` (política de privacidade) tira a foto e fica só no papel.
 
 ### Faixa de contato (`ContactBand`)
