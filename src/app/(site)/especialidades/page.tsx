@@ -27,12 +27,12 @@ export default async function SpecialtiesPage() {
       <div className="container-site py-14 md:py-20">
         <ul className="grid gap-x-12 gap-y-14 md:grid-cols-2">
           {SPECIALTIES.map((s) => (
-            <li key={s.slug} className="border-t-[3px] border-double border-gold pt-6">
+            <li key={s.slug} className="border-t-[3px] border-ink pt-6">
               <h2 className="text-[clamp(1.7rem,3vw,2.3rem)]">
                 <Link href={`/especialidades/${s.slug}`} className="hover:link-double">{s.name}</Link>
               </h2>
               <p className="mt-3 text-lg text-muted">{s.short}</p>
-              <ul className="mt-5 space-y-2 text-[1.02rem]">
+              <ul className="mt-5 space-y-2 text-[1.0625rem]">
                 {s.services.map((service) => (
                   <li key={service.title} className="flex gap-3">
                     <span aria-hidden className="mt-[0.7em] h-px w-4 shrink-0 bg-gold" />

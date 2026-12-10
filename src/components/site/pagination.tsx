@@ -30,7 +30,7 @@ export function Pagination({
             {p === page ? (
               <span aria-current="page" className="inline-flex size-10 items-center justify-center rounded-md bg-ink font-semibold text-white">{p}</span>
             ) : (
-              <Link href={hrefFor(p)} className="inline-flex size-10 items-center justify-center rounded-md text-ink hover:bg-lilac" aria-label={`Página ${p}`}>
+              <Link href={hrefFor(p)} className="inline-flex size-10 items-center justify-center rounded-md text-ink hover:bg-lit" aria-label={`Página ${p}`}>
                 {p}
               </Link>
             )}

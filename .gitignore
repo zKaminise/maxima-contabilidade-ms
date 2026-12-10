@@ -60,3 +60,9 @@ next-env.d.ts
 *.sql.gz
 /backups/
 /.claude/settings.local.json
+
+# Impeccable: versiona só o contexto de design (briefs de superfície e design.json); o resto é local
+/.impeccable/*
+!/.impeccable/surfaces/
+!/.impeccable/design.json
+!/.impeccable/config.json

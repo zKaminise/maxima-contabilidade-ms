@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-color",
+        "value": "#000",
+        "createdAt": "2026-12-10T04:01:11.747Z",
+        "reason": "agent decided: #000 appears only as the alpha stop of mask-image gradients (sun-light), not as a paint color"
+      },
+      {
+        "rule": "design-system-radius",
+        "value": "12px",
+        "createdAt": "2026-12-10T04:01:11.933Z",
+        "reason": "agent decided: WhatsApp preview bubble radius 0 12px 12px 12px is documented in DESIGN.md rounded.bubble"
+      }
+    ]
+  }
+}

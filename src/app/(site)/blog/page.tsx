@@ -114,7 +114,7 @@ function BlogSkeleton() {
     <div aria-hidden className="grid animate-pulse gap-x-8 gap-y-14 pt-24 sm:grid-cols-2 lg:grid-cols-3">
       {Array.from({ length: 6 }, (_, i) => (
         <div key={i}>
-          <div className="aspect-[16/10] bg-lilac" />
+          <div className="aspect-[16/10] bg-concrete" />
           <div className="mt-4 h-4 w-1/3 bg-line" />
           <div className="mt-3 h-6 w-5/6 bg-line" />
           <div className="mt-2 h-6 w-2/3 bg-line" />

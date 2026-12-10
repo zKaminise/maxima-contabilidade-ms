@@ -37,7 +37,7 @@ export function SiteHeader({ whatsappHref, whatsappLabel }: { whatsappHref: stri
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/85">
-      <div className="container-site flex h-[4.25rem] items-center justify-between gap-6">
+      <div className="container-site flex h-[4.5rem] items-center justify-between gap-6">
         <Link href="/" className="shrink-0 rounded-sm" aria-label="Máxima Contabilidade MS, página inicial">
           <Image
             src="/images/marca/logo-horizontal.png"
@@ -57,8 +57,11 @@ export function SiteHeader({ whatsappHref, whatsappLabel }: { whatsappHref: stri
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
                   className={[
-                    'inline-flex min-h-11 items-center px-3 text-[0.98rem] font-medium text-ink transition-colors hover:text-navy',
-                    isActive(item.href) ? 'link-double' : 'no-underline',
+                    'inline-flex min-h-11 items-center rounded-[4px] px-3 text-[0.98rem] font-medium text-ink no-underline transition-colors duration-200',
+                    // Item ativo: a "luz" do cobogó (tom aceso); hover: sublinhado dourado.
+                    isActive(item.href)
+                      ? 'bg-lit'
+                      : 'decoration-gold decoration-2 underline-offset-[0.4em] hover:underline',
                   ].join(' ')}
                 >
                   {item.label}
@@ -91,7 +94,7 @@ export function SiteHeader({ whatsappHref, whatsappLabel }: { whatsappHref: stri
       <div
         id={panelId}
         hidden={!open}
-        className="border-t border-line bg-paper lg:hidden"
+        className="border-t border-line bg-paper shadow-[0_18px_30px_-20px_rgb(19_36_63/0.45)] lg:hidden"
       >
         <nav aria-label="Principal (celular)" className="container-site py-3">
           <ul className="divide-y divide-line">
@@ -100,16 +103,17 @@ export function SiteHeader({ whatsappHref, whatsappLabel }: { whatsappHref: stri
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className="flex min-h-12 items-center font-serif text-xl text-ink no-underline aria-[current=page]:link-double"
+                  className="flex min-h-13 items-center font-display text-[1.25rem] text-ink no-underline aria-[current=page]:text-gold-text"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <a href={whatsappHref} className="btn btn-primary mt-4 w-full sm:hidden" target="_blank" rel="noopener noreferrer">
-            <WhatsappIcon size={18} />
+          <a href={whatsappHref} className="btn btn-primary btn-lg mt-4 w-full sm:hidden" target="_blank" rel="noopener noreferrer">
+            <WhatsappIcon size={20} />
             Chamar no WhatsApp
+            <span className="sr-only"> (abre em nova aba)</span>
           </a>
         </nav>
       </div>

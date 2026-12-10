@@ -83,7 +83,7 @@ async function Article({ params }: { params: PageProps<'/blog/[slug]'>['params']
             </p>
             <h1 className="mt-4 text-[clamp(2.1rem,4.8vw,3.6rem)] leading-[1.08]">{article.title}</h1>
             {article.subtitle || article.excerpt ? (
-              <p className="mt-5 max-w-3xl font-serif text-[1.35rem] leading-relaxed text-muted">{article.subtitle || article.excerpt}</p>
+              <p className="mt-5 max-w-3xl text-[1.25rem] leading-relaxed text-text">{article.subtitle || article.excerpt}</p>
             ) : null}
             <p className="mt-6 text-[0.95rem] text-muted">
               Por {article.author_name || settings.company.trade_name}
@@ -164,7 +164,7 @@ function ArticleSkeleton() {
       <div className="h-4 w-48 bg-line" />
       <div className="mt-8 h-12 max-w-3xl bg-line" />
       <div className="mt-3 h-12 max-w-2xl bg-line" />
-      <div className="mt-10 aspect-[21/9] bg-lilac" />
+      <div className="mt-10 aspect-[21/9] bg-concrete" />
     </div>
   );
 }

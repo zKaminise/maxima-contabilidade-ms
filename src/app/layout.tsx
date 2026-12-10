@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Newsreader, Schibsted_Grotesk } from 'next/font/google';
+import { Archivo, Newsreader, Schibsted_Grotesk } from 'next/font/google';
 import { env } from '@/lib/env';
 import './globals.css';
 
@@ -8,6 +8,14 @@ const newsreader = Newsreader({
   subsets: ['latin'],
   style: ['normal', 'italic'],
   axes: ['opsz'],
+  display: 'swap',
+});
+
+// Site público: Archivo com eixo de largura (títulos semiexpandidos, como letreiro de fachada).
+const archivo = Archivo({
+  variable: '--font-archivo',
+  subsets: ['latin'],
+  axes: ['wdth'],
   display: 'swap',
 });
 
@@ -20,8 +28,8 @@ const schibsted = Schibsted_Grotesk({
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: {
-    default: 'Escritório de contabilidade em Campo Grande – MS | Máxima',
-    template: '%s | Máxima Contabilidade MS',
+    default: 'Máxima Contabilidade',
+    template: '%s | Máxima Contabilidade',
   },
   description:
     'Escritório de contabilidade em Campo Grande (MS) especializado em profissionais da saúde, produtores rurais, terceiro setor e micro e pequenas empresas.',
@@ -36,7 +44,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#243b5e',
+  themeColor: '#13243f',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
@@ -44,7 +52,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
-    <html lang="pt-BR" className={`${newsreader.variable} ${schibsted.variable}`}>
+    <html lang="pt-BR" className={`${archivo.variable} ${newsreader.variable} ${schibsted.variable}`}>
       <body className="min-h-dvh flex flex-col">{children}</body>
     </html>
   );

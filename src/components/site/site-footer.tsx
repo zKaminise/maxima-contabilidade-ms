@@ -6,7 +6,7 @@ import { type SiteSettings, fullAddress, mapsUrl, whatsappUrl } from '@/lib/site
 export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const { contact, company, hours } = settings;
   return (
-    <footer className="on-navy mt-auto bg-navy text-on-navy-muted">
+    <footer className="on-navy mt-auto bg-shade text-on-navy-muted">
       <div className="container-site grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-4">
           <Image
@@ -40,7 +40,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
 
         <nav aria-label="Rodapé" className="grid gap-10 sm:grid-cols-3 md:col-span-8">
           <div>
-            <h2 className="font-sans text-sm font-semibold text-on-navy">Site</h2>
+            <h2 className="text-[0.95rem] tracking-normal text-on-navy">Site</h2>
             <ul className="mt-3 text-[0.95rem] sm:mt-4 sm:space-y-2">
               <li><Link className="inline-flex min-h-11 items-center hover:text-on-navy sm:min-h-0" href="/">Início</Link></li>
               {NAVIGATION.map((item) => (
@@ -51,7 +51,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             </ul>
           </div>
           <div>
-            <h2 className="font-sans text-sm font-semibold text-on-navy">Especialidades</h2>
+            <h2 className="text-[0.95rem] tracking-normal text-on-navy">Especialidades</h2>
             <ul className="mt-3 text-[0.95rem] sm:mt-4 sm:space-y-2">
               {SPECIALTIES.map((s) => (
                 <li key={s.slug}><Link className="inline-flex min-h-11 items-center hover:text-on-navy sm:min-h-0" href={`/especialidades/${s.slug}`}>{s.name}</Link></li>
@@ -59,7 +59,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             </ul>
           </div>
           <div>
-            <h2 className="font-sans text-sm font-semibold text-on-navy">Escritório</h2>
+            <h2 className="text-[0.95rem] tracking-normal text-on-navy">Escritório</h2>
             <address className="mt-4 text-[0.95rem] not-italic leading-relaxed">
               <a className="inline-flex min-h-11 items-center hover:text-on-navy sm:min-h-0" href={mapsUrl(settings)} target="_blank" rel="noopener noreferrer">
                 {fullAddress(settings)}
@@ -77,7 +77,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
           </div>
         </nav>
       </div>
-      <div className="border-t border-white/10">
+      <div className="border-t border-gold/25">
         <div className="container-site flex flex-col gap-2 pb-24 pt-6 text-sm sm:flex-row sm:items-center sm:justify-between sm:pb-6">
           <p>
             {company.legal_name}, CNPJ {company.cnpj}

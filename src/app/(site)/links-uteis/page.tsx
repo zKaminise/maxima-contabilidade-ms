@@ -60,7 +60,7 @@ export default async function UsefulLinksPage() {
               <div className="mt-8 space-y-4">
                 {groups.map(([group, items]) => (
                   <details key={group} className="group border border-line bg-white" open={groups.length === 1}>
-                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-serif text-xl text-ink [&::-webkit-details-marker]:hidden">
+                    <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-display text-xl text-ink [&::-webkit-details-marker]:hidden">
                       <span>{group}</span>
                       <span className="font-sans text-sm text-muted">{items.length} links</span>
                     </summary>

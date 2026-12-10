@@ -19,9 +19,12 @@ export function pageMetadata(input: {
   publishedTime?: string | null;
   modifiedTime?: string | null;
   noindex?: boolean;
-  /** Usa o título sem o sufixo " | Máxima Contabilidade MS". */
+  /** Usa o título sem o sufixo " | Máxima Contabilidade". */
   absoluteTitle?: boolean;
+  /** Título para compartilhamento (WhatsApp, redes), quando deve ser diferente do da aba. */
+  socialTitle?: string;
 }): Metadata {
+  const socialTitle = input.socialTitle ?? input.title;
   const images = input.image
     ? [{ url: input.image }]
     : [{ url: '/images/og/maxima-og.jpg', width: 1200, height: 630, alt: 'Máxima Assessoria Contábil, escritório de contabilidade em Campo Grande (MS)' }];
@@ -31,7 +34,7 @@ export function pageMetadata(input: {
     alternates: { canonical: input.path },
     robots: input.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
-      title: input.title,
+      title: socialTitle,
       description: input.description,
       url: input.path,
       siteName: SITE_NAME,
@@ -42,7 +45,7 @@ export function pageMetadata(input: {
         ? { publishedTime: input.publishedTime ?? undefined, modifiedTime: input.modifiedTime ?? undefined }
         : {}),
     },
-    twitter: { card: 'summary_large_image', title: input.title, description: input.description, images: images.map((i) => i.url) },
+    twitter: { card: 'summary_large_image', title: socialTitle, description: input.description, images: images.map((i) => i.url) },
   };
 }
 

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { Cobogo } from '@/components/site/cobogo';
 import { ContactBand } from '@/components/site/contact-band';
 import { formatDate } from '@/components/site/format';
 import { PageHeader } from '@/components/site/page-header';
@@ -21,6 +22,7 @@ export default async function AboutPage() {
       <PageHeader
         title={`Escritório de contabilidade em Campo Grande desde ${company.founded_at.slice(0, 4)}`}
         breadcrumbs={[{ name: 'Sobre', path: '/sobre' }]}
+        photo="/images/equipe/equipe-escritorio.webp"
       >
         <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-text">
           <p>
@@ -58,18 +60,21 @@ export default async function AboutPage() {
       </section>
 
       {institutional.mission || institutional.vision ? (
-        <section aria-labelledby="missao" className="bg-lilac">
-          <div className="container-site grid gap-12 py-16 md:grid-cols-2 md:py-20">
+        <section aria-labelledby="missao" className="on-navy relative isolate overflow-hidden bg-ink text-on-navy">
+          <div aria-hidden className="absolute inset-y-0 left-0 -z-10 hidden w-24 opacity-90 md:block">
+            <Cobogo name="missao" cols={2} rows={8} tone="shade" />
+          </div>
+          <div className="container-site grid gap-12 py-16 md:grid-cols-2 md:py-24 md:pl-32">
             {institutional.mission ? (
               <div>
-                <h2 id="missao" className="text-[clamp(1.7rem,3vw,2.3rem)]">Missão</h2>
-                <p className="mt-4 font-serif text-[1.3rem] leading-relaxed text-text">{institutional.mission}</p>
+                <h2 id="missao" className="border-t-[3px] border-sun pt-5 text-[clamp(1.7rem,3vw,2.3rem)] text-on-navy">Missão</h2>
+                <p className="mt-4 text-[1.25rem] leading-relaxed text-on-navy-muted">{institutional.mission}</p>
               </div>
             ) : null}
             {institutional.vision ? (
               <div>
-                <h2 className="text-[clamp(1.7rem,3vw,2.3rem)]">Visão</h2>
-                <p className="mt-4 font-serif text-[1.3rem] leading-relaxed text-text">{institutional.vision}</p>
+                <h2 className="border-t-[3px] border-sun pt-5 text-[clamp(1.7rem,3vw,2.3rem)] text-on-navy">Visão</h2>
+                <p className="mt-4 text-[1.25rem] leading-relaxed text-on-navy-muted">{institutional.vision}</p>
               </div>
             ) : null}
           </div>
@@ -81,8 +86,8 @@ export default async function AboutPage() {
           <h2 id="valores" className="text-[clamp(1.7rem,3vw,2.3rem)]">Valores</h2>
           <dl className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {institutional.values.map((v) => (
-              <div key={v.title} className="border-t-[3px] border-double border-gold pt-4">
-                <dt className="font-serif text-[1.35rem] text-ink">{v.title}</dt>
+              <div key={v.title} className="border-t-[3px] border-ink pt-4">
+                <dt className="font-display text-[1.25rem] text-ink">{v.title}</dt>
                 <dd className="mt-2 text-muted">{v.text}</dd>
               </div>
             ))}
@@ -103,10 +108,10 @@ export default async function AboutPage() {
                     width={800}
                     height={1000}
                     sizes="(min-width: 1024px) 15vw, (min-width: 640px) 30vw, 45vw"
-                    className="aspect-[4/5] w-full bg-lilac object-cover"
+                    className="aspect-[4/5] w-full bg-concrete object-cover"
                   />
-                  <p className="mt-3 font-serif text-xl text-ink">{person.name}</p>
-                  <p className="text-sm text-muted">{person.role}</p>
+                  <p className="mt-3 border-t-[3px] border-ink pt-3 font-display text-[1.25rem] leading-tight text-ink">{person.name}</p>
+                  <p className="mt-1 text-sm text-muted">{person.role}</p>
                 </li>
               ))}
             </ul>
@@ -114,13 +119,16 @@ export default async function AboutPage() {
         </section>
       ) : null}
 
-      <section aria-labelledby="dados" className="container-site pb-16">
-        <h2 id="dados" className="font-sans text-base font-semibold text-ink">Dados da empresa</h2>
-        <dl className="mt-4 grid gap-x-10 gap-y-3 text-[0.98rem] sm:grid-cols-3">
-          <div><dt className="text-muted">Razão social</dt><dd>{company.legal_name}</dd></div>
-          <div><dt className="text-muted">CNPJ</dt><dd>{company.cnpj}</dd></div>
-          <div><dt className="text-muted">Fundação</dt><dd>{formatDate(company.founded_at)}</dd></div>
-        </dl>
+      {/* Os dados oficiais como a placa da fachada: prova que se confere. */}
+      <section aria-labelledby="dados" className="container-site pb-20">
+        <div className="border-2 border-ink bg-concrete-soft px-6 py-6 sm:px-8">
+          <h2 id="dados" className="text-[1.25rem]">Dados da empresa</h2>
+          <dl className="mt-5 grid gap-x-10 gap-y-4 text-[1.0625rem] tabular-nums sm:grid-cols-3">
+            <div className="border-t border-ink/20 pt-3"><dt className="text-sm text-muted">Razão social</dt><dd className="mt-1 font-semibold text-ink">{company.legal_name}</dd></div>
+            <div className="border-t border-ink/20 pt-3"><dt className="text-sm text-muted">CNPJ</dt><dd className="mt-1 font-semibold text-ink">{company.cnpj}</dd></div>
+            <div className="border-t border-ink/20 pt-3"><dt className="text-sm text-muted">Fundação</dt><dd className="mt-1 font-semibold text-ink">{formatDate(company.founded_at)}</dd></div>
+          </dl>
+        </div>
       </section>
 
       <ContactBand settings={settings} />

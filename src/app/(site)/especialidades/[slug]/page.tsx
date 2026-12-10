@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: PageProps<'/especialidades/[s
 
 export default function SpecialtyPage({ params }: PageProps<'/especialidades/[slug]'>) {
   return (
-    <Suspense fallback={<div className="min-h-[60vh] bg-lilac" aria-hidden />}>
+    <Suspense fallback={<div className="min-h-[60vh] bg-concrete" aria-hidden />}>
       <Specialty params={params} />
     </Suspense>
   );
@@ -75,15 +75,15 @@ async function Specialty({ params }: { params: PageProps<'/especialidades/[slug]
         </div>
         <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-8">
           {s.services.map((service) => (
-            <div key={service.title} className="border-t-[3px] border-double border-gold pt-4">
-              <dt className="font-serif text-[1.4rem] leading-snug text-ink">{service.title}</dt>
+            <div key={service.title} className="border-t-[3px] border-ink pt-4">
+              <dt className="font-display text-[1.25rem] leading-snug text-ink">{service.title}</dt>
               <dd className="mt-2 text-muted">{service.text}</dd>
             </div>
           ))}
         </dl>
       </section>
 
-      <section aria-labelledby="glossario-relacionado" className="bg-lilac">
+      <section aria-labelledby="glossario-relacionado" className="bg-concrete">
         <div className="container-site grid gap-8 py-14 lg:grid-cols-12 lg:items-center">
           <div className="lg:col-span-5">
             <h2 id="glossario-relacionado" className="text-[clamp(1.6rem,2.8vw,2.2rem)]">Termos que aparecem no seu dia a dia</h2>
@@ -94,7 +94,7 @@ async function Specialty({ params }: { params: PageProps<'/especialidades/[slug]
               <li key={q}>
                 <Link
                   href={`/glossario?busca=${encodeURIComponent(q)}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-paper px-5 font-serif text-lg text-ink hover:border-ink"
+                  className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-paper px-5 font-display text-lg text-ink hover:border-ink"
                 >
                   {q}
                 </Link>

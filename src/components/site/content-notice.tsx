@@ -3,7 +3,7 @@ import { formatDate } from '@/components/site/format';
 /** Aviso de atualidade: conteúdo tributário muda com frequência. */
 export function ContentNotice({ publishedAt, updatedAt, reviewedAt, reviewedBy }: { publishedAt: string; updatedAt?: string | null; reviewedAt?: string | null; reviewedBy?: string | null }) {
   return (
-    <aside className="mt-12 max-w-[68ch] border-t-[3px] border-double border-gold pt-5 text-[0.95rem] text-muted">
+    <aside className="mt-12 max-w-[68ch] border-t-[3px] border-ink pt-5 text-[0.95rem] text-muted">
       <p>
         Publicado em <time dateTime={publishedAt}>{formatDate(publishedAt)}</time>
         {reviewedAt ? (

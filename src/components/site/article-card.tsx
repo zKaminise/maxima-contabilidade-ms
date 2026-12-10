@@ -7,14 +7,14 @@ export function ArticleCard({ article, headingLevel = 'h3', priority = false }: 
   const Heading = headingLevel;
   return (
     <article className="group relative flex flex-col">
-      <div className="relative aspect-[16/10] overflow-hidden bg-lilac">
+      <div className="relative aspect-[16/10] overflow-hidden bg-concrete">
         {article.cover ? (
           <Image
             src={article.cover.public_url}
             alt={article.cover_alt || article.cover.alt_text || ''}
             fill
             sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
-            className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.02]"
+            className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
             priority={priority}
           />
         ) : (
@@ -23,12 +23,12 @@ export function ArticleCard({ article, headingLevel = 'h3', priority = false }: 
           </div>
         )}
       </div>
-      <div className="mt-4 flex flex-wrap gap-x-3 text-sm text-muted">
+      <div className="mt-4 flex flex-wrap gap-x-3 border-t-[3px] border-ink pt-3 text-sm text-muted">
         {article.category ? <span className="font-medium text-gold-text">{article.category.name}</span> : null}
         <time dateTime={article.published_at}>{formatDate(article.published_at)}</time>
       </div>
-      <Heading className="mt-2 text-[1.45rem] leading-snug">
-        <Link href={`/blog/${article.slug}`} className="after:absolute after:inset-0 group-hover:underline group-hover:decoration-gold group-hover:decoration-double group-hover:underline-offset-4">
+      <Heading className="mt-2 text-[1.25rem] leading-snug">
+        <Link href={`/blog/${article.slug}`} className="no-underline after:absolute after:inset-0 group-hover:underline group-hover:decoration-gold group-hover:decoration-2 group-hover:underline-offset-[0.25em]">
           {article.title}
         </Link>
       </Heading>

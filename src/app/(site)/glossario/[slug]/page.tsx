@@ -62,7 +62,7 @@ async function Term({ params }: { params: PageProps<'/glossario/[slug]'>['params
               { name: term.term, path: `/glossario/${term.slug}` },
             ]}
           />
-          <p className="mt-10 font-serif text-[clamp(3.5rem,8vw,5.5rem)] leading-none text-gold" aria-hidden>
+          <p className="mt-10 font-display text-[clamp(3.5rem,8vw,5.5rem)] leading-none text-gold" aria-hidden>
             {term.alphabet_letter}
           </p>
           <h1 className="mt-4 text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.1]">{term.title}</h1>
@@ -71,9 +71,9 @@ async function Term({ params }: { params: PageProps<'/glossario/[slug]'>['params
           ) : null}
 
           {term.short_definition ? (
-            <div className="mt-8 max-w-[68ch] bg-lilac px-6 py-5">
+            <div className="mt-8 max-w-[68ch] border-t-[3px] border-ink bg-concrete-soft px-6 py-5">
               <p className="text-sm font-semibold text-ink">Em resumo</p>
-              <p className="mt-2 font-serif text-[1.25rem] leading-relaxed text-text">{term.short_definition}</p>
+              <p className="mt-2 text-[1.25rem] leading-relaxed text-text">{term.short_definition}</p>
             </div>
           ) : null}
 
@@ -94,7 +94,7 @@ async function Term({ params }: { params: PageProps<'/glossario/[slug]'>['params
               <ul className="mt-4 divide-y divide-line border-y border-line">
                 {related.map((t) => (
                   <li key={t.id}>
-                    <Link href={`/glossario/${t.slug}`} className="block py-3 font-serif text-lg text-ink hover:link-double">
+                    <Link href={`/glossario/${t.slug}`} className="block py-3 font-display text-lg text-ink hover:link-double">
                       {t.term}
                     </Link>
                   </li>
@@ -134,7 +134,7 @@ function TermSkeleton() {
       <div className="h-4 w-48 bg-line" />
       <div className="mt-12 h-16 w-16 bg-line" />
       <div className="mt-6 h-12 max-w-2xl bg-line" />
-      <div className="mt-8 h-28 max-w-2xl bg-lilac" />
+      <div className="mt-8 h-28 max-w-2xl bg-concrete" />
     </div>
   );
 }
