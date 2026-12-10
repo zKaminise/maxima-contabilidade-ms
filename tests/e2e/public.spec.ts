@@ -80,13 +80,15 @@ test('não há rolagem horizontal na largura do celular', async ({ page, isMobil
   }
 });
 
-test('home tem os botões de WhatsApp: geral, abrir empresa e trocar de contador', async ({ page }) => {
+test('home tem os atalhos de WhatsApp (abrir empresa e trocar de contador) e o geral no cabeçalho', async ({ page }) => {
   await page.goto('/');
   const hero = page.locator('main section').first();
-  const geral = hero.getByRole('link', { name: /^Chamar no WhatsApp/ });
+  // O botão geral fica só no cabeçalho do site (no celular, dentro do menu), não na abertura.
+  await expect(hero.getByRole('link', { name: /^Chamar no WhatsApp/ })).toHaveCount(0);
+  await expect(page.locator('header a[href^="https://wa.me/"]')).not.toHaveCount(0);
   const abrir = hero.getByRole('link', { name: /^Abrir minha empresa/ });
   const trocar = hero.getByRole('link', { name: /^Trocar de contador/ });
-  for (const link of [geral, abrir, trocar]) {
+  for (const link of [abrir, trocar]) {
     await expect(link).toBeVisible();
     await expect(link).toHaveAttribute('href', /^https:\/\/wa\.me\//);
     await expect(link).toHaveAttribute('target', '_blank');

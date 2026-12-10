@@ -53,20 +53,8 @@ export default async function HomePage() {
               pequenas empresas.
             </p>
 
-            {/* A ação principal e, ao lado, exatamente a mensagem que ela envia. */}
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-end">
-              <a
-                href={whatsappUrl(settings)}
-                className="btn btn-primary btn-lg min-h-[3.75rem] text-[1.12rem] sm:shrink-0"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <WhatsappIcon size={22} />
-                Chamar no WhatsApp
-                <span className="sr-only"> (abre em nova aba)</span>
-              </a>
-            </div>
-            <div className="mt-4 grid max-w-xl gap-3 sm:grid-cols-2">
+            {/* O botão geral do WhatsApp fica no cabeçalho do site; aqui, os dois atalhos mais pedidos. */}
+            <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
               <a
                 href={whatsappUrl(settings, 'open_company')}
                 className="btn btn-outline"

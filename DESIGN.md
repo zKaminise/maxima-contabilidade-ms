@@ -270,7 +270,7 @@ Newsreader no painel. A utilidade `font-display` aplica Archivo a 114% de largur
 
 - **Grade:** 12 colunas, largura máxima de 76rem (`container`), margens laterais `clamp(1.25rem, 4vw, 3rem)`. Alinhamento à esquerda.
 - **Ritmo das faixas:** `py-16` (4rem) no celular e `py-20` a `py-24` (5 a 6rem) no desktop; a faixa de serviços vai a 9rem. As faixas alternam papel, concreto suave, concreto e marinho.
-- **Abertura da home (1440):** à esquerda, 7 colunas sobre o papel: H1, texto, botão principal grande, dois botões de contorno, linha do telefone e dois fatos sob fio de 3px no pé. À direita, 41% da largura e altura toda: a foto da equipe, limpa, com legenda no canto inferior esquerdo. Altura mínima `min(100svh - 4.5rem, 56rem)`.
+- **Abertura da home (1440):** à esquerda, 7 colunas sobre o papel: H1, texto, dois botões de contorno ("Abrir minha empresa" e "Trocar de contador"; o botão geral do WhatsApp fica só no cabeçalho do site), linha do telefone e dois fatos sob fio de 3px no pé. À direita, 41% da largura e altura toda: a foto da equipe, limpa, com legenda no canto inferior esquerdo. Altura mínima `min(100svh - 4.5rem, 56rem)`.
 - **Celular (390):** H1, texto e botões empilhados; a foto vem logo abaixo, com a legenda fora da foto, em concreto suave.
 - **Cabeçalho das páginas internas:** campo `shade` com fio inferior `sun` de 3px. A partir de `lg`, o texto ocupa a esquerda (o conteúdo reserva 42% à direita) e a foto do tema ocupa 46% à direita, fundida ao marinho por máscara (transparente na borda esquerda, inteira a partir de 38%). No celular, a foto vira uma faixa no alto (16:7; 16:5 a partir de `sm`) que se apaga para baixo; o texto fica sempre sobre marinho liso.
 - **Listas no lugar de cartões:** especialidades e serviços são linhas e tabelas com fios; atalhos do WhatsApp são um balcão de quatro guichês com divisórias.
@@ -310,7 +310,7 @@ Firmes e iluminados: o dourado acende, o contorno é desenhado a tinta. Todos fi
 - **Ativo:** desce 1px e a sombra encolhe.
 - **Contorno (`.btn-outline`):** transparente, texto `ink`, borda de 2px `ink`; hover em `lit`. Sobre marinho (`.on-navy`), texto branco e borda branca a 55%, hover com borda `sun` e fundo dourado a 14%. Usado nos atalhos "Abrir minha empresa", "Trocar de contador" e no telefone da faixa de contato.
 - **Escuro (`.btn-ink`):** fundo `shade`, texto branco; hover `ink`. Para navegação secundária ("Ver todos os serviços").
-- **Tamanhos:** `.btn-lg` com 3,5rem de altura (o botão da abertura da home sobe a 3,75rem e 1,12rem); `.btn-sm` no cabeçalho.
+- **Tamanhos:** `.btn-lg` com 3,5rem de altura ; `.btn-sm` no cabeçalho.
 - **Clique confirmado (`data-sent`):** `WhatsappFeedback` marca qualquer link `https://wa.me/` clicado com `data-sent` por 2,6s; o ícone some e um check desenhado aparece no lugar (320ms), no botão e no flutuante. O visual fica todo no CSS.
 
 ### Hover das linhas e cartões (`.lattice-hover`)
