@@ -66,6 +66,12 @@ typography:
     fontWeight: 600
     lineHeight: 1.2
     fontVariation: "'wdth' 104"
+  quote:
+    fontFamily: "Archivo, Segoe UI, system-ui, sans-serif"
+    fontSize: "clamp(1.45rem, 2.4vw, 1.95rem)"
+    fontWeight: 620
+    lineHeight: 1.22
+    fontVariation: "'wdth' 114"
   code:
     fontFamily: "ui-monospace, Cascadia Code, Consolas, monospace"
     fontSize: "0.85em"
@@ -251,6 +257,7 @@ Newsreader no painel. A utilidade `font-display` aplica Archivo a 114% de largur
 - **Body** (400, 1,0625rem, 1,6): texto corrido; textos de apoio em 1,08 a 1,15rem com no máximo cerca de 36rem de largura.
 - **Leitura** (400, 1,125rem, 1,72, medida de 68 caracteres): artigos e verbetes (`.prose-content` dentro do site).
 - **Label** (600 a 650, 0,9 a 1rem, largura 104% nos botões): botões, links de ação, metadados; legendas em 0,8 a 0,85rem.
+- **Citação** (620, `clamp(1.45rem, 2.4vw, 1.95rem)`, 1,22, largura 114%, até 34 caracteres por linha): só a avaliação em destaque.
 - **Code** (400, 0,85em, `ui-monospace, "Cascadia Code", Consolas, monospace`): só código em linha dentro do corpo de artigos e verbetes (`.prose-content code`), sobre `concrete` no site e `lilac` no painel, raio de 3px. É a fonte monoespaçada do sistema, não uma face da marca: nunca use em rótulos, números, botões ou títulos.
 
 ### Named Rules
@@ -356,6 +363,14 @@ A treliça ocupa o lado direito (46% no desktop, 70% no celular), transparente a
 `details` nativo, abre com fio `ink` de 3px e divisórias `ink` a 15%. Pergunta em Archivo semiexpandido (1,15rem);
 ícone de mais num círculo de 2rem com borda `ink`, que gira 45° e enche de `sun` ao abrir (300ms).
 
+### Avaliações do Google (`GoogleReviews`)
+Logo depois dos atalhos da home. A primeira avaliação de `GOOGLE_REVIEWS` fica em destaque num painel `ink` (duas
+colunas e duas linhas no desktop), com estrelas `sun`, texto no estilo Citação e uma coluna de cobogó de um bloco na
+borda direita, separada por fio `sun` de 3px. As outras cinco são citações abertas por fio `ink` de 3px (sem caixa nem
+sombra), com estrelas `gold`. O autor aparece como iniciais num círculo (`shade` com letras `sun`; no destaque, `sun`
+com letras `shade`), nunca com a foto da pessoa, mais o nome abreviado e "Avaliação no Google". As estrelas são ícones
+Lucide preenchidos, com "5 de 5 estrelas" para leitores de tela. Sem nota geral, contagem ou data relativa.
+
 ### Cartão de artigo (`ArticleCard`)
 Capa 16:10 de canto vivo sobre concreto (amplia 4% no hover, 500ms), fio `ink` de 3px, metadados com a categoria em
 `gold-text` e a data, título de 1,3rem com sublinhado dourado de 2px no hover; o cartão inteiro é clicável. Sem
@@ -406,7 +421,7 @@ botões de 6px para o site. Uma mudança no painel é um projeto à parte.
 - **Don't** usar emoji como ícone; os ícones são Lucide e o símbolo do WhatsApp em SVG.
 - **Don't** usar o cobogó como papel de parede ou estampa de fundo de seção; ele aparece só onde há luz ou ação (abertura, cabeçalho interno, faixa de contato, quadros marinhos de Sobre e Contato).
 - **Don't** deixar a treliça (nenhum aro) passar por cima de um rosto.
-- **Don't** inventar dados de cliente: nada de nota ou quantidade de avaliações, depoimentos, selos, número de clientes ou logotipos de clientes. Avaliações do Google só quando a cliente enviar link, nota e quantidade (veja `docs/client-validation.md`).
+- **Don't** inventar dados de cliente: nada de nota geral ou quantidade de avaliações, depoimentos, selos, número de clientes ou logotipos de clientes. Só entram avaliações reais enviadas pela cliente (hoje, as seis de `GOOGLE_REVIEWS`); nota geral e contagem só com link do perfil (veja `docs/client-validation.md`).
 - **Don't** usar o dourado sol como texto sobre fundo claro nem como fundo de seção.
 - **Don't** trazer de volta ao site a serifa Newsreader, a Schibsted Grotesk, os painéis lilás ou o sublinhado duplo como assinatura de título.
 - **Don't** usar sombras deslocadas e duras nem sombra como enfeite fora dos quatro papéis de Elevation & Depth.

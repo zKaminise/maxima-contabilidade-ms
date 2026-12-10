@@ -61,9 +61,10 @@ Gente real, com rosto e nome, que atende pelo WhatsApp.
 - Fundação em 25/02/2013, CNPJ 17.656.159/0001-61, endereço e telefones (veja `docs/client-validation.md`).
 - Fotos reais: equipe completa, recepção, logo na parede e retratos individuais (`public/images/equipe/`).
 - Nomes e áreas de cinco pessoas da equipe.
-- Avaliações reais no Google: existem, mas o link do perfil, a nota e a quantidade ainda não foram enviados. Não
-  exibir nota, estrelas ou número de avaliações até receber esses dados.
-- Não existem números de clientes, depoimentos autorizados, prêmios ou selos confirmados. Não inventar.
+- Avaliações reais no Google: seis avaliações de 5 estrelas, enviadas em 10/12/2026 por print, estão na home
+  (`GOOGLE_REVIEWS` em `src/lib/site/content.ts`), com o texto publicado e o nome abreviado. O link do perfil, a
+  nota geral e a quantidade total ainda não foram enviados: não exibir nota geral nem contagem até recebê-los.
+- Não existem números de clientes, prêmios ou selos confirmados. Não inventar.
 
 ## Product Principles
 

@@ -420,6 +420,10 @@
         "displayName": "label",
         "purpose": "Botões, links de ação e metadados."
       },
+      "quote": {
+        "displayName": "quote",
+        "purpose": "Só a avaliação do Google em destaque (GoogleReviews), até 34ch."
+      },
       "code": {
         "displayName": "code",
         "fontFamily": "ui-monospace, \"Cascadia Code\", Consolas, monospace",

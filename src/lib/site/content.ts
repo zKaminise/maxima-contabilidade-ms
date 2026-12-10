@@ -183,6 +183,47 @@ export const HELP_OPTIONS: {
   },
 ];
 
+/**
+ * Avaliações reais do perfil da Máxima no Google, todas com 5 estrelas, enviadas pelo responsável pelo site em
+ * 10/12/2026. O texto é o publicado pelo cliente (sem emoji); o nome vai abreviado (nome + inicial do sobrenome)
+ * porque o repositório é público. A primeira é a de destaque. Não acrescentar avaliações sem fonte.
+ */
+export const GOOGLE_REVIEWS: { name: string; text: string }[] = [
+  {
+    name: 'Rita de Cássia G.',
+    text:
+      'Nossa contabilidade feita há 13 anos pela Máxima. Profissionais altamente qualificados e super atenciosos. ' +
+      'Não troco nunca e recomendo de olhos fechados. Parabéns a empresa e aos profissionais envolvidos.',
+  },
+  {
+    name: 'Hevelyn B.',
+    text:
+      'Nossa clínica é muito bem acessorada pela Máxima, que contribuiu para o crescimento em mais de 300% sem nenhuma ' +
+      '“dor de cabeça”. Nos auxilia de forma maravilhosa com todos os CLT',
+  },
+  {
+    name: 'Monica A.',
+    text:
+      'Muito boa!! Trabalho sério, competente e rápido, sempre compartilhando as informações com os clientes. ' +
+      'A gente aprende sobre a nossa vida contabil',
+  },
+  {
+    name: 'Isabela H.',
+    text: 'Amei o atendimento! Resolveu todos os problemas contábeis e dúvidas que tinha',
+  },
+  {
+    name: 'Odette P.',
+    text:
+      'Fiquei satisfeita com os serviços prestados pela Máxima A Contábil, por sua atenção e técnica de qualidade . Recomendo',
+  },
+  {
+    name: 'Angela J.',
+    text:
+      'Profissional qualificados que nos recebem sempre com muita cordialidade e agilidade na entrega do serviço ' +
+      'prestado! Estão de parabéns pelo excelente atendimento!',
+  },
+];
+
 export const NAVIGATION = [
   { href: '/servicos', label: 'Serviços' },
   { href: '/especialidades', label: 'Especialidades' },

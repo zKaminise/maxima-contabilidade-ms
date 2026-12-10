@@ -30,7 +30,7 @@ existia no site anterior, o novo site deixa o campo vazio ou usa um texto neutro
 | 11 | Nomes e cargos das 5 pessoas | Do site anterior. Confirmar grafia, cargos e se a equipe mudou |
 | 12 | Pessoas nas fotos de grupo | Não identificadas. Confirmar se todas autorizam o uso da imagem |
 | 13 | Logotipo | Versão horizontal montada para o cabeçalho a partir da vertical. Aprovar e enviar arquivos vetoriais oficiais |
-| 14 | Selo Trustindex "5.0" da página `/bio` | Não usado (nota sem fonte verificável no novo site). Querem exibir avaliações do Google? |
+| 14 | Selo Trustindex "5.0" da página `/bio` | Não usado. Seis avaliações do Google (5 estrelas) enviadas em 10/12/2026 estão na home, com nome abreviado. Falta: link do perfil no Google, nota geral e quantidade total (para "ver todas" e o resumo) e confirmar se preferem o nome completo |
 
 ## Conteúdo migrado
 

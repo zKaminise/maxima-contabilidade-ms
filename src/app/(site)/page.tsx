@@ -7,6 +7,7 @@ import { ContactBand } from '@/components/site/contact-band';
 import { FaqList } from '@/components/site/faq-list';
 import { formatNumber } from '@/components/site/format';
 import { GlossarySearchForm } from '@/components/site/glossary-search-form';
+import { GoogleReviews } from '@/components/site/google-reviews';
 import { InfinityMark } from '@/components/site/infinity-mark';
 import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { WhatsappPreview } from '@/components/site/whatsapp-preview';
@@ -187,8 +188,11 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* Avaliações do Google: a prova vem logo depois dos atalhos. ------ */}
+      <GoogleReviews titleClassName={sectionTitle} />
+
       {/* Especialidades ------------------------------------------------- */}
-      <section aria-labelledby="especialidades">
+      <section aria-labelledby="especialidades" className="border-t border-line">
         <div className="container-site py-16 md:py-24">
           <div className="grid gap-4 md:grid-cols-12">
             <h2 id="especialidades" className={`${sectionTitle} md:col-span-6`}>
