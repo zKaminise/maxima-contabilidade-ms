@@ -3,7 +3,6 @@ import { Cobogo } from '@/components/site/cobogo';
 import { PageHeader } from '@/components/site/page-header';
 import { WhatsappButton } from '@/components/site/whatsapp-button';
 import { WhatsappIcon } from '@/components/site/whatsapp-icon';
-import { WhatsappPreview } from '@/components/site/whatsapp-preview';
 import { pageMetadata } from '@/lib/site/seo';
 import { fullAddress, getSiteSettings, mapsUrl, whatsappUrl } from '@/lib/site/settings';
 
@@ -31,10 +30,7 @@ export default async function ContactPage() {
         intro="O jeito mais rápido é o WhatsApp. Conte o que você precisa e a equipe responde em horário comercial."
         breadcrumbs={[{ name: 'Contato', path: '/contato' }]}
       >
-        <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-end">
-          <WhatsappButton href={whatsappUrl(settings)} className="btn-lg" />
-          <WhatsappPreview text={settings.whatsapp_messages.default} className="max-w-[17rem]" />
-        </div>
+        <WhatsappButton href={whatsappUrl(settings)} className="btn-lg mt-8" />
       </PageHeader>
 
       <div className="container-site grid gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-10">

@@ -182,8 +182,8 @@ projetadas no concreto e no tom aceso dos estados ativos.
 
 A letra é Archivo com eixo de largura: títulos semiexpandidos (114%) em peso 620, como letreiro de fachada; texto em
 largura normal. As faixas abrem com um fio marinho de 3px. Controles têm raio de 4px; painéis e fotos têm canto vivo.
-A home abre com um único momento autoral: a treliça acende da direita para a esquerda, como o sol atravessando o
-brise, e ao lado do botão a mensagem do WhatsApp aparece "digitando" e depois se escreve. Todo o resto é calmo.
+A home abre com um único momento autoral: a foto da equipe se abre da esquerda para a direita. Todo o resto é calmo e
+só responde a ações.
 
 Este mundo substituiu o visual editorial anterior do site (Newsreader nos títulos, Schibsted Grotesk, o
 "sublinhado duplo dourado" como assinatura e os painéis de névoa lilás). **O painel (`/admin`) não foi redesenhado**
@@ -203,7 +203,7 @@ Concreto e papel embaixo, sombra marinha em campos inteiros, luz dourada só ond
 
 ### Primary
 - **Dourado sol** (`sun`): fundo do botão principal (sempre com texto em `shade`), quadrado "Todos" do glossário, hover das letras do glossário, ícone aberto do FAQ, fio de 3px sobre marinho (Missão e Visão em Sobre). Hover do botão em `sun-hover`, borda em `sun-border`. O token `--gold-bright` tem o mesmo valor e é o nome usado no painel.
-- **Luz da treliça** (`sun-soft`): as aberturas que acendem na varredura da treliça e as manchas de luz projetadas no concreto (`.sun-light`).
+- **Sol claro** (`sun-soft`): bordas de destaque discretas (aviso no texto rico).
 - **Tom aceso** (`lit`): estado ativo fixo (item do menu da página atual, hover das letras do glossário interno, hover do botão de contorno) e fundo do hover das linhas com treliça.
 
 ### Secondary
@@ -212,7 +212,7 @@ Concreto e papel embaixo, sombra marinha em campos inteiros, luz dourada só ond
 - **Marinho médio** (`navy`): só o hover do texto das perguntas do FAQ.
 
 ### Tertiary
-- **Dourado metálico** (`gold`): aros duplos da treliça, marcador de infinito (`InfinityMark`), sublinhado dos links, fio do rodapé (`gold` a 25%), grade do glossário na home (`gold` a 30–40%). Sobre marinho, só traços ou texto de 24px ou mais.
+- **Dourado metálico** (`gold`): aros duplos da treliça, sublinhado dos links, fio do rodapé (`gold` a 25%), grade do glossário na home (`gold` a 30–40%). Sobre marinho, só traços ou texto de 24px ou mais.
 - **Dourado legível** (`gold-text`): dourado para texto sobre fundo claro (categoria do artigo, item ativo do menu do celular, anel de foco, marcadores de lista no texto rico, cursor de texto).
 - **Verde WhatsApp** (`whatsapp`, hover `whatsapp-hover`): só o botão flutuante e os ícones pequenos do WhatsApp em legendas e atalhos. Escurecido para o símbolo branco ter contraste 3:1.
 
@@ -270,7 +270,7 @@ Newsreader no painel. A utilidade `font-display` aplica Archivo a 114% de largur
 ## Layout
 
 - **Grade:** 12 colunas, largura máxima de 76rem (`container`), margens laterais `clamp(1.25rem, 4vw, 3rem)`. Alinhamento à esquerda.
-- **Módulo:** 72px, o tamanho do bloco de cobogó. A treliça, a luz parada e o hover das linhas usam esse módulo; a luz animada da abertura usa 96px.
+- **Módulo:** 72px, o tamanho do bloco de cobogó. A treliça usa esse módulo.
 - **Ritmo das faixas:** `py-16` (4rem) no celular e `py-20` a `py-24` (5 a 6rem) no desktop; a faixa de serviços vai a 9rem. As faixas alternam papel, concreto suave, concreto e marinho.
 - **Abertura da home (1440):** à esquerda, 7 colunas sobre o concreto com a luz inclinada vindo da direita: H1, texto, botão principal grande com o balão da mensagem ao lado, dois botões de contorno, linha do telefone e três fatos sob fio de 3px no pé. À direita, 41% da largura e altura toda: foto da equipe com a treliça só na borda esquerda (a máscara apaga entre 12% e 26%) e legenda no canto. Altura mínima `min(100svh - 4.5rem, 56rem)`.
 - **Celular (390):** H1, texto, botão e balão empilhados; a foto vem logo abaixo, com a treliça só na faixa de cima e a legenda fora da foto, em concreto suave.
@@ -303,7 +303,7 @@ canais de Contato), o balão do WhatsApp e os elementos que flutuam (menu do cel
 - **Balão de conversa** (`0 12px 12px 12px`, canto superior esquerdo vivo) na prévia da mensagem; os balões dos atalhos usam `0 10px 10px 10px`.
 - **Círculo** só no botão flutuante do WhatsApp, no ícone de abrir do FAQ e nos pontos de "digitando".
 - **Fio de 3px** marinho (`ink`) abre listas, tabelas, cartões de artigo, nomes da equipe, o FAQ e a faixa de fatos; sobre marinho, o fio é dourado sol (Missão e Visão, e o brise do cabeçalho interno, entre a coluna de cobogó e a foto).
-- **A forma assinatura** é o infinito de dois círculos que se tocam com aro duplo, no bloco de cobogó (72px) e no marcador `InfinityMark` (28 × 14px).
+- **A forma assinatura** é o infinito de dois círculos que se tocam com aro duplo, no bloco de cobogó (72px).
 
 ## Components
 
@@ -319,36 +319,23 @@ Firmes e iluminados: o dourado acende, o contorno é desenhado a tinta. Todos fi
 - **Clique confirmado (`data-sent`):** `WhatsappFeedback` marca qualquer link `https://wa.me/` clicado com `data-sent` por 2,6s; o ícone some e um check desenhado aparece no lugar (320ms), no botão e no flutuante. O visual fica todo no CSS.
 
 ### Cobogó (`Cobogo`)
-A assinatura do site. SVG com blocos de 72px em `shade` (ou `ink`), aberturas em infinito recortadas e aro duplo
-`gold` (1,6px e 0,8px). Fica sempre na borda de algo: na abertura da home, sobre a borda da foto, apagado por máscara
-antes dos rostos (90° de #000 em 12% a transparente em 26% no desktop; 180° de 8% a 22% no celular); no cabeçalho
-interno, como coluna própria de uma só fileira de blocos ao lado da foto, sem sobreposição; no lado direito da faixa de
-contato e do quadro Escritório (Contato); numa faixa de 6rem na lateral de Missão e Visão (Sobre). `sweep` acende as aberturas da direita para a esquerda (1,4s por abertura, 85ms
-de atraso por coluna e 22ms por linha), uma vez. Sem JavaScript ou com movimento reduzido, a treliça fica parada e
-inteira. É decorativo (`aria-hidden`).
+SVG com blocos de 72px em `shade` (ou `ink`), aberturas em infinito recortadas e aro duplo `gold`. Aparece só como
+coluna ou faixa sobre marinho, nunca sobre fotos: coluna de um bloco ao lado da foto no cabeçalho interno, lado direito
+da faixa de contato e do quadro Escritório (Contato), lateral de Missão e Visão (Sobre) e borda do painel da avaliação
+em destaque. É decorativo (`aria-hidden`). Decisão da cliente (10/12/2026): nada de aros sobre a foto da home e nada de
+estampa de bolinhas amarelas em fundos ou hovers.
 
-### Luz da treliça (`SunLight`)
-Manchas de luz em infinito (`sun-soft`, módulo de 96px, 28% de opacidade, inclinadas a -26°) projetadas no concreto,
-mais fortes do lado da treliça e apagadas para o outro lado. Entra uma vez deslizando 40px (1,8s). A variante parada
-`.sun-light-still` usa o módulo de 72px, 50% de opacidade, luz vinda da esquerda e nenhuma animação; é a que se usa
-abaixo da dobra, para manter um só momento animado por página. Ela não é inclinada: um ladrilho de 72px ancorado no
-canto inferior esquerdo, em concreto aberto (largura `min(44rem, 46%)`, altura 62%), com máscara radial saindo desse
-canto, 75% de opacidade, sem animação e escondida abaixo de 64rem. Hoje só aparece na faixa de serviços da home e
-nunca fica sob texto.
+### Hover das linhas e cartões (`.lattice-hover`)
+Para linhas e guichês clicáveis (especialidades, atalhos do WhatsApp, canais de Contato). No hover ou no foco, um fundo
+`concrete-soft` liso se desenha da esquerda para a direita (`clip-path`, 560ms) e um fio `sun` de 3px cresce no topo
+(`scaleX`, 560ms); a seta anda 4px. Sem estampa. No foco por teclado aparece inteiro.
 
-### Hover com treliça (`.lattice-hover`)
-Para linhas e guichês clicáveis (especialidades, atalhos do WhatsApp, canais de Contato). No hover ou no foco, um
-fundo `lit` com a estampa da treliça em `#ead494` (72px) se desenha da esquerda para a direita (`clip-path`, 560ms) e a
-seta anda 4px. No foco por teclado aparece inteiro, sem depender do hover.
-
-### Prévia da mensagem (`WhatsappPreview`)
-Figura com legenda "Mensagem que o botão envia" (ícone verde de 14px) e um balão branco com a mensagem padrão do
-WhatsApp, ao lado do botão principal (home e Contato), com no máximo 17rem. Ao abrir, o balão sobe 8px, mostra três
-pontos de "digitando" e depois a mensagem. Com movimento reduzido, a mensagem já aparece pronta. A mensagem vem das
-configurações; nunca é texto inventado.
+### Abertura da home (`.hero-reveal`)
+O único momento animado da home: a foto da equipe se abre da esquerda para a direita (`clip-path`, 1,1s, `--ease-out`),
+uma vez. Com movimento reduzido, a foto já aparece inteira.
 
 ### Cabeçalho das páginas internas (`PageHeader`)
-Trilha, H1 e introdução sobre concreto com `SunLight`, fio inferior `ink` de 3px e, a partir de `lg`, o painel `shade`
+Trilha, H1 e introdução sobre concreto liso, fio inferior `ink` de 3px e, a partir de `lg`, o painel `shade`
 à direita (18rem; 22rem em `xl`) em duas partes: uma coluna de cobogó de 5rem (6rem em `xl`, `cols={1} rows={12}`) com
 fio `sun` de 3px à direita, o brise, e a foto da equipe preenchendo o resto (enquadrada em 50% 28%, sem máscara e sem
 treliça por cima). A prop `photo` escolhe a imagem: `equipe-recepcao.webp` por padrão, `equipe-escritorio.webp` em
@@ -389,7 +376,7 @@ Círculo verde de 56px (60px a partir de `sm`) no canto inferior direito, em tod
 ### Links e marcadores
 Links de texto (telefone na abertura, "Ver todos os artigos", contatos do rodapé, links do texto rico) usam o
 sublinhado duplo `gold` com hover em `ink`. No visual novo ele é só o estilo de link, não mais a assinatura do site.
-Listas de fatos usam o `InfinityMark` em `gold` como marcador.
+Listas de fatos usam o ícone Lucide `Check` em `gold-text` como marcador.
 
 ### Texto rico do site (`.site-world .prose-content`)
 Archivo 1,125rem/1,72 com medida de 68 caracteres; código e cabeçalho de tabela em `concrete`. Quadros de destaque
@@ -405,7 +392,7 @@ botões de 6px para o site. Uma mudança no painel é um projeto à parte.
 
 ### Do:
 - **Do** começar toda página pública dentro de `.site-world` (o layout de `(site)` já faz isso) e usar os tokens de `globals.css`.
-- **Do** manter um só momento animado por página, na abertura: a treliça acende e a mensagem se escreve (home), ou a luz entra no cabeçalho (páginas internas). Abaixo da dobra, use `.sun-light-still` e nada de animação de entrada.
+- **Do** manter um só momento animado por página, na abertura: a foto da equipe se abre (home). O resto só responde a ações (hover, foco, clique).
 - **Do** animar com `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`) entre 180 e 760ms nas respostas a ações e até 1,8s no momento da abertura; o conteúdo é sempre visível sem animação.
 - **Do** respeitar `prefers-reduced-motion`: a regra global zera duração e atraso de animações e transições, e treliça, luz e balão aparecem já no estado final.
 - **Do** manter a treliça fora dos rostos: ou ao lado da foto, como coluna própria (cabeçalho interno), ou só na borda, apagada por máscara antes de qualquer pessoa (abertura da home). Confira em 390, 820 e 1440 de largura.
@@ -419,7 +406,8 @@ botões de 6px para o site. Uma mudança no painel é um projeto à parte.
 - **Don't** usar cartões com faixa lateral colorida; destaque é fio superior de 3px.
 - **Don't** usar texto com gradiente.
 - **Don't** usar emoji como ícone; os ícones são Lucide e o símbolo do WhatsApp em SVG.
-- **Don't** usar o cobogó como papel de parede ou estampa de fundo de seção; ele aparece só onde há luz ou ação (abertura, cabeçalho interno, faixa de contato, quadros marinhos de Sobre e Contato).
+- **Don't** usar o cobogó como papel de parede ou estampa de fundo de seção; ele aparece só como coluna ou faixa sobre marinho (cabeçalho interno, faixa de contato, quadros marinhos de Sobre e Contato, avaliação em destaque), nunca sobre fotos.
+- **Don't** usar estampa de bolinhas (infinitos amarelos) em fundos, cartões ou hovers.
 - **Don't** deixar a treliça (nenhum aro) passar por cima de um rosto.
 - **Don't** inventar dados de cliente: nada de nota geral ou quantidade de avaliações, depoimentos, selos, número de clientes ou logotipos de clientes. Só entram avaliações reais enviadas pela cliente (hoje, as seis de `GOOGLE_REVIEWS`); nota geral e contagem só com link do perfil (veja `docs/client-validation.md`).
 - **Don't** usar o dourado sol como texto sobre fundo claro nem como fundo de seção.

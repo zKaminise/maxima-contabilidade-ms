@@ -69,7 +69,7 @@ test('JSON-LD traz serviços, área atendida e a busca do site', async ({ page }
   const org = parsed.find((d) => d['@type'] === 'AccountingService');
   expect(org.description).toMatch(/Campo Grande/);
   expect(org.hasOfferCatalog.itemListElement.length).toBeGreaterThan(3);
-  expect(org.areaServed.map((a: { name: string }) => a.name)).toContain('Mato Grosso do Sul');
+  expect(org.areaServed.map((a: { name: string }) => a.name)).toContain('Brasil');
   const site = parsed.find((d) => d['@type'] === 'WebSite');
   expect(site.potentialAction.target.urlTemplate).toContain('/glossario?busca=');
 });

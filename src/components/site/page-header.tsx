@@ -1,10 +1,10 @@
 import Image from 'next/image';
 import type { ReactNode } from 'react';
 import { Breadcrumbs } from '@/components/site/breadcrumbs';
-import { Cobogo, SunLight } from '@/components/site/cobogo';
+import { Cobogo } from '@/components/site/cobogo';
 
 /**
- * Cabeçalho das páginas internas: trilha, título e introdução sobre o concreto, com a luz da treliça ao fundo e,
+ * Cabeçalho das páginas internas: trilha, título e introdução sobre o concreto e,
  * em telas largas, um painel com a equipe vista através do cobogó (as aberturas são janelas, não estampa).
  */
 export function PageHeader({
@@ -36,9 +36,6 @@ export function PageHeader({
   }
   return (
     <div className="relative isolate overflow-hidden border-b-[3px] border-ink bg-concrete">
-      <div aria-hidden className="absolute inset-0 -z-10 overflow-hidden">
-        <SunLight />
-      </div>
       {/* Painel da direita: uma coluna de cobogó (o brise) ao lado da foto da equipe. A treliça nunca passa por
           cima da foto, para não cortar rostos. */}
       <div aria-hidden className="absolute inset-y-0 right-0 -z-10 hidden bg-shade lg:flex lg:w-[18rem] xl:w-[22rem]">

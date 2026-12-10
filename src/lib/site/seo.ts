@@ -51,7 +51,7 @@ export function pageMetadata(input: {
 
 /** Frase que descreve a empresa em uma linha: usada no JSON-LD e no /llms.txt. */
 export function companySummary(s: SiteSettings) {
-  return `${s.company.trade_name} é um escritório de contabilidade em ${s.address.city} (${s.address.state}), fundado em ${s.company.founded_at.slice(0, 4)}, que atende todo o Mato Grosso do Sul. Cuida de abertura de empresas, impostos, planejamento tributário, folha de pagamento e Imposto de Renda, com especialidade em profissionais da saúde, produtores rurais, terceiro setor e micro e pequenas empresas.`;
+  return `${s.company.trade_name} é um escritório de contabilidade em ${s.address.city} (${s.address.state}), fundado em ${s.company.founded_at.slice(0, 4)}. Cuida de abertura de empresas, impostos, planejamento tributário, folha de pagamento e Imposto de Renda, com especialidade em profissionais da saúde, produtores rurais, terceiro setor e micro e pequenas empresas.`;
 }
 
 export function organizationJsonLd(s: SiteSettings) {
@@ -84,7 +84,7 @@ export function organizationJsonLd(s: SiteSettings) {
     hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.address.street}, ${s.address.city} - ${s.address.state}`)}`,
     areaServed: [
       { '@type': 'City', name: s.address.city },
-      { '@type': 'State', name: 'Mato Grosso do Sul' },
+      { '@type': 'Country', name: 'Brasil' },
     ],
     knowsAbout: [
       ...SPECIALTIES.map((sp) => sp.name),

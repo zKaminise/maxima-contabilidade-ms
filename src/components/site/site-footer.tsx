@@ -17,7 +17,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             className="h-10 w-auto"
           />
           <p className="mt-6 max-w-sm text-[0.95rem] leading-relaxed">
-            Escritório de contabilidade em Campo Grande (MS), com atendimento em todo o estado.
+            Escritório de contabilidade em Campo Grande (MS).
           </p>
           <ul className="mt-5 text-[0.95rem] sm:space-y-1">
             <li>

@@ -26,7 +26,7 @@ export default async function AboutPage() {
       >
         <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-text">
           <p>
-            A Máxima Assessoria Contábil atua em Campo Grande (MS), com atendimento em todo o estado. Oferecemos
+            A Máxima Assessoria Contábil atua em Campo Grande (MS). Oferecemos
             soluções contábeis para profissionais da saúde, produtores rurais, entidades do terceiro setor e micro e
             pequenas empresas que precisam de mais do que uma contabilidade comum.
           </p>

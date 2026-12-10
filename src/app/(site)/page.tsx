@@ -1,16 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeftRight, ArrowRight, Building2, Phone } from 'lucide-react';
+import { ArrowLeftRight, ArrowRight, Building2, Check, Phone } from 'lucide-react';
 import { ArticleCard } from '@/components/site/article-card';
-import { Cobogo, SunLight } from '@/components/site/cobogo';
 import { ContactBand } from '@/components/site/contact-band';
 import { FaqList } from '@/components/site/faq-list';
 import { formatNumber } from '@/components/site/format';
 import { GlossarySearchForm } from '@/components/site/glossary-search-form';
 import { GoogleReviews } from '@/components/site/google-reviews';
-import { InfinityMark } from '@/components/site/infinity-mark';
 import { WhatsappIcon } from '@/components/site/whatsapp-icon';
-import { WhatsappPreview } from '@/components/site/whatsapp-preview';
 import { getFaq, getLatestArticles, getLetterCounts } from '@/lib/data/content';
 import { GLOSSARY_LETTERS } from '@/lib/content/text';
 import { HELP_OPTIONS, SERVICES, SPECIALTIES } from '@/lib/site/content';
@@ -43,11 +40,8 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Abertura: o título e a ação à esquerda; a equipe vista pela treliça de cobogó à direita. */}
+      {/* Abertura: o título e a ação à esquerda; a foto da equipe à direita. */}
       <section className="relative isolate overflow-hidden">
-        <div className="absolute inset-y-0 left-0 -z-10 w-full overflow-hidden lg:w-[59%]">
-          <SunLight />
-        </div>
         <div className="container-site lg:grid lg:min-h-[min(calc(100svh-4.5rem),56rem)] lg:grid-cols-12">
           <div className="flex flex-col pb-10 pt-10 sm:pt-14 lg:col-span-7 lg:pb-12 lg:pr-6 lg:pt-16">
             <h1 className="max-w-[17ch] text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.03]">
@@ -71,7 +65,6 @@ export default async function HomePage() {
                 Chamar no WhatsApp
                 <span className="sr-only"> (abre em nova aba)</span>
               </a>
-              <WhatsappPreview text={settings.whatsapp_messages.default} className="max-w-[17rem]" />
             </div>
             <div className="mt-4 grid max-w-xl gap-3 sm:grid-cols-2">
               <a
@@ -108,24 +101,20 @@ export default async function HomePage() {
               <span>Atendimento de {lowerFirst(settings.hours.label)}</span>
             </p>
 
-            <ul className="mt-9 grid gap-x-6 gap-y-3 border-t-[3px] border-ink pt-5 text-[0.95rem] leading-snug text-ink sm:grid-cols-3 lg:mt-auto">
+            <ul className="mt-9 grid gap-x-6 gap-y-3 border-t-[3px] border-ink pt-5 text-[0.95rem] leading-snug text-ink sm:grid-cols-2 lg:mt-auto">
               <li className="flex items-start gap-2.5">
-                <InfinityMark className="mt-1 text-gold" />
+                <Check aria-hidden size={18} strokeWidth={2.5} className="mt-0.5 shrink-0 text-gold-text" />
                 Escritório em Campo Grande desde {foundedYear}
               </li>
               <li className="flex items-start gap-2.5">
-                <InfinityMark className="mt-1 text-gold" />
-                {settings.address.service_area}
-              </li>
-              <li className="flex items-start gap-2.5">
-                <InfinityMark className="mt-1 text-gold" />
+                <Check aria-hidden size={18} strokeWidth={2.5} className="mt-0.5 shrink-0 text-gold-text" />
                 Equipe separada por área: contábil, fiscal e departamento pessoal
               </li>
             </ul>
           </div>
         </div>
 
-        <figure className="relative mb-[3.6rem] aspect-[40/34] bg-shade sm:mb-0 sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[41%]">
+        <figure className="hero-reveal relative mb-[3.6rem] aspect-[40/34] bg-shade sm:mb-0 sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[41%]">
           <Image
             src="/images/equipe/equipe-escritorio.webp"
             alt="Equipe da Máxima Assessoria Contábil reunida no escritório, todos com a camisa lilás da empresa"
@@ -134,12 +123,8 @@ export default async function HomePage() {
             sizes="(min-width: 1024px) 41vw, 100vw"
             className="object-cover object-[50%_12%] lg:object-[50%_30%]"
           />
-          {/* A treliça fica na borda: nenhum bloco passa por cima de um rosto. */}
-          <div className="absolute inset-0 [mask-image:linear-gradient(180deg,#000_8%,transparent_22%)] lg:[mask-image:linear-gradient(90deg,#000_12%,transparent_26%)]">
-            <Cobogo name="abertura" cols={9} rows={13} sweep />
-          </div>
           {/* No celular a legenda sai da foto (fica logo abaixo) para não cobrir ninguém. */}
-          <figcaption className="absolute inset-x-0 top-full bg-concrete-soft px-[var(--gutter)] py-2.5 text-sm leading-snug text-ink sm:inset-x-auto sm:top-auto sm:bottom-5 sm:right-5 sm:max-w-[18rem] sm:bg-paper/95 sm:px-3 sm:py-2">
+          <figcaption className="absolute inset-x-0 top-full bg-concrete-soft px-[var(--gutter)] py-2.5 text-sm leading-snug text-ink sm:inset-x-auto sm:top-auto sm:bottom-5 sm:left-5 sm:max-w-[18rem] sm:bg-paper/95 sm:px-3 sm:py-2">
             Equipe da Máxima no escritório da {settings.address.district}, em Campo Grande.
           </figcaption>
         </figure>
@@ -169,11 +154,6 @@ export default async function HomePage() {
                   >
                     <span className="font-display text-[1.25rem] leading-tight text-ink">{option.title}</span>
                     <span className="text-[0.97rem] text-muted">{option.text}</span>
-                    {message ? (
-                      <span className="mt-3 rounded-[0_10px_10px_10px] border border-line bg-white px-3 py-2 text-sm leading-snug text-ink">
-                        {message}
-                      </span>
-                    ) : null}
                     <span className="mt-auto inline-flex items-center gap-2 pt-4 text-[0.95rem] font-semibold text-ink">
                       <WhatsappIcon size={18} className="text-whatsapp" />
                       Chamar no WhatsApp
@@ -227,8 +207,6 @@ export default async function HomePage() {
 
       {/* Serviços: uma tabela de duas colunas sobre o concreto. -------- */}
       <section aria-labelledby="servicos" className="relative isolate overflow-hidden bg-concrete">
-        {/* Luz da treliça parada no concreto, no módulo de 72 px; a faixa mede múltiplos do módulo. */}
-        <SunLight className="sun-light-still" />
         <div className="container-site grid gap-12 py-18 md:py-36 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="servicos" className={sectionTitle}>O que fazemos por você</h2>

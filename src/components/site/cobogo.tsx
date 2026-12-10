@@ -79,8 +79,3 @@ export function Cobogo({
     </svg>
   );
 }
-
-/** Manchas de luz dourada projetadas pela treliça no chão de concreto. Decorativas. */
-export function SunLight({ className = '' }: { className?: string }) {
-  return <span aria-hidden className={`sun-light ${className}`.trim()} />;
-}

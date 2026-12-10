@@ -641,105 +641,51 @@
     animation: cobogo-light 1400ms var(--ease-out) calc(var(--d, 0ms) + 250ms) both;
   }
 
-  /* Luz dourada projetada pela treliça no concreto. */
-  .sun-light {
-    position: absolute;
-    inset: -10% -25% -10% 0;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cpath fill='%23f3dfa2' d='M14 48a17 17 0 1 0 34 0a17 17 0 1 0-34 0M48 48a17 17 0 1 0 34 0a17 17 0 1 0-34 0'/%3E%3C/svg%3E");
-    background-size: 96px 96px;
-    opacity: 0.28;
-    transform: skewX(-26deg);
-    transform-origin: top left;
-    mask-image: linear-gradient(90deg, transparent 55%, #000 100%);
-    animation: sun-settle 1800ms var(--ease-out) 150ms both;
-  }
-  /* Variante parada: a mesma luz no módulo de 72 px, à esquerda, sem animação (um só momento animado por página). */
-  .sun-light.sun-light-still {
-    inset: auto auto 0 0;
-    width: min(44rem, 46%);
-    height: 62%;
-    background-size: 72px 72px;
-    background-position: 0 100%;
-    opacity: 0.75;
-    transform: none;
-    mask-image: radial-gradient(ellipse 100% 100% at 0% 100%, #000 25%, transparent 72%);
-    animation: none;
-  }
-  @media (width < 64rem) {
-    .sun-light.sun-light-still {
-      display: none;
-    }
-  }
-
-  /* Hover das linhas: a sombra da treliça passa por baixo, da esquerda para a direita. */
+  /* Hover das linhas e cartões: um tom de concreto varre da esquerda para a direita e um fio dourado de 3px
+     cresce no topo. Sem estampa. */
   .lattice-hover {
     position: relative;
     isolation: isolate;
   }
-  .lattice-hover::before {
+  .lattice-hover::before,
+  .lattice-hover::after {
     content: "";
     position: absolute;
-    inset: 0;
     z-index: -1;
-    background: var(--lit)
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath fill='%23ead494' d='M8 36a14 14 0 1 0 28 0a14 14 0 1 0-28 0M36 36a14 14 0 1 0 28 0a14 14 0 1 0-28 0'/%3E%3C/svg%3E");
-    background-size: 72px 72px;
-    opacity: 0;
+    pointer-events: none;
+  }
+  .lattice-hover::before {
+    inset: 0;
+    background: var(--concrete-soft);
     clip-path: inset(0 100% 0 0);
-    transition: opacity 240ms var(--ease-out), clip-path 560ms var(--ease-out);
+    transition: clip-path 560ms var(--ease-out);
+  }
+  .lattice-hover::after {
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: var(--sun);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 560ms var(--ease-out);
   }
   @media (hover: hover) {
     .lattice-hover:hover::before {
-      opacity: 1;
       clip-path: inset(0 0 0 0);
+    }
+    .lattice-hover:hover::after {
+      transform: scaleX(1);
     }
   }
   .lattice-hover:focus-visible::before {
-    opacity: 1;
     clip-path: inset(0 0 0 0);
   }
+  .lattice-hover:focus-visible::after {
+    transform: scaleX(1);
+  }
 
-  /* Prévia da mensagem do WhatsApp ----------------------------------- */
-  .wa-preview {
-    animation: wa-bubble 360ms var(--ease-out) 120ms both;
-  }
-  .wa-preview-bubble {
-    position: relative;
-    margin-top: 0.4rem;
-    padding: 0.7rem 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: 0 12px 12px 12px;
-    background: var(--white);
-    color: var(--ink);
-    font-size: 0.98rem;
-    line-height: 1.45;
-    box-shadow: 0 1px 1px rgb(19 36 63 / 0.06), 0 6px 14px -10px rgb(19 36 63 / 0.35);
-  }
-  .wa-preview-dots {
-    position: absolute;
-    left: 0.9rem;
-    top: 50%;
-    display: flex;
-    gap: 4px;
-    translate: 0 -50%;
-    animation: wa-dots 520ms linear 220ms both;
-  }
-  .wa-preview-dots i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--muted);
-    animation: wa-dot 160ms ease-in-out 260ms 2 alternate;
-  }
-  .wa-preview-dots i:nth-child(2) {
-    animation-delay: 320ms;
-  }
-  .wa-preview-dots i:nth-child(3) {
-    animation-delay: 380ms;
-  }
-  .wa-preview-text {
-    animation: wa-text 380ms var(--ease-out) 680ms both;
+  /* Abertura da home: a foto da equipe se abre da esquerda para a direita, uma vez, ao carregar. */
+  .hero-reveal {
+    animation: hero-reveal 1100ms var(--ease-out) 120ms both;
   }
 }
 
@@ -757,23 +703,7 @@
   28% { opacity: 0.85; }
   100% { opacity: 0; }
 }
-@keyframes sun-settle {
-  from { opacity: 0; translate: 40px 0; }
-  to { opacity: 0.28; translate: 0 0; }
-}
-/* Revelação por recorte, sem opacidade parcial: o texto nunca aparece com contraste reduzido. */
-@keyframes wa-bubble {
-  from { clip-path: inset(-24px -24px 100% -24px); transform: translateY(8px); }
-  to { clip-path: inset(-24px); transform: none; }
-}
-@keyframes wa-dots {
-  0%, 100% { opacity: 0; }
-  8%, 88% { opacity: 1; }
-}
-@keyframes wa-dot {
-  to { translate: 0 -4px; background: var(--ink); }
-}
-@keyframes wa-text {
+@keyframes hero-reveal {
   from { clip-path: inset(0 100% 0 0); }
   to { clip-path: inset(0 0 0 0); }
 }

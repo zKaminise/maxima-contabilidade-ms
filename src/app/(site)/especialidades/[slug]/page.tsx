@@ -143,7 +143,7 @@ async function Specialty({ params }: { params: PageProps<'/especialidades/[slug]
           name: s.title,
           description: s.description,
           serviceType: s.name,
-          areaServed: { '@type': 'State', name: 'Mato Grosso do Sul' },
+          areaServed: { '@type': 'Country', name: 'Brasil' },
           provider: { '@id': absoluteUrl('/#organizacao') },
           url: absoluteUrl(`/especialidades/${s.slug}`),
         }}

@@ -11,7 +11,7 @@ import { fullAddress, getSiteSettings } from '@/lib/site/settings';
  */
 export async function GET() {
   const [settings, faq, letterCounts] = await Promise.all([getSiteSettings(), getFaq(), getLetterCounts()]);
-  const { company, contact, hours, address } = settings;
+  const { company, contact, hours } = settings;
   const totalTerms = Object.values(letterCounts).reduce((a, b) => a + b, 0);
 
   const lines = [
@@ -26,7 +26,6 @@ export async function GET() {
     `- CNPJ: ${company.cnpj}`,
     `- Fundação: ${company.founded_at.slice(0, 4)}`,
     `- Endereço: ${fullAddress(settings)}`,
-    `- Área de atendimento: ${address.service_area}`,
     `- WhatsApp: ${contact.whatsapp} (https://wa.me/${contact.whatsapp_e164})`,
     `- Telefone: ${contact.phone}`,
     `- E-mail: ${contact.email}`,
