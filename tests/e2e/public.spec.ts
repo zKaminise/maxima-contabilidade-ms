@@ -131,6 +131,11 @@ test('especialidades da home: a foto acompanha a rolagem e todo o texto fica vis
     await expect(photos.first()).toBeHidden();
     return;
   }
+  // As quatro fotos já estão carregadas antes da troca, mesmo as que ainda não apareceram.
+  await steps.first().evaluate((el) => el.scrollIntoView({ block: 'center' }));
+  await expect
+    .poll(() => photos.locator('img').evaluateAll((imgs) => imgs.filter((img) => (img as HTMLImageElement).naturalWidth > 0).length))
+    .toBe(4);
   for (const index of [3, 1]) {
     await steps.nth(index).evaluate((el) => el.scrollIntoView({ block: 'center' }));
     await expect(page.locator('.story-photo[data-shown="true"]')).toHaveCount(index + 1);

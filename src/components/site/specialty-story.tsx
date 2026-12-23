@@ -14,6 +14,8 @@ import { SPECIALTIES } from '@/lib/site/content';
  */
 export function SpecialtyStory({ titleClassName }: { titleClassName: string }) {
   const [active, setActive] = useState(0);
+  const [near, setNear] = useState(false);
+  const section = useRef<HTMLElement>(null);
   const steps = useRef<(HTMLLIElement | null)[]>([]);
 
   useEffect(() => {
@@ -27,11 +29,26 @@ export function SpecialtyStory({ titleClassName }: { titleClassName: string }) {
       { rootMargin: '-50% 0px -50% 0px' },
     );
     for (const step of steps.current) if (step) observer.observe(step);
-    return () => observer.disconnect();
+
+    // Fotos recortadas não contam como visíveis e só baixariam na hora da troca: carrega as quatro uma tela antes.
+    const preload = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setNear(true);
+          preload.disconnect();
+        }
+      },
+      { rootMargin: '100% 0px' },
+    );
+    if (section.current) preload.observe(section.current);
+    return () => {
+      observer.disconnect();
+      preload.disconnect();
+    };
   }, []);
 
   return (
-    <section aria-labelledby="especialidades" className="border-t border-line lg:grid lg:grid-cols-2">
+    <section ref={section} aria-labelledby="especialidades" className="border-t border-line lg:grid lg:grid-cols-2">
       <div className="lg:pl-[max(var(--gutter),calc((100vw-var(--max))/2))]">
         <div className="px-[var(--gutter)] pb-10 pt-16 md:pt-24 lg:pb-0 lg:pl-0 lg:pr-14">
           <h2 id="especialidades" className={titleClassName}>
@@ -74,7 +91,7 @@ export function SpecialtyStory({ titleClassName }: { titleClassName: string }) {
         <div className="sticky top-[4.5rem] h-[calc(100svh-4.5rem)] overflow-hidden bg-shade">
           {SPECIALTIES.map((s, i) => (
             <div key={s.slug} className="story-photo absolute inset-0" data-shown={i <= active}>
-              <Image src={s.image.src} alt="" fill sizes="(min-width: 1024px) 90vw, 1px" className="object-cover" style={{ objectPosition: s.image.panel }} />
+              <Image src={s.image.src} alt="" fill loading={near ? 'eager' : 'lazy'} sizes="(min-width: 1024px) 90vw, 1px" className="object-cover" style={{ objectPosition: s.image.panel }} />
             </div>
           ))}
         </div>
