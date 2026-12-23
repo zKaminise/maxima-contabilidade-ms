@@ -341,7 +341,7 @@ principal grande e o telefone em botão de contorno sobre marinho. Sem estampa a
 ### Avaliações do Google (`GoogleReviews`)
 Logo depois dos atalhos da home. A primeira avaliação de `GOOGLE_REVIEWS` fica em destaque num painel `ink` (duas
 colunas e duas linhas no desktop), com estrelas `sun`, texto no estilo Citação e um grande ícone de aspas (Lucide `Quote`) em
-`sun` a 25% no canto superior direito. As outras cinco são citações abertas por fio `ink` de 3px (sem caixa nem
+`sun` a 25% no canto inferior direito, longe do texto. As outras cinco são citações abertas por fio `ink` de 3px (sem caixa nem
 sombra), com estrelas `gold`. O autor aparece como iniciais num círculo (`shade` com letras `sun`; no destaque, `sun`
 com letras `shade`), nunca com a foto da pessoa, mais o nome abreviado e "Avaliação no Google". As estrelas são ícones
 Lucide preenchidos, com "5 de 5 estrelas" para leitores de tela. Sem nota geral, contagem ou data relativa.
