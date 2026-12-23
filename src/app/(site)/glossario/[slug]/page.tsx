@@ -11,7 +11,7 @@ import { getRelatedTerms, getTerm, getTermSlugs } from '@/lib/data/content';
 import { findRedirect } from '@/lib/data/redirects';
 import { absoluteUrl, pageMetadata } from '@/lib/site/seo';
 import { getSiteSettings } from '@/lib/site/settings';
-import { summarize } from '@/lib/content/analysis';
+import { definitionOrFirstParagraph, isWeakDefinition, summarize } from '@/lib/content/analysis';
 
 export async function generateStaticParams() {
   const slugs = await getTermSlugs();
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<'/glossario/[slug]'
   if (!term) return { title: 'Termo não encontrado', robots: { index: false } };
   return pageMetadata({
     title: term.seo_title || term.title,
-    description: summarize(term.seo_description || term.short_definition, 160),
+    description: summarize(term.seo_description || definitionOrFirstParagraph(term.short_definition, term.content_json), 160),
     path: `/glossario/${term.slug}`,
     type: 'article',
     publishedTime: term.published_at,
@@ -70,7 +70,7 @@ async function Term({ params }: { params: PageProps<'/glossario/[slug]'>['params
             <p className="mt-3 text-muted">Também conhecido como: {term.synonyms.join(', ')}</p>
           ) : null}
 
-          {term.short_definition ? (
+          {term.short_definition && !isWeakDefinition(term.short_definition) ? (
             <div className="mt-8 max-w-[68ch] border-t-[3px] border-ink bg-concrete-soft px-6 py-5">
               <p className="text-sm font-semibold text-ink">Em resumo</p>
               <p className="mt-2 text-[1.25rem] leading-relaxed text-text">{term.short_definition}</p>
@@ -115,7 +115,7 @@ async function Term({ params }: { params: PageProps<'/glossario/[slug]'>['params
           '@context': 'https://schema.org',
           '@type': 'DefinedTerm',
           name: term.term,
-          description: term.short_definition,
+          description: definitionOrFirstParagraph(term.short_definition, term.content_json),
           url: absoluteUrl(`/glossario/${term.slug}`),
           inDefinedTermSet: {
             '@type': 'DefinedTermSet',

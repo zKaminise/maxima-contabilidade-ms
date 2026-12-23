@@ -19,6 +19,8 @@ export type Specialty = {
   blogCategory?: string;
   glossaryQueries: string[];
   whatsappMessage: string;
+  /** Foto do tema (origem em `docs/banners.md`): enquadramento no banner e no painel vertical da home. */
+  image: { src: string; banner: string; panel: string };
 };
 
 export const SPECIALTIES: Specialty[] = [
@@ -28,7 +30,7 @@ export const SPECIALTIES: Specialty[] = [
     short: 'Médicos, dentistas, fisioterapeutas, psicólogos, clínicas e consultórios.',
     title: 'Contabilidade para profissionais da saúde em Campo Grande',
     description:
-      'Planejamento tributário, Receita Saúde e abertura de clínicas e consultórios para profissionais da saúde em Campo Grande e em todo o MS.',
+      'Planejamento tributário, Receita Saúde e abertura de clínicas e consultórios para profissionais da saúde, com escritório em Campo Grande.',
     intro: [
       'Quem atende pacientes tem pouco tempo para acompanhar mudanças na legislação. A Máxima cuida da parte contábil e fiscal para que você foque no consultório.',
       'Analisamos o regime tributário mais adequado ao seu caso (Simples Nacional, Lucro Presumido ou Lucro Real) e fazemos o planejamento tributário para reduzir a carga de impostos de forma segura e dentro da lei.',
@@ -44,12 +46,13 @@ export const SPECIALTIES: Specialty[] = [
     blogCategory: 'receita-saude',
     glossaryQueries: ['Receita Saúde', 'Lucro Presumido', 'Simples Nacional', 'Carnê-leão'],
     whatsappMessage: 'Olá! Vim do site e sou profissional da saúde. Gostaria de falar com um contador.',
+    image: { src: '/images/banners/saude.webp', banner: '50% 60%', panel: '38% 50%' },
   },
   {
     slug: 'contabilidade-rural',
     name: 'Contabilidade rural',
     short: 'Produtores rurais e fazendas, do pequeno ao grande.',
-    title: 'Contabilidade rural para produtores e fazendas do MS',
+    title: 'Contabilidade rural para produtores e fazendas',
     description:
       'Contabilidade rural em Campo Grande: notas fiscais, controle de receitas e despesas, Imposto de Renda e documentação para crédito rural.',
     intro: [
@@ -66,6 +69,7 @@ export const SPECIALTIES: Specialty[] = [
     faqContext: 'contabilidade-rural',
     glossaryQueries: ['Atividade rural', 'Nota fiscal', 'Livro caixa', 'Imposto de Renda'],
     whatsappMessage: 'Olá! Vim do site e sou produtor rural. Gostaria de falar com um contador.',
+    image: { src: '/images/banners/rural.webp', banner: '50% 55%', panel: '80% 50%' },
   },
   {
     slug: 'terceiro-setor',
@@ -88,6 +92,7 @@ export const SPECIALTIES: Specialty[] = [
     faqContext: 'terceiro-setor',
     glossaryQueries: ['Imunidade tributária', 'Isenção', 'Prestação de contas', 'Terceiro setor'],
     whatsappMessage: 'Olá! Vim do site e represento uma entidade do terceiro setor. Gostaria de falar com um contador.',
+    image: { src: '/images/banners/terceiro-setor.webp', banner: '50% 45%', panel: '55% 50%' },
   },
   {
     slug: 'micro-e-pequenas-empresas',
@@ -95,7 +100,7 @@ export const SPECIALTIES: Specialty[] = [
     short: 'Abertura, Simples Nacional e a rotina contábil da sua empresa.',
     title: 'Contabilidade para micro e pequenas empresas em Campo Grande',
     description:
-      'Abertura e fechamento de empresas, planejamento tributário, gestão de impostos e departamento pessoal para micro e pequenas empresas do MS.',
+      'Abertura e fechamento de empresas, planejamento tributário, gestão de impostos e departamento pessoal para micro e pequenas empresas.',
     intro: [
       'Para a pequena empresa, cada imposto pago a mais pesa. A Máxima acompanha a sua empresa com consultoria contábil, planejamento tributário e gestão de impostos.',
       'Cuidamos também da abertura e do fechamento de empresas e da rotina do dia a dia, para que você tome decisões com segurança.',
@@ -111,6 +116,7 @@ export const SPECIALTIES: Specialty[] = [
     blogCategory: 'mei',
     glossaryQueries: ['Simples Nacional', 'MEI', 'Pró-labore', 'Abertura de empresa'],
     whatsappMessage: 'Olá! Vim do site e tenho uma pequena empresa. Gostaria de falar com um contador.',
+    image: { src: '/images/banners/pequenas-empresas.webp', banner: '50% 40%', panel: '66% 50%' },
   },
 ];
 

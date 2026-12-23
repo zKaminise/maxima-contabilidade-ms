@@ -4,7 +4,7 @@ import { Search } from 'lucide-react';
 import { ArticleCard } from '@/components/site/article-card';
 import { PageHeader } from '@/components/site/page-header';
 import { Pagination } from '@/components/site/pagination';
-import { getCategories, listArticles } from '@/lib/data/content';
+import { getCategories, getUsedCategories, listArticles } from '@/lib/data/content';
 import { buildQuery, pageParam, stringParam } from '@/lib/site/params';
 import { pageMetadata } from '@/lib/site/seo';
 
@@ -40,10 +40,13 @@ async function BlogResults({ searchParams }: { searchParams: PageProps<'/blog'>[
   const query = stringParam(sp.busca);
   const categorySlug = stringParam(sp.categoria, 60);
   const page = pageParam(sp.pagina);
-  const categories = await getCategories();
+  const [categories, usedCategories] = await Promise.all([getCategories(), getUsedCategories()]);
   const category = categories.find((c) => c.slug === categorySlug);
   const { items, total } = await listArticles({ query, categoryId: category?.id, page, perPage: PER_PAGE });
   const totalPages = Math.max(1, Math.ceil(total / PER_PAGE));
+  // Na abertura do blog (sem filtro) o artigo mais novo vem em destaque.
+  const featured = !query && !category && page === 1 && items.length > 1 ? items[0] : null;
+  const list = featured ? items.slice(1) : items;
 
   return (
     <>
@@ -59,7 +62,7 @@ async function BlogResults({ searchParams }: { searchParams: PageProps<'/blog'>[
                 Todos
               </Link>
             </li>
-            {categories.map((c) => (
+            {usedCategories.map((c) => (
               <li key={c.id}>
                 <Link
                   href={`/blog${buildQuery({ categoria: c.slug, busca: query })}`}
@@ -90,10 +93,13 @@ async function BlogResults({ searchParams }: { searchParams: PageProps<'/blog'>[
       </p>
 
       {items.length > 0 ? (
-        <div className="mt-8 grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((a, i) => (
-            <ArticleCard key={a.id} article={a} headingLevel="h2" priority={i < 3} />
-          ))}
+        <div className="mt-8 space-y-14">
+          {featured ? <ArticleCard article={featured} headingLevel="h2" priority featured /> : null}
+          <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+            {list.map((a, i) => (
+              <ArticleCard key={a.id} article={a} headingLevel="h2" priority={!featured && i < 3} />
+            ))}
+          </div>
         </div>
       ) : (
         <div className="mt-10 max-w-xl">

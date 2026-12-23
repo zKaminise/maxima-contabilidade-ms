@@ -86,3 +86,21 @@ export function summarize(text: string, max = 160): string {
   const lastSpace = cut.lastIndexOf(' ');
   return `${cut.slice(0, lastSpace > max * 0.6 ? lastSpace : cut.length).replace(/[,;:.\s]+$/, '')}…`;
 }
+
+/** O resumo não explica o termo: é só a pergunta ("O que é MEI?") ou um título solto, sem ponto final. */
+export function isWeakDefinition(text: string): boolean {
+  return !/[.!…]["”)]?$/.test(text.trim());
+}
+
+/**
+ * Resumo do termo para listas e buscadores. Vários verbetes do site anterior têm só a pergunta no resumo;
+ * nesses casos usa o primeiro parágrafo do próprio verbete.
+ */
+export function definitionOrFirstParagraph(definition: string, doc: Doc): string {
+  if (!isWeakDefinition(definition)) return definition;
+  const paragraph = doc.content
+    .filter((node) => node.type === 'paragraph')
+    .map((node) => docToPlainText(node))
+    .find((text) => text.length >= 60 && !isWeakDefinition(text));
+  return paragraph ?? definition;
+}

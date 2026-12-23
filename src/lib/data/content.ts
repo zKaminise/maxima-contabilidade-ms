@@ -1,6 +1,7 @@
 import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
 import { publicDb } from '@/lib/supabase/public';
+import { definitionOrFirstParagraph, isWeakDefinition } from '@/lib/content/analysis';
 import { isDoc, type Doc, EMPTY_DOC } from '@/lib/content/types';
 
 /**
@@ -65,6 +66,24 @@ export async function getCategories() {
     .eq('content_type', 'article')
     .order('sort_order');
   return data ?? [];
+}
+
+/** Categorias que têm artigo publicado: o filtro do blog não oferece uma lista vazia. */
+export async function getUsedCategories() {
+  'use cache';
+  cacheTag(TAGS.articles, TAGS.categories);
+  cacheLife('hours');
+  const [categories, { data }] = await Promise.all([
+    getCategories(),
+    publicDb()
+      .from('articles')
+      .select('category_id')
+      .eq('status', 'published')
+      .is('deleted_at', null)
+      .lte('published_at', nowIso()),
+  ]);
+  const used = new Set((data ?? []).map((a) => a.category_id));
+  return categories.filter((c) => used.has(c.id));
 }
 
 export async function getLatestArticles(limit = 3): Promise<ArticleCard[]> {
@@ -204,6 +223,12 @@ export async function searchGlossary(params: { query?: string; letter?: string; 
   });
   if (error) console.error('searchGlossary', error.message);
   const rows = data ?? [];
+  const weakIds = rows.filter((r) => isWeakDefinition(r.short_definition)).map((r) => r.id);
+  const docs = new Map<string, Doc>();
+  if (weakIds.length) {
+    const { data: full } = await publicDb().from('glossary_terms').select('id, content_json').in('id', weakIds);
+    for (const t of full ?? []) if (isDoc(t.content_json)) docs.set(t.id, t.content_json);
+  }
   return {
     items: rows.map(({ id, term, title, slug, alphabet_letter, short_definition }) => ({
       id,
@@ -211,7 +236,7 @@ export async function searchGlossary(params: { query?: string; letter?: string; 
       title,
       slug,
       alphabet_letter,
-      short_definition,
+      short_definition: definitionOrFirstParagraph(short_definition, docs.get(id) ?? EMPTY_DOC),
     })) as TermCard[],
     total: Number(rows[0]?.total_count ?? 0),
   };

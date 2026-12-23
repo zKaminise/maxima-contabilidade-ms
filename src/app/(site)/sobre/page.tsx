@@ -37,22 +37,23 @@ export default async function AboutPage() {
       </PageHeader>
 
       <section className="container-site py-16 md:py-20" aria-label="Fotos do escritório">
-        <div className="grid gap-4 md:grid-cols-12">
+        {/* As colunas seguem a proporção das fotos (16:9 e 4:5): mesma altura, sem cortar ninguém. */}
+        <div className="grid gap-4 md:grid-cols-[1.778fr_0.8fr]">
           <Image
             src="/images/equipe/equipe-logo.webp"
             alt="Equipe da Máxima reunida em frente ao logotipo do escritório"
             width={1600}
             height={900}
-            sizes="(min-width: 768px) 58vw, 100vw"
-            className="h-full w-full object-cover md:col-span-7"
+            sizes="(min-width: 768px) 66vw, 100vw"
+            className="aspect-video w-full object-cover"
           />
           <Image
             src="/images/equipe/equipe-recepcao.webp"
             alt="Equipe da Máxima na recepção do escritório"
             width={1100}
             height={1375}
-            sizes="(min-width: 768px) 40vw, 100vw"
-            className="aspect-[4/5] w-full object-cover md:col-span-5"
+            sizes="(min-width: 768px) 30vw, 100vw"
+            className="aspect-[4/5] w-full object-cover"
           />
         </div>
       </section>

@@ -97,7 +97,7 @@ async function GlossaryResults({
               <Link href={`/glossario/${t.slug}`} className="group block py-5">
                 <span className="font-display text-[1.25rem] leading-snug text-ink group-hover:link-double">{t.term}</span>
                 {t.short_definition ? (
-                  <span className="mt-1.5 line-clamp-2 block text-[0.95rem] text-muted">{t.short_definition}</span>
+                  <span className="mt-1.5 line-clamp-2 text-[0.95rem] text-muted">{t.short_definition}</span>
                 ) : null}
               </Link>
             </li>

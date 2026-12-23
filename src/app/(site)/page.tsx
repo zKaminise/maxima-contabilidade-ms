@@ -7,10 +7,11 @@ import { FaqList } from '@/components/site/faq-list';
 import { formatNumber } from '@/components/site/format';
 import { GlossarySearchForm } from '@/components/site/glossary-search-form';
 import { GoogleReviews } from '@/components/site/google-reviews';
+import { SpecialtyPanels } from '@/components/site/specialty-panels';
 import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { getFaq, getLatestArticles, getLetterCounts } from '@/lib/data/content';
 import { GLOSSARY_LETTERS } from '@/lib/content/text';
-import { HELP_OPTIONS, SERVICES, SPECIALTIES } from '@/lib/site/content';
+import { HELP_OPTIONS, SERVICES } from '@/lib/site/content';
 import { pageMetadata } from '@/lib/site/seo';
 import { getSiteSettings, whatsappTextUrl, whatsappUrl } from '@/lib/site/settings';
 
@@ -21,7 +22,7 @@ export const metadata = pageMetadata({
   title: 'Máxima Contabilidade',
   socialTitle: 'Escritório de contabilidade em Campo Grande – MS | Máxima Contabilidade',
   description:
-    'Contabilidade em Campo Grande para abrir empresa, pagar o imposto certo, folha de pagamento e Imposto de Renda. Atendimento em todo o MS desde 2013.',
+    'Contabilidade em Campo Grande para abrir empresa, pagar o imposto certo, folha de pagamento e Imposto de Renda. Escritório de contabilidade desde 2013.',
   path: '/',
   absoluteTitle: true,
 });
@@ -89,7 +90,7 @@ export default async function HomePage() {
               <span>Atendimento de {lowerFirst(settings.hours.label)}</span>
             </p>
 
-            <ul className="mt-9 grid gap-x-6 gap-y-3 border-t-[3px] border-ink pt-5 text-[0.95rem] leading-snug text-ink sm:grid-cols-2 lg:mt-auto">
+            <ul className="mt-9 grid gap-x-6 gap-y-3 border-t-[3px] border-ink pr-14 pt-5 text-[0.95rem] leading-snug text-ink sm:grid-cols-2 sm:pr-0 lg:mt-auto">
               <li className="flex items-start gap-2.5">
                 <Check aria-hidden size={18} strokeWidth={2.5} className="mt-0.5 shrink-0 text-gold-text" />
                 Escritório em Campo Grande desde {foundedYear}
@@ -171,25 +172,7 @@ export default async function HomePage() {
               obrigações, evitar multas e pagar só o imposto devido.
             </p>
           </div>
-          <ul className="mt-12 border-t-[3px] border-ink">
-            {SPECIALTIES.map((s) => (
-              <li key={s.slug} className="border-b border-line">
-                <Link
-                  href={`/especialidades/${s.slug}`}
-                  className="lattice-hover group grid gap-2 px-1 py-7 no-underline md:grid-cols-12 md:items-center md:gap-6 md:px-3"
-                >
-                  <span className="font-display text-[clamp(1.55rem,2.7vw,2.15rem)] leading-tight text-ink md:col-span-5">
-                    {s.name}
-                  </span>
-                  <span className="text-[1.0625rem] text-muted md:col-span-5">{s.short}</span>
-                  <span className="inline-flex items-center gap-2 text-[0.95rem] font-semibold text-ink md:col-span-2 md:justify-end">
-                    Ver especialidade
-                    <ArrowRight aria-hidden size={17} className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <SpecialtyPanels className="mt-12" />
         </div>
       </section>
 

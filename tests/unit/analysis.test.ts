@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildToc, countWords, docToPlainText, readingMinutes, summarize } from '@/lib/content/analysis';
+import { buildToc, countWords, definitionOrFirstParagraph, docToPlainText, readingMinutes, summarize } from '@/lib/content/analysis';
 import type { Doc } from '@/lib/content/types';
 
 const doc: Doc = {
@@ -42,5 +42,27 @@ describe('análise de conteúdo', () => {
     const text = 'Segundo a regra prevista no art. 5 da lei, a empresa deve manter os livros contábeis organizados por cinco anos.';
     expect(summarize(text, 60).endsWith('…')).toBe(true);
     expect(summarize('Sim. ' + 'a'.repeat(10) + ' palavra '.repeat(30), 160).endsWith('…')).toBe(true);
+  });
+});
+
+describe('definitionOrFirstParagraph', () => {
+  const body = 'O MEI é uma categoria empresarial criada para formalizar pequenos negócios no Brasil.';
+  const term: Doc = {
+    type: 'doc',
+    content: [
+      { type: 'heading', attrs: { level: 2 }, content: [{ type: 'text', text: 'O que é MEI?' }] },
+      { type: 'paragraph', content: [{ type: 'text', text: 'Curto.' }] },
+      { type: 'paragraph', content: [{ type: 'text', text: body }] },
+    ],
+  };
+  it('mantém o resumo que já explica o termo', () => {
+    expect(definitionOrFirstParagraph('Regime para pequenos negócios.', term)).toBe('Regime para pequenos negócios.');
+  });
+  it('troca a pergunta ou o título solto pelo primeiro parágrafo do verbete', () => {
+    expect(definitionOrFirstParagraph('O que é MEI?', term)).toBe(body);
+    expect(definitionOrFirstParagraph('Entendendo o MEI', term)).toBe(body);
+  });
+  it('sem parágrafo aproveitável, devolve o resumo original', () => {
+    expect(definitionOrFirstParagraph('O que é MEI?', { type: 'doc', content: [] })).toBe('O que é MEI?');
   });
 });

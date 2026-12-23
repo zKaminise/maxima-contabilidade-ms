@@ -91,25 +91,23 @@ async function Article({ params }: { params: PageProps<'/blog/[slug]'>['params']
           </div>
         </header>
 
-        {article.cover ? (
-          <div className="container-site mt-10">
-            <Image
-              src={article.cover.public_url}
-              alt={article.cover_alt || article.cover.alt_text || ''}
-              width={article.cover.width ?? 1600}
-              height={article.cover.height ?? 900}
-              priority
-              sizes="(min-width: 1280px) 76rem, 100vw"
-              className="max-h-[34rem] w-full object-cover"
-            />
-          </div>
-        ) : null}
-
         <div className="container-site grid gap-10 py-12 lg:grid-cols-12 lg:gap-12 lg:py-16">
           <aside className="lg:sticky lg:top-28 lg:col-span-3 lg:col-start-10 lg:row-start-1 lg:self-start">
             <TableOfContents entries={toc} />
           </aside>
           <div className="lg:col-span-8 lg:row-start-1">
+            {/* A capa entra inteira na coluna de leitura: várias têm texto e logo que não podem ser cortados. */}
+            {article.cover ? (
+              <Image
+                src={article.cover.public_url}
+                alt={article.cover_alt || article.cover.alt_text || ''}
+                width={article.cover.width ?? 1600}
+                height={article.cover.height ?? 900}
+                priority
+                sizes="(min-width: 1024px) 50rem, 100vw"
+                className="mb-10 h-auto w-full"
+              />
+            ) : null}
             <RichText doc={article.content_json} />
             <ContentNotice
               publishedAt={article.published_at}

@@ -165,7 +165,7 @@ planejado.
 
 **Assunto:** escritório de contabilidade em Campo Grande (MS), fundado em 2013, especializado em profissionais da
 saúde, produtores rurais, terceiro setor e micro e pequenas empresas. **Público:** médicos, dentistas e donos de
-clínicas; produtores rurais; gestores de associações e ONGs; donos de pequenas empresas de todo o MS. Pessoas
+clínicas; produtores rurais; gestores de associações e ONGs; donos de pequenas empresas. Pessoas
 ocupadas, que leem pelo celular e precisam confiar antes de chamar. **Função principal:** levar a pessoa a falar com
 um contador (WhatsApp ou telefone). **Função secundária:** referência de consulta (glossário com mais de 1.200
 verbetes e blog).
@@ -273,7 +273,7 @@ Newsreader no painel. A utilidade `font-display` aplica Archivo a 114% de largur
 - **Abertura da home (1440):** à esquerda, 7 colunas sobre o papel: H1, texto, dois botões de contorno ("Abrir minha empresa" e "Trocar de contador"; o botão geral do WhatsApp fica só no cabeçalho do site), linha do telefone e dois fatos sob fio de 3px no pé. À direita, 41% da largura e altura toda: a foto da equipe, limpa, com legenda no canto inferior esquerdo. Altura mínima `min(100svh - 4.5rem, 56rem)`.
 - **Celular (390):** H1, texto e botões empilhados; a foto vem logo abaixo, com a legenda fora da foto, em concreto suave.
 - **Cabeçalho das páginas internas:** campo `shade` com fio inferior `sun` de 3px. A partir de `lg`, o texto ocupa a esquerda (o conteúdo reserva 42% à direita) e a foto do tema ocupa 46% à direita, fundida ao marinho por máscara (transparente na borda esquerda, inteira a partir de 38%). No celular, a foto vira uma faixa no alto (16:7; 16:5 a partir de `sm`) que se apaga para baixo; o texto fica sempre sobre marinho liso.
-- **Listas no lugar de cartões:** especialidades e serviços são linhas e tabelas com fios; atalhos do WhatsApp são um balcão de quatro guichês com divisórias.
+- **Listas no lugar de cartões:** serviços são tabelas com fios; especialidades são uma faixa única de quatro painéis (`SpecialtyPanels`); atalhos do WhatsApp são um balcão de quatro guichês com divisórias.
 - **Artigos e verbetes:** coluna de leitura única de 68 caracteres; sumário à direita em telas largas.
 - **Cabeçalho fixo** de 4,5rem; `scroll-padding-top` de 6rem para âncoras.
 
@@ -314,7 +314,7 @@ Firmes e iluminados: o dourado acende, o contorno é desenhado a tinta. Todos fi
 - **Clique confirmado (`data-sent`):** `WhatsappFeedback` marca qualquer link `https://wa.me/` clicado com `data-sent` por 2,6s; o ícone some e um check desenhado aparece no lugar (320ms), no botão e no flutuante. O visual fica todo no CSS.
 
 ### Hover das linhas e cartões (`.lattice-hover`)
-Para linhas e guichês clicáveis (especialidades, atalhos do WhatsApp, canais de Contato). No hover ou no foco, um fundo
+Para linhas e guichês clicáveis (atalhos do WhatsApp, canais de Contato). No hover ou no foco, um fundo
 `concrete-soft` liso se desenha da esquerda para a direita (`clip-path`, 560ms) e um fio `sun` de 3px cresce no topo
 (`scaleX`, 560ms); a seta anda 4px. Sem estampa. No foco por teclado aparece inteiro.
 
@@ -346,10 +346,17 @@ sombra), com estrelas `gold`. O autor aparece como iniciais num círculo (`shade
 com letras `shade`), nunca com a foto da pessoa, mais o nome abreviado e "Avaliação no Google". As estrelas são ícones
 Lucide preenchidos, com "5 de 5 estrelas" para leitores de tela. Sem nota geral, contagem ou data relativa.
 
+### Especialidades (`SpecialtyPanels`)
+Faixa única de quatro painéis encostados (home e Serviços): foto do tema em cima (4:5 no desktop, 4:3 em duas colunas) e
+legenda sobre `ink` embaixo, com nome, público e "Ver especialidade". No hover a foto amplia 4% e um fio `sun` cresce no
+topo da legenda. No celular, cada painel vira uma linha com a foto à esquerda (7,5rem). As fotos e os enquadramentos vêm
+de `SPECIALTIES[].image`, as mesmas dos banners. Na página Especialidades as fotos aparecem em 16:9 sobre a lista de cada setor.
+
 ### Cartão de artigo (`ArticleCard`)
 Capa 16:10 de canto vivo sobre concreto (amplia 4% no hover, 500ms), fio `ink` de 3px, metadados com a categoria em
 `gold-text` e a data, título de 1,3rem com sublinhado dourado de 2px no hover; o cartão inteiro é clicável. Sem
-borda, sem sombra.
+borda, sem sombra. `featured` deita o cartão (foto em 7 colunas, texto em 5) e abre o blog com o artigo mais novo.
+Dentro do artigo, a capa entra inteira na coluna de leitura, sem recorte.
 
 ### Navegação
 - **Cabeçalho:** fixo, papel a 95% com desfoque e fio `line` embaixo; 4,5rem de altura. Itens com 2,75rem de altura mínima; hover com sublinhado `gold` de 2px; página atual em `lit` (o tom aceso), não sublinhada. Botão principal pequeno à direita.
@@ -364,7 +371,7 @@ Círculo verde de 56px (60px a partir de `sm`) no canto inferior direito, em tod
 ### Links e marcadores
 Links de texto (telefone na abertura, "Ver todos os artigos", contatos do rodapé, links do texto rico) usam o
 sublinhado duplo `gold` com hover em `ink`. No visual novo ele é só o estilo de link, não mais a assinatura do site.
-Listas de fatos usam o ícone Lucide `Check` em `gold-text` como marcador.
+Listas de fatos e de itens (`CheckList`) usam o ícone Lucide `Check` em `gold-text` como marcador.
 
 ### Texto rico do site (`.site-world .prose-content`)
 Archivo 1,125rem/1,72 com medida de 68 caracteres; código e cabeçalho de tabela em `concrete`. Quadros de destaque
