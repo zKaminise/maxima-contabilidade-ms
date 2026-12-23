@@ -121,3 +121,18 @@ test('home diz o que o escritório faz e oferece atalhos para o WhatsApp', async
   }
 });
 
+test('especialidades da home: a foto acompanha a rolagem e todo o texto fica visível', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const steps = page.locator('section[aria-labelledby="especialidades"] li[data-index]');
+  await expect(steps).toHaveCount(4);
+  for (const step of await steps.all()) await expect(step.getByRole('link', { name: /^Ver especialidade/ })).toBeVisible();
+  const photos = page.locator('.story-photo');
+  if (isMobile) {
+    await expect(photos.first()).toBeHidden();
+    return;
+  }
+  for (const index of [3, 1]) {
+    await steps.nth(index).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+    await expect(page.locator('.story-photo[data-shown="true"]')).toHaveCount(index + 1);
+  }
+});

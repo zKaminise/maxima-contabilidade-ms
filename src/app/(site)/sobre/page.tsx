@@ -48,8 +48,8 @@ export default async function AboutPage() {
             className="aspect-video w-full object-cover"
           />
           <Image
-            src="/images/equipe/equipe-recepcao.webp"
-            alt="Equipe da Máxima na recepção do escritório"
+            src="/images/equipe/equipe-escritorio.webp"
+            alt="Equipe da Máxima reunida em volta da mesa do escritório"
             width={1100}
             height={1375}
             sizes="(min-width: 768px) 30vw, 100vw"
@@ -78,9 +78,10 @@ export default async function AboutPage() {
       ) : null}
 
       {institutional.values.length > 0 ? (
-        <section aria-labelledby="valores" className="container-site py-16 md:py-20">
-          <h2 id="valores" className="text-[clamp(1.7rem,3vw,2.3rem)]">Valores</h2>
-          <dl className="mt-10 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-labelledby="valores" className="container-site grid gap-x-10 gap-y-9 py-16 sm:grid-cols-2 md:py-20 lg:grid-cols-4">
+          {/* O título ocupa a primeira casa da grade: com os sete valores, fecha duas linhas de quatro. */}
+          <h2 id="valores" className="text-[clamp(1.9rem,3.6vw,2.9rem)]">Valores</h2>
+          <dl className="contents">
             {institutional.values.map((v) => (
               <div key={v.title} className="border-t-[3px] border-ink pt-4">
                 <dt className="font-display text-[1.25rem] text-ink">{v.title}</dt>

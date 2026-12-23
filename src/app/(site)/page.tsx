@@ -7,7 +7,7 @@ import { FaqList } from '@/components/site/faq-list';
 import { formatNumber } from '@/components/site/format';
 import { GlossarySearchForm } from '@/components/site/glossary-search-form';
 import { GoogleReviews } from '@/components/site/google-reviews';
-import { SpecialtyPanels } from '@/components/site/specialty-panels';
+import { SpecialtyStory } from '@/components/site/specialty-story';
 import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { getFaq, getLatestArticles, getLetterCounts } from '@/lib/data/content';
 import { GLOSSARY_LETTERS } from '@/lib/content/text';
@@ -41,56 +41,66 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Abertura: o título e a ação à esquerda; a foto da equipe à direita. */}
-      <section className="relative isolate overflow-hidden">
-        <div className="container-site lg:grid lg:min-h-[min(calc(100svh-4.5rem),56rem)] lg:grid-cols-12">
-          <div className="flex flex-col pb-10 pt-10 sm:pt-14 lg:col-span-7 lg:pb-12 lg:pr-6 lg:pt-16">
-            <h1 className="max-w-[17ch] text-[clamp(2.2rem,4vw,3.6rem)] leading-[1.03]">
-              Contabilidade em Campo Grande para abrir, organizar e fazer crescer a sua empresa
-            </h1>
-            <p className="mt-6 max-w-xl text-[1.08rem] leading-relaxed text-text sm:text-[1.15rem]">
-              A {settings.company.trade_name} cuida dos impostos, da folha de pagamento, da abertura de empresas e do
-              Imposto de Renda, com atenção especial a profissionais da saúde, produtores rurais, terceiro setor e
-              pequenas empresas.
+      {/* Abertura: o título ocupa a largura toda; embaixo, a ação à esquerda e a foto da equipe até a borda direita. */}
+      <section className="on-navy relative isolate overflow-hidden bg-shade text-on-navy">
+        <div className="container-site lg:grid xl:min-h-[min(calc(100svh-4.5rem),60rem)] lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10">
+          <h1 className="pt-9 text-[clamp(2.3rem,10.4vw,4.6rem)] leading-[0.98] text-on-navy lg:col-span-12 lg:pb-10 lg:pt-12 lg:text-[clamp(4.6rem,7.7vw,7.6rem)] lg:leading-[0.94]">
+            Contabilidade em Campo Grande
+          </h1>
+          <div className="flex flex-col pb-10 pt-6 lg:col-span-5 lg:pb-12 lg:pt-0">
+            <p className="max-w-[24ch] font-display text-[clamp(1.35rem,2vw,1.75rem)] leading-[1.18] text-on-navy">
+              Para abrir, organizar e fazer crescer a sua empresa.
+            </p>
+            <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed text-on-navy-muted">
+              Cuidamos dos impostos, da folha de pagamento e do Imposto de Renda, com atenção especial a profissionais da
+              saúde, produtores rurais, terceiro setor e pequenas empresas.
             </p>
 
             {/* O botão geral do WhatsApp fica no cabeçalho do site; aqui, os dois atalhos mais pedidos. */}
-            <div className="mt-8 grid max-w-xl gap-3 sm:grid-cols-2">
-              <a
-                href={whatsappUrl(settings, 'open_company')}
-                className="btn btn-outline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+            <div className="mt-7 grid max-w-lg gap-3 sm:grid-cols-2 lg:max-xl:grid-cols-1">
+              <a href={whatsappUrl(settings, 'open_company')} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
                 <Building2 aria-hidden size={18} />
                 Abrir minha empresa
                 <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
               </a>
-              <a
-                href={whatsappUrl(settings, 'change_accountant')}
-                className="btn btn-outline"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href={whatsappUrl(settings, 'change_accountant')} className="btn btn-outline" target="_blank" rel="noopener noreferrer">
                 <ArrowLeftRight aria-hidden size={18} />
                 Trocar de contador
                 <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
               </a>
             </div>
-            <p className="mt-4 flex flex-wrap items-center gap-x-2 text-[0.95rem] text-muted">
+            <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[0.95rem] text-on-navy-muted">
               Prefere ligar?
-              <a
-                href={`tel:${settings.contact.phone_e164}`}
-                className="link-double inline-flex min-h-11 items-center gap-1.5 font-semibold text-ink"
-              >
+              <a href={`tel:${settings.contact.phone_e164}`} className="link-double inline-flex min-h-11 items-center gap-1.5 font-semibold text-on-navy">
                 <Phone aria-hidden size={15} />
                 {settings.contact.phone}
               </a>
-              <span aria-hidden className="text-line-strong">·</span>
               <span>Atendimento de {lowerFirst(settings.hours.label)}</span>
             </p>
+          </div>
 
-            <ul className="mt-9 grid gap-x-6 gap-y-3 border-t-[3px] border-ink pr-14 pt-5 text-[0.95rem] leading-snug text-ink sm:grid-cols-2 sm:pr-0 lg:mt-auto">
+          <figure className="hero-reveal relative mx-[calc(var(--gutter)*-1)] aspect-[16/10] overflow-hidden bg-ink lg:col-span-7 lg:mx-0 lg:mr-[calc(max(var(--gutter),(100vw-var(--max))/2)*-1)] lg:max-xl:aspect-video lg:max-xl:self-end xl:aspect-auto xl:min-h-[26rem]">
+            <Image
+              src="/images/equipe/equipe-logo.webp"
+              alt="Equipe da Máxima Assessoria Contábil em frente ao logotipo do escritório, todos com a camisa da empresa"
+              fill
+              priority
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              className="hero-photo object-cover object-[50%_40%]"
+            />
+          </figure>
+        </div>
+      </section>
+
+      {/* Atalhos para o WhatsApp: quatro pedidos em letra grande, cada um com a mensagem pronta. */}
+      <section aria-labelledby="ajuda">
+        <div className="container-site grid gap-10 py-16 md:py-24 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="ajuda" className={sectionTitle}>Do que você precisa?</h2>
+            <p className="mt-4 max-w-sm text-muted">
+              Escolha uma opção e fale direto com a equipe pelo WhatsApp, com a mensagem já escrita.
+            </p>
+            <ul className="mt-8 space-y-2.5 text-[0.97rem] leading-snug text-ink">
               <li className="flex items-start gap-2.5">
                 <Check aria-hidden size={18} strokeWidth={2.5} className="mt-0.5 shrink-0 text-gold-text" />
                 Escritório em Campo Grande desde {foundedYear}
@@ -101,54 +111,28 @@ export default async function HomePage() {
               </li>
             </ul>
           </div>
-        </div>
-
-        <figure className="hero-reveal relative mb-[3.6rem] aspect-[40/34] bg-shade sm:mb-0 sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:w-[41%]">
-          <Image
-            src="/images/equipe/equipe-escritorio.webp"
-            alt="Equipe da Máxima Assessoria Contábil reunida no escritório, todos com a camisa lilás da empresa"
-            fill
-            priority
-            sizes="(min-width: 1024px) 41vw, 100vw"
-            className="object-cover object-[50%_12%] lg:object-[50%_30%]"
-          />
-          {/* No celular a legenda sai da foto (fica logo abaixo) para não cobrir ninguém. */}
-          <figcaption className="absolute inset-x-0 top-full bg-concrete-soft px-[var(--gutter)] py-2.5 text-sm leading-snug text-ink sm:inset-x-auto sm:top-auto sm:bottom-5 sm:left-5 sm:max-w-[18rem] sm:bg-paper/95 sm:px-3 sm:py-2">
-            Equipe da Máxima no escritório da {settings.address.district}, em Campo Grande.
-          </figcaption>
-        </figure>
-      </section>
-
-      {/* Atalhos para o WhatsApp: um balcão com quatro guichês, cada um com a mensagem pronta. */}
-      <section aria-labelledby="ajuda" className="bg-concrete-soft">
-        <div className="container-site py-16 md:py-20">
-          <div className="grid gap-3 md:grid-cols-12 md:items-end">
-            <h2 id="ajuda" className={`${sectionTitle} md:col-span-6`}>Do que você precisa?</h2>
-            <p className="max-w-lg text-muted md:col-span-6 md:col-start-7">
-              Escolha uma opção e fale direto com a equipe pelo WhatsApp, com a mensagem já escrita.
-            </p>
-          </div>
-          <ul className="mt-10 grid border-t-[3px] border-ink bg-paper shadow-[0_1px_2px_rgb(19_36_63/0.08),0_18px_40px_-28px_rgb(19_36_63/0.45)] sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="self-start border-t-[3px] border-ink lg:col-span-8">
             {HELP_OPTIONS.map((option) => {
               const message = option.settingsMessage
                 ? settings.whatsapp_messages[option.settingsMessage]
                 : (option.message ?? '');
               return (
-                <li key={option.title} className="border-b border-line last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-b-0 lg:border-r lg:last:border-r-0">
+                <li key={option.title} className="border-b border-ink/15">
                   <a
                     href={option.settingsMessage ? whatsappUrl(settings, option.settingsMessage) : whatsappTextUrl(settings, message)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="lattice-hover group flex h-full flex-col gap-2 px-5 py-6 no-underline sm:px-6 sm:py-7"
+                    className="lattice-hover group grid grid-cols-[1fr_auto] items-center gap-x-6 py-6 no-underline sm:px-4"
                   >
-                    <span className="font-display text-[1.25rem] leading-tight text-ink">{option.title}</span>
-                    <span className="text-[0.97rem] text-muted">{option.text}</span>
-                    <span className="mt-auto inline-flex items-center gap-2 pt-4 text-[0.95rem] font-semibold text-ink">
-                      <WhatsappIcon size={18} className="text-whatsapp" />
-                      Chamar no WhatsApp
-                      <ArrowRight aria-hidden size={16} className="transition-transform duration-300 group-hover:translate-x-1" />
+                    <span>
+                      <span className="block font-display text-[clamp(1.4rem,2.7vw,2.15rem)] leading-[1.1] text-ink">{option.title}</span>
+                      <span className="mt-1.5 block max-w-xl text-[0.98rem] text-muted">{option.text}</span>
                     </span>
-                    <span className="sr-only"> (abre em nova aba)</span>
+                    <span className="flex items-center gap-3 text-ink">
+                      <WhatsappIcon size={26} className="text-whatsapp" />
+                      <ArrowRight aria-hidden size={20} className="hidden transition-transform duration-300 group-hover:translate-x-1 sm:block" />
+                    </span>
+                    <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
                   </a>
                 </li>
               );
@@ -157,28 +141,14 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Avaliações do Google: a prova vem logo depois dos atalhos. ------ */}
-      <GoogleReviews titleClassName={sectionTitle} />
+      <SpecialtyStory titleClassName={sectionTitle} />
 
-      {/* Especialidades ------------------------------------------------- */}
-      <section aria-labelledby="especialidades" className="border-t border-line">
-        <div className="container-site py-16 md:py-24">
-          <div className="grid gap-4 md:grid-cols-12">
-            <h2 id="especialidades" className={`${sectionTitle} md:col-span-6`}>
-              Especialistas em quatro tipos de cliente
-            </h2>
-            <p className="max-w-xl text-lg text-muted md:col-span-5 md:col-start-8">
-              Cada área tem regras, prazos e benefícios próprios. Conhecer o seu setor é o que permite antecipar
-              obrigações, evitar multas e pagar só o imposto devido.
-            </p>
-          </div>
-          <SpecialtyPanels className="mt-12" />
-        </div>
-      </section>
+      {/* Avaliações do Google: a prova vem logo depois dos atalhos. ------ */}
+      <GoogleReviews />
 
       {/* Serviços: uma tabela de duas colunas sobre o concreto. -------- */}
       <section aria-labelledby="servicos" className="relative isolate overflow-hidden bg-concrete">
-        <div className="container-site grid gap-12 py-18 md:py-36 lg:grid-cols-12">
+        <div className="container-site grid gap-12 py-16 md:py-24 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <h2 id="servicos" className={sectionTitle}>O que fazemos por você</h2>
             <p className="mt-4 text-text">
@@ -200,6 +170,61 @@ export default async function HomePage() {
           </dl>
         </div>
       </section>
+
+      {/* Equipe --------------------------------------------------------- */}
+      {settings.team.length > 0 ? (
+        <section aria-labelledby="equipe" className="border-t border-line">
+          <div className="container-site pb-10 pt-16 md:pt-24">
+            <div className="grid gap-4 md:grid-cols-12">
+              <h2 id="equipe" className={`${sectionTitle} md:col-span-6`}>Quem vai cuidar da sua contabilidade</h2>
+              <p className="max-w-lg text-muted md:col-span-5 md:col-start-8">
+                Uma equipe dividida por área, para que cada assunto seja tratado por quem entende dele.
+              </p>
+            </div>
+          </div>
+          {/* Retratos lado a lado, de borda a borda. No celular a primeira pessoa ocupa a linha inteira. */}
+          <ul className="grid grid-cols-2 gap-x-px gap-y-8 pb-14 md:grid-cols-5 md:pb-16">
+            {settings.team.map((person) => (
+              <li key={person.name} className="group max-md:first:col-span-2">
+                <div className="overflow-hidden bg-concrete">
+                  <Image
+                    src={person.photo}
+                    alt={`${person.name}, ${person.role}`}
+                    width={800}
+                    height={1000}
+                    sizes="(min-width: 768px) 20vw, 100vw"
+                    className="aspect-[4/5] w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-first:max-md:aspect-[5/4] group-first:max-md:object-[50%_22%] group-hover:scale-[1.03]"
+                  />
+                </div>
+                <p className="px-4 pt-4 font-display text-[1.3rem] leading-tight text-ink lg:px-5">{person.name}</p>
+                <p className="mt-1 px-4 text-sm text-muted lg:px-5">{person.role}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {/* Blog ----------------------------------------------------------- */}
+      {articles.length > 0 ? (
+        <section aria-labelledby="blog" className="container-site py-16 md:py-24">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="blog" className={sectionTitle}>Artigos recentes</h2>
+            <Link href="/blog" className="link-double inline-flex min-h-11 items-center font-semibold text-ink">
+              Ver todos os artigos
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-x-12 gap-y-12 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <ArticleCard article={articles[0]} variant="large" />
+            </div>
+            <div className="space-y-10 lg:col-span-5">
+              {articles.slice(1).map((article) => (
+                <ArticleCard key={article.id} article={article} variant="compact" />
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       {/* Glossário ------------------------------------------------------ */}
       <section aria-labelledby="glossario" className="on-navy bg-ink text-on-navy">
@@ -253,57 +278,6 @@ export default async function HomePage() {
           </nav>
         </div>
       </section>
-
-      {/* Blog ----------------------------------------------------------- */}
-      {articles.length > 0 ? (
-        <section aria-labelledby="blog" className="container-site py-16 md:py-24">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 id="blog" className={sectionTitle}>Artigos recentes</h2>
-            <Link href="/blog" className="link-double inline-flex min-h-11 items-center font-semibold text-ink">
-              Ver todos os artigos
-            </Link>
-          </div>
-          <div className="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-            {articles.map((article) => (
-              <ArticleCard key={article.id} article={article} />
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {/* Equipe --------------------------------------------------------- */}
-      {settings.team.length > 0 ? (
-        <section aria-labelledby="equipe" className="border-t border-line">
-          <div className="container-site py-16 md:py-24">
-            <div className="grid gap-4 md:grid-cols-12">
-              <h2 id="equipe" className={`${sectionTitle} md:col-span-6`}>Quem vai cuidar da sua contabilidade</h2>
-              <p className="max-w-lg text-muted md:col-span-5 md:col-start-8">
-                Uma equipe dividida por área, para que cada assunto seja tratado por quem entende dele.
-              </p>
-            </div>
-            <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-9 sm:grid-cols-3 lg:grid-cols-5">
-              {settings.team.map((person) => (
-                <li key={person.name}>
-                  <div className="overflow-hidden bg-concrete">
-                    <Image
-                      src={person.photo}
-                      alt={`${person.name}, ${person.role}`}
-                      width={800}
-                      height={1000}
-                      sizes="(min-width: 1024px) 15vw, (min-width: 640px) 30vw, 45vw"
-                      className="aspect-[4/5] w-full object-cover"
-                    />
-                  </div>
-                  <p className="mt-3 border-t-[3px] border-ink pt-3 font-display text-[1.25rem] leading-tight text-ink">
-                    {person.name}
-                  </p>
-                  <p className="mt-1 text-sm text-muted">{person.role}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
 
       {/* Perguntas frequentes ------------------------------------------- */}
       {faq.length > 0 ? (

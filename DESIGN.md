@@ -31,9 +31,9 @@ colors:
 typography:
   display:
     fontFamily: "Archivo, Segoe UI, system-ui, sans-serif"
-    fontSize: "clamp(2.2rem, 4vw, 3.6rem)"
+    fontSize: "clamp(4.6rem, 7.7vw, 7.6rem)"
     fontWeight: 620
-    lineHeight: 1.03
+    lineHeight: 0.94
     letterSpacing: "-0.022em"
     fontVariation: "'wdth' 114"
   headline:
@@ -68,9 +68,9 @@ typography:
     fontVariation: "'wdth' 104"
   quote:
     fontFamily: "Archivo, Segoe UI, system-ui, sans-serif"
-    fontSize: "clamp(1.45rem, 2.4vw, 1.95rem)"
+    fontSize: "clamp(1.6rem, 4.3vw, 3.7rem)"
     fontWeight: 620
-    lineHeight: 1.22
+    lineHeight: 1.1
     fontVariation: "'wdth' 114"
   code:
     fontFamily: "ui-monospace, Cascadia Code, Consolas, monospace"
@@ -181,8 +181,8 @@ treliça de cobogó com aros dourados das primeiras versões foi retirada a pedi
 
 A letra é Archivo com eixo de largura: títulos semiexpandidos (114%) em peso 620, como letreiro de fachada; texto em
 largura normal. As faixas abrem com um fio marinho de 3px. Controles têm raio de 4px; painéis e fotos têm canto vivo.
-A home abre com um único momento autoral: a foto da equipe se abre da esquerda para a direita. Todo o resto é calmo e
-só responde a ações.
+A home tem dois momentos autorais: a foto da equipe sobe na abertura e, nas especialidades, a foto troca com a rolagem.
+Todo o resto é calmo e só responde a ações.
 
 Este mundo substituiu o visual editorial anterior do site (Newsreader nos títulos, Schibsted Grotesk, o
 "sublinhado duplo dourado" como assinatura e os painéis de névoa lilás). **O painel (`/admin`) não foi redesenhado**
@@ -194,7 +194,7 @@ e continua nesse visual; veja "Painel administrativo" em Components.
 - Fotos reais e do tema, nunca estampa: sem treliça, aros, bolinhas ou padrões decorativos.
 - Archivo semiexpandido nos títulos, Archivo normal no texto; nada de serifa no site.
 - Fio marinho de 3px no topo de listas, tabelas, cartões e faixas.
-- Um momento animado por página, na abertura; o resto só responde a ações.
+- Um momento animado na abertura de cada página; na home, também a rolagem das especialidades. O resto só responde a ações.
 
 ## Colors
 
@@ -249,14 +249,14 @@ classes como `font-serif` e o CSS do texto rico que usa `var(--font-serif)` saem
 Newsreader no painel. A utilidade `font-display` aplica Archivo a 114% de largura e peso 620.
 
 ### Hierarchy
-- **Display** (620, `clamp(2.2rem, 4vw, 3.6rem)`, 1,03, largura 114%): só o H1 da home, com no máximo 17 caracteres por linha.
+- **Display** (620, `clamp(4.6rem, 7.7vw, 7.6rem)`, 0,94, largura 114%; até `lg`, `clamp(2.3rem, 10.4vw, 4.6rem)`): só o H1 da home, curto, na largura toda.
 - **Título de página interna** (620, `clamp(2.1rem, 4.4vw, 3.5rem)`, 1,04, largura 114%): H1 do `PageHeader`.
-- **Headline** (620, `clamp(1.95rem, 3.6vw, 2.9rem)`, 1,04, largura 114%): títulos de seção (H2) da home; faixa de contato em `clamp(1.9rem, 3.6vw, 2.8rem)`.
+- **Headline** (620, `clamp(1.95rem, 3.6vw, 2.9rem)`, 1,04, largura 114%): títulos de seção (H2) da home; faixa de contato em `clamp(2.2rem, 5.4vw, 4.6rem)`; nomes na rolagem das especialidades em `clamp(1.9rem, 4.4vw, 3.9rem)`.
 - **Title** (600, 1,15 a 1,35rem, 1,18, largura 106%): H3 e H4, nome das especialidades (até `clamp(1.55rem, 2.7vw, 2.15rem)`), atalhos, serviços, perguntas do FAQ, títulos dos artigos.
 - **Body** (400, 1,0625rem, 1,6): texto corrido; textos de apoio em 1,08 a 1,15rem com no máximo cerca de 36rem de largura.
 - **Leitura** (400, 1,125rem, 1,72, medida de 68 caracteres): artigos e verbetes (`.prose-content` dentro do site).
 - **Label** (600 a 650, 0,9 a 1rem, largura 104% nos botões): botões, links de ação, metadados; legendas em 0,8 a 0,85rem.
-- **Citação** (620, `clamp(1.45rem, 2.4vw, 1.95rem)`, 1,22, largura 114%, até 34 caracteres por linha): só a avaliação em destaque.
+- **Citação** (620, `clamp(1.6rem, 4.3vw, 3.7rem)`, 1,1, largura 114%): só a avaliação em destaque.
 - **Code** (400, 0,85em, `ui-monospace, "Cascadia Code", Consolas, monospace`): só código em linha dentro do corpo de artigos e verbetes (`.prose-content code`), sobre `concrete` no site e `lilac` no painel, raio de 3px. É a fonte monoespaçada do sistema, não uma face da marca: nunca use em rótulos, números, botões ou títulos.
 
 ### Named Rules
@@ -269,11 +269,11 @@ Newsreader no painel. A utilidade `font-display` aplica Archivo a 114% de largur
 ## Layout
 
 - **Grade:** 12 colunas, largura máxima de 76rem (`container`), margens laterais `clamp(1.25rem, 4vw, 3rem)`. Alinhamento à esquerda.
-- **Ritmo das faixas:** `py-16` (4rem) no celular e `py-20` a `py-24` (5 a 6rem) no desktop; a faixa de serviços vai a 9rem. As faixas alternam papel, concreto suave, concreto e marinho.
-- **Abertura da home (1440):** à esquerda, 7 colunas sobre o papel: H1, texto, dois botões de contorno ("Abrir minha empresa" e "Trocar de contador"; o botão geral do WhatsApp fica só no cabeçalho do site), linha do telefone e dois fatos sob fio de 3px no pé. À direita, 41% da largura e altura toda: a foto da equipe, limpa, com legenda no canto inferior esquerdo. Altura mínima `min(100svh - 4.5rem, 56rem)`.
-- **Celular (390):** H1, texto e botões empilhados; a foto vem logo abaixo, com a legenda fora da foto, em concreto suave.
+- **Ritmo das faixas:** `py-16` (4rem) no celular e `py-20` a `py-24` (5 a 6rem) no desktop; a avaliação em destaque vai a 7rem. As faixas alternam papel, concreto e marinho, e uma seção grande de pouco texto (abertura, especialidades, avaliação) é seguida de uma compacta.
+- **Abertura da home (1440):** campo `shade` com altura mínima `min(100svh - 4.5rem, 60rem)`. O H1 "Contabilidade em Campo Grande" ocupa a largura toda em duas linhas. Embaixo, 5 colunas com a promessa, o texto, "Abrir minha empresa" (dourado), "Trocar de contador" (contorno) e o telefone; à direita, a foto da equipe em 7 colunas até a borda da tela e o pé da faixa. O botão geral do WhatsApp fica só no cabeçalho do site.
+- **Celular (390):** H1, texto e botões empilhados sobre `shade`; a foto vem logo abaixo, de borda a borda (16:10).
 - **Cabeçalho das páginas internas:** campo `shade` com fio inferior `sun` de 3px. A partir de `lg`, o texto ocupa a esquerda (o conteúdo reserva 42% à direita) e a foto do tema ocupa 46% à direita, fundida ao marinho por máscara (transparente na borda esquerda, inteira a partir de 38%). No celular, a foto vira uma faixa no alto (16:7; 16:5 a partir de `sm`) que se apaga para baixo; o texto fica sempre sobre marinho liso.
-- **Listas no lugar de cartões:** serviços são tabelas com fios; especialidades são uma faixa única de quatro painéis (`SpecialtyPanels`); atalhos do WhatsApp são um balcão de quatro guichês com divisórias.
+- **Listas no lugar de cartões:** serviços são tabelas com fios; especialidades são a rolagem com foto (`SpecialtyStory`, home) ou uma faixa única de quatro painéis (`SpecialtyPanels`, Serviços); atalhos do WhatsApp são quatro linhas em letra grande, com o título da seção à esquerda.
 - **Artigos e verbetes:** coluna de leitura única de 68 caracteres; sumário à direita em telas largas.
 - **Cabeçalho fixo** de 4,5rem; `scroll-padding-top` de 6rem para âncoras.
 
@@ -305,7 +305,7 @@ canais de Contato), o botão escuro e os elementos que flutuam (menu do celular 
 ### Buttons
 Firmes e iluminados: o dourado acende, o contorno é desenhado a tinta. Todos ficam em `.btn` (altura mínima de
 2,875rem, ícone à esquerda, `gap` de 0,5rem, peso 650, largura 104%, raio de 4px no site).
-- **Principal (`.btn-primary`):** fundo `sun`, texto `shade`, borda de 1px `sun-border`, sombra de botão principal. Usado só para "Chamar no WhatsApp": no cabeçalho do site, na faixa de contato e no menu do celular. A abertura da home e os banners das páginas internas não repetem o botão. Sempre com o símbolo do WhatsApp (`WhatsappIcon`).
+- **Principal (`.btn-primary`):** fundo `sun`, texto `shade`, borda de 1px `sun-border`, sombra de botão principal. "Chamar no WhatsApp" no cabeçalho do site, na faixa de contato e no menu do celular (sempre com `WhatsappIcon`), e "Abrir minha empresa" na abertura da home. A abertura e os banners internos não repetem "Chamar no WhatsApp".
 - **Hover:** fundo `sun-hover`, sombra maior e uma faixa de luz branca inclinada atravessa o botão uma vez (760ms). Só em dispositivos com hover.
 - **Ativo:** desce 1px e a sombra encolhe.
 - **Contorno (`.btn-outline`):** transparente, texto `ink`, borda de 2px `ink`; hover em `lit`. Sobre marinho (`.on-navy`), texto branco e borda branca a 55%, hover com borda `sun` e fundo dourado a 14%. Usado nos atalhos "Abrir minha empresa", "Trocar de contador" e no telefone da faixa de contato.
@@ -318,9 +318,15 @@ Para linhas e guichês clicáveis (atalhos do WhatsApp, canais de Contato). No h
 `concrete-soft` liso se desenha da esquerda para a direita (`clip-path`, 560ms) e um fio `sun` de 3px cresce no topo
 (`scaleX`, 560ms); a seta anda 4px. Sem estampa. No foco por teclado aparece inteiro.
 
-### Abertura da home (`.hero-reveal`)
-O único momento animado da home: a foto da equipe se abre da esquerda para a direita (`clip-path`, 1,1s, `--ease-out`),
-uma vez. Com movimento reduzido, a foto já aparece inteira.
+### Abertura da home (`.hero-reveal`, `.hero-photo`)
+A foto da equipe sobe de baixo para cima uma vez (`clip-path`, 1s, `--ease-out`). Enquanto a faixa sai da tela, a foto
+desce 7% e amplia até 108% (`animation-timeline: scroll()`), só onde o navegador suporta e sem movimento reduzido.
+
+### Rolagem das especialidades (`SpecialtyStory`)
+Só na home. No desktop, a foto ocupa metade da tela, fixa sob o cabeçalho, e os quatro setores passam à esquerda (74svh
+cada) com nome em letra grande, público, quatro serviços e "Ver especialidade". O setor que cruza o meio da tela define a
+foto, que sobe por cima da anterior (`.story-photo`, `clip-path`, 850ms). A rolagem é a normal da página: nada prende nem
+esconde texto. No celular cada setor traz a própria foto em cima. Com movimento reduzido a troca é imediata.
 
 ### Cabeçalho das páginas internas (`PageHeader`)
 Trilha (`Breadcrumbs` com `onDark`), H1 em branco e introdução em `on-navy-muted` sobre `shade`, fechado por fio `sun`
@@ -339,15 +345,18 @@ principal grande e o telefone em botão de contorno sobre marinho. Sem estampa a
 ícone de mais num círculo de 2rem com borda `ink`, que gira 45° e enche de `sun` ao abrir (300ms).
 
 ### Avaliações do Google (`GoogleReviews`)
-Logo depois dos atalhos da home. A primeira avaliação de `GOOGLE_REVIEWS` fica em destaque num painel `ink` (duas
-colunas e duas linhas no desktop), com estrelas `sun`, texto no estilo Citação e um grande ícone de aspas (Lucide `Quote`) em
-`sun` a 25% no canto inferior direito, longe do texto. As outras cinco são citações abertas por fio `ink` de 3px (sem caixa nem
-sombra), com estrelas `gold`. O autor aparece como iniciais num círculo (`shade` com letras `sun`; no destaque, `sun`
-com letras `shade`), nunca com a foto da pessoa, mais o nome abreviado e "Avaliação no Google". As estrelas são ícones
-Lucide preenchidos, com "5 de 5 estrelas" para leitores de tela. Sem nota geral, contagem ou data relativa.
+Depois das especialidades, na home. A primeira avaliação de `GOOGLE_REVIEWS` ocupa um campo `ink` de borda a borda, no
+estilo Citação, com estrelas `sun`. As outras cinco são citações abertas por fio `ink` de 3px (três e duas por linha), com
+estrelas `gold`; no celular correm de lado, com a próxima aparecendo na borda. O autor aparece como iniciais num círculo,
+nunca com a foto da pessoa, mais o nome abreviado e "Avaliação no Google". Estrelas são ícones Lucide preenchidos, com
+"5 de 5 estrelas" para leitores de tela. Sem nota geral, contagem ou data relativa.
+
+### Equipe
+Na home, os cinco retratos ficam encostados, de borda a borda, com nome e área embaixo. No celular a primeira pessoa
+ocupa a linha inteira.
 
 ### Especialidades (`SpecialtyPanels`)
-Faixa única de quatro painéis encostados (home e Serviços): foto do tema em cima (4:5 no desktop, 4:3 em duas colunas) e
+Faixa única de quatro painéis encostados (Serviços): foto do tema em cima (4:5 no desktop, 4:3 em duas colunas) e
 legenda sobre `ink` embaixo, com nome, público e "Ver especialidade". No hover a foto amplia 4% e um fio `sun` cresce no
 topo da legenda. No celular, cada painel vira uma linha com a foto à esquerda (7,5rem). As fotos e os enquadramentos vêm
 de `SPECIALTIES[].image`, as mesmas dos banners. Na página Especialidades as fotos aparecem em 16:9 sobre a lista de cada setor.
@@ -355,7 +364,7 @@ de `SPECIALTIES[].image`, as mesmas dos banners. Na página Especialidades as fo
 ### Cartão de artigo (`ArticleCard`)
 Capa 16:10 de canto vivo sobre concreto (amplia 4% no hover, 500ms), fio `ink` de 3px, metadados com a categoria em
 `gold-text` e a data, título de 1,3rem com sublinhado dourado de 2px no hover; o cartão inteiro é clicável. Sem
-borda, sem sombra. `featured` deita o cartão (foto em 7 colunas, texto em 5) e abre o blog com o artigo mais novo.
+borda, sem sombra. Variantes: `wide` (deitado, abre o blog), `large` (maior, abre a lista da home) e `compact` (foto pequena ao lado).
 Dentro do artigo, a capa entra inteira na coluna de leitura, sem recorte.
 
 ### Navegação
@@ -387,7 +396,7 @@ botões de 6px para o site. Uma mudança no painel é um projeto à parte.
 
 ### Do:
 - **Do** começar toda página pública dentro de `.site-world` (o layout de `(site)` já faz isso) e usar os tokens de `globals.css`.
-- **Do** manter um só momento animado por página, na abertura: a foto da equipe se abre (home) ou a foto do banner assenta (páginas internas). O resto só responde a ações (hover, foco, clique).
+- **Do** manter um só momento animado na abertura: a foto da equipe sobe (home) ou a foto do banner assenta (páginas internas). Além dele, só a troca de fotos das especialidades, na home. O resto só responde a ações (hover, foco, clique).
 - **Do** animar com `--ease-out` (`cubic-bezier(0.16, 1, 0.3, 1)`) entre 180 e 760ms nas respostas a ações e até 1,8s no momento da abertura; o conteúdo é sempre visível sem animação.
 - **Do** respeitar `prefers-reduced-motion`: a regra global zera duração e atraso de animações e transições, e as fotos aparecem já no estado final.
 - **Do** escolher fotos de banner que digam o tema da página, sem texto ou marca visíveis, e conferir o enquadramento em 390, 820 e 1440 de largura.

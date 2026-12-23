@@ -12,7 +12,7 @@ existia no site anterior, o novo site deixa o campo vazio ou usa um texto neutro
 | 3 | Horário de atendimento | Segunda a sexta, 8h às 18h | Confirmar (inclui almoço? sábado?) |
 | 4 | Razão social, CNPJ e data de fundação | CNPJ 17.656.159/0001-61 como no rodapé do site anterior; fundação 25/02/2013 | Confirmar como devem aparecer no rodapé |
 | 5 | Descrição do Instagram diferente da do site | Não usada | Qual descrição institucional preferem? |
-| 6 | Área de atendimento | "Atendimento em todo o Mato Grosso do Sul" | Atendem outros estados (on-line)? |
+| 6 | Área de atendimento | O site não limita mais o atendimento ao MS (10/12/2026) | Atendem outros estados (on-line)? |
 
 ## Textos institucionais
 
@@ -58,10 +58,10 @@ existia no site anterior, o novo site deixa o campo vazio ou usa um texto neutro
 
 | # | Ponto | Situação |
 | --- | --- | --- |
-| 27 | Título da home: "Contabilidade em Campo Grande para abrir, organizar e fazer crescer a sua empresa" | Escrito para dizer logo o que o escritório faz. Aprovar |
-| 27a | Botões da home: "Chamar no WhatsApp", "Abrir minha empresa" e "Trocar de contador", mais o botão verde do WhatsApp flutuando em todas as páginas | Pedido na revisão. Os dois últimos usam as mensagens prontas editáveis em Configurações |
+| 27 | Título da home: "Contabilidade em Campo Grande", com "Para abrir, organizar e fazer crescer a sua empresa." logo abaixo | Escrito para dizer logo o que o escritório faz. Aprovar |
+| 27a | Botões da abertura da home: "Abrir minha empresa" e "Trocar de contador"; o botão geral do WhatsApp fica no cabeçalho e flutuando em todas as páginas | Usam as mensagens de Configurações. Confirmar os textos |
 | 28 | Atalhos da home ("Quero abrir uma empresa", "Quero trocar de contador", "Quero pagar menos imposto", "Preciso declarar o Imposto de Renda") | Cada um abre o WhatsApp com uma mensagem pronta. Confirmar se querem receber pedidos de Imposto de Renda de pessoa física |
-| 29 | Botão "Pedir um orçamento pelo WhatsApp" na página Serviços | Confirmar que passam orçamento pelo WhatsApp |
+| 29 | Mensagem de pedido de orçamento na faixa de contato de Serviços | Confirmar que passam orçamento pelo WhatsApp |
 | 30 | "Equipe separada por área: contábil, fiscal e departamento pessoal" | Tirado da descrição de serviços do site anterior. Confirmar |
 
 ## Aprovações finais

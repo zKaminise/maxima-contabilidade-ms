@@ -17,12 +17,12 @@ export function ContactBand({
   const href = message ? whatsappTextUrl(settings, message) : whatsappUrl(settings);
   return (
     <section aria-labelledby="contato-faixa" className="on-navy relative isolate overflow-hidden border-t-[3px] border-sun bg-ink text-on-navy">
-      <div className="container-site grid gap-8 py-16 md:grid-cols-12 md:items-center md:py-20">
-        <div className="md:col-span-7">
-          <h2 id="contato-faixa" className="text-[clamp(1.9rem,3.6vw,2.8rem)] text-on-navy">{title}</h2>
-          <p className="mt-3 max-w-xl text-on-navy-muted">{text}</p>
+      <div className="container-site grid gap-8 py-16 md:py-24 lg:grid-cols-12 lg:items-end">
+        <div className="lg:col-span-8">
+          <h2 id="contato-faixa" className="max-w-[18ch] text-[clamp(2.2rem,5.4vw,4.6rem)] leading-none text-on-navy">{title}</h2>
+          <p className="mt-5 max-w-xl text-lg text-on-navy-muted">{text}</p>
         </div>
-        <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
+        <div className="flex flex-wrap gap-3 lg:col-span-4 lg:flex-col lg:items-stretch">
           <a href={href} className="btn btn-primary btn-lg" target="_blank" rel="noopener noreferrer">
             <WhatsappIcon size={21} />
             Chamar no WhatsApp

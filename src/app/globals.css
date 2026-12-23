@@ -670,9 +670,28 @@
     transform: scaleX(1);
   }
 
-  /* Abertura da home: a foto da equipe se abre da esquerda para a direita, uma vez, ao carregar. */
+  /* Abertura da home: a foto da equipe sobe de baixo para cima, uma vez, ao carregar. */
   .hero-reveal {
-    animation: hero-reveal 1100ms var(--ease-out) 120ms both;
+    animation: hero-reveal 1000ms var(--ease-out) both;
+  }
+  /* Enquanto a abertura sai da tela, a foto desce um pouco mais devagar que a página. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      .hero-photo {
+        animation: hero-drift linear both;
+        animation-timeline: scroll();
+        animation-range: 0 100svh;
+      }
+    }
+  }
+
+  /* Especialidades na home: a foto do próximo setor sobe por cima da anterior. */
+  .story-photo {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 850ms var(--ease-out);
+  }
+  .story-photo[data-shown="true"] {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -686,8 +705,12 @@
   to { opacity: 1; scale: 1; }
 }
 @keyframes hero-reveal {
-  from { clip-path: inset(0 100% 0 0); }
+  from { clip-path: inset(100% 0 0 0); }
   to { clip-path: inset(0 0 0 0); }
+}
+@keyframes hero-drift {
+  from { transform: translateY(0) scale(1.001); }
+  to { transform: translateY(7%) scale(1.08); }
 }
 
 @media (prefers-reduced-motion: reduce) {

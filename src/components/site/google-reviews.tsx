@@ -1,4 +1,4 @@
-import { Quote, Star } from 'lucide-react';
+import { Star } from 'lucide-react';
 import { GOOGLE_REVIEWS } from '@/lib/site/content';
 
 /** Iniciais do nome, como o avatar do Google (sem usar a foto da pessoa). */
@@ -19,61 +19,61 @@ function Stars({ className = '' }: { className?: string }) {
 }
 
 /**
- * Avaliações do Google: uma em destaque no painel marinho (com a coluna de cobogó na borda) e as demais como
- * citações abertas por uma régua de tinta. Sem nota geral nem contagem: só o que o cliente publicou.
+ * Avaliações do Google: a primeira em letra de destaque num campo marinho de borda a borda; as demais como citações
+ * abertas por um fio de tinta. Sem nota geral nem contagem: só o que o cliente publicou.
  */
-export function GoogleReviews({ titleClassName, className = '' }: { titleClassName: string; className?: string }) {
+export function GoogleReviews() {
   const [featured, ...rest] = GOOGLE_REVIEWS;
   return (
-    <section aria-labelledby="avaliacoes" className={className}>
-      <div className="container-site py-16 md:py-24">
-        <div className="grid gap-4 md:grid-cols-12 md:items-end">
-          <h2 id="avaliacoes" className={`${titleClassName} md:col-span-6`}>
-            O que dizem os clientes
-          </h2>
-          <p className="max-w-xl text-lg text-muted md:col-span-5 md:col-start-8">
-            Avaliações publicadas por clientes no perfil da Máxima no Google.
-          </p>
+    <section aria-labelledby="avaliacoes">
+      <div className="on-navy bg-ink text-on-navy">
+        <div className="container-site py-16 md:py-28">
+          <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-3">
+            <h2 id="avaliacoes" className="text-[clamp(1.35rem,2vw,1.6rem)] text-on-navy">O que dizem os clientes</h2>
+            <p className="text-on-navy-muted">Avaliações publicadas no perfil da Máxima no Google</p>
+          </div>
+          <figure className="mt-10 md:mt-14">
+            <Stars className="text-sun" />
+            <blockquote className="mt-6 font-display text-[clamp(1.6rem,4.3vw,3.7rem)] leading-[1.1] text-balance text-on-navy">
+              “{featured.text}”
+            </blockquote>
+            <figcaption className="mt-10 flex items-center gap-3">
+              <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-sun font-display text-[0.95rem] text-shade">
+                {initials(featured.name)}
+              </span>
+              <span className="flex flex-col">
+                <span className="font-semibold text-on-navy">{featured.name}</span>
+                <span className="text-sm text-on-navy-muted">Avaliação no Google</span>
+              </span>
+            </figcaption>
+          </figure>
         </div>
+      </div>
 
-        <ul className="mt-12 grid gap-x-10 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
-          <li className="md:col-span-2 lg:row-span-2">
-            <figure className="on-navy relative isolate flex h-full flex-col overflow-hidden bg-ink px-7 py-8 text-on-navy sm:px-10 sm:py-10">
-              <Quote aria-hidden size={120} strokeWidth={1.25} className="absolute bottom-6 right-6 -z-10 hidden text-sun/25 sm:block" />
-              <Stars className="text-sun" />
-              <blockquote className="mt-6 max-w-[34ch] font-display text-[clamp(1.45rem,2.4vw,1.95rem)] leading-[1.22] text-on-navy">
-                “{featured.text}”
-              </blockquote>
-              <figcaption className="mt-auto flex items-center gap-3 pt-10">
-                <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-full bg-sun font-display text-[0.95rem] text-shade">
-                  {initials(featured.name)}
+      {/* No celular as avaliações correm de lado, com a próxima aparecendo na borda. */}
+      <ul
+        tabIndex={0}
+        aria-label="Mais avaliações de clientes"
+        className="flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-6 overflow-x-auto px-[var(--gutter)] py-14 md:mx-auto md:grid md:max-w-[calc(var(--max)+var(--gutter)*2)] md:grid-cols-2 md:gap-x-10 md:gap-y-12 md:overflow-visible md:py-20 lg:grid-cols-6"
+      >
+        {rest.map((review) => (
+          <li key={review.name} className="w-[80%] shrink-0 snap-start md:w-auto md:last:col-span-2 lg:col-span-2 lg:nth-[n+4]:col-span-3">
+            <figure className="flex h-full flex-col border-t-[3px] border-ink pt-5">
+              <Stars className="text-gold" />
+              <blockquote className="mt-4 text-[1.0625rem] leading-relaxed text-text">“{review.text}”</blockquote>
+              <figcaption className="mt-auto flex items-center gap-3 pt-6">
+                <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-shade font-display text-[0.95rem] text-sun">
+                  {initials(review.name)}
                 </span>
                 <span className="flex flex-col">
-                  <span className="font-semibold text-on-navy">{featured.name}</span>
-                  <span className="text-sm text-on-navy-muted">Avaliação no Google</span>
+                  <span className="font-semibold text-ink">{review.name}</span>
+                  <span className="text-sm text-muted">Avaliação no Google</span>
                 </span>
               </figcaption>
             </figure>
           </li>
-          {rest.map((review) => (
-            <li key={review.name} className="md:last:col-span-2 lg:last:col-span-1">
-              <figure className="flex h-full flex-col border-t-[3px] border-ink pt-5">
-                <Stars className="text-gold" />
-                <blockquote className="mt-4 text-[1.0625rem] leading-relaxed text-text">“{review.text}”</blockquote>
-                <figcaption className="mt-auto flex items-center gap-3 pt-6">
-                  <span aria-hidden className="grid size-10 shrink-0 place-items-center rounded-full bg-shade font-display text-[0.95rem] text-sun">
-                    {initials(review.name)}
-                  </span>
-                  <span className="flex flex-col">
-                    <span className="font-semibold text-ink">{review.name}</span>
-                    <span className="text-sm text-muted">Avaliação no Google</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </div>
+        ))}
+      </ul>
     </section>
   );
 }

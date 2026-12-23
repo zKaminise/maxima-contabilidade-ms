@@ -41,7 +41,7 @@ export default async function UsefulLinksPage() {
           <ul className="flex flex-wrap gap-3">
             {SECTIONS.map((s) => (
               <li key={s.id}>
-                <a href={`#${s.id}`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-paper px-5 text-ink hover:border-ink">
+                <a href={`#${s.id}`} className="inline-flex min-h-11 items-center rounded-[4px] border border-line-strong bg-paper px-5 text-ink hover:border-ink">
                   {s.title}
                 </a>
               </li>

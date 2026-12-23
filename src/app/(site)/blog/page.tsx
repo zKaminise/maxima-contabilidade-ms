@@ -57,7 +57,7 @@ async function BlogResults({ searchParams }: { searchParams: PageProps<'/blog'>[
               <Link
                 href={`/blog${buildQuery({ busca: query })}`}
                 aria-current={!category ? 'page' : undefined}
-                className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-4 text-[0.95rem] text-ink hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-white"
+                className="inline-flex min-h-10 items-center rounded-[4px] border border-line-strong px-4 text-[0.95rem] text-ink hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-white"
               >
                 Todos
               </Link>
@@ -67,7 +67,7 @@ async function BlogResults({ searchParams }: { searchParams: PageProps<'/blog'>[
                 <Link
                   href={`/blog${buildQuery({ categoria: c.slug, busca: query })}`}
                   aria-current={category?.id === c.id ? 'page' : undefined}
-                  className="inline-flex min-h-10 items-center rounded-full border border-line-strong px-4 text-[0.95rem] text-ink hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-white"
+                  className="inline-flex min-h-10 items-center rounded-[4px] border border-line-strong px-4 text-[0.95rem] text-ink hover:border-ink aria-[current=page]:border-ink aria-[current=page]:bg-ink aria-[current=page]:text-white"
                 >
                   {c.name}
                 </Link>
@@ -94,7 +94,7 @@ async function BlogResults({ searchParams }: { searchParams: PageProps<'/blog'>[
 
       {items.length > 0 ? (
         <div className="mt-8 space-y-14">
-          {featured ? <ArticleCard article={featured} headingLevel="h2" priority featured /> : null}
+          {featured ? <ArticleCard article={featured} headingLevel="h2" priority variant="wide" /> : null}
           <div className="grid gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((a, i) => (
               <ArticleCard key={a.id} article={a} headingLevel="h2" priority={!featured && i < 3} />

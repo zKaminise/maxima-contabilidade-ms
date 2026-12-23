@@ -89,7 +89,7 @@ async function Specialty({ params }: { params: PageProps<'/especialidades/[slug]
               <li key={q}>
                 <Link
                   href={`/glossario?busca=${encodeURIComponent(q)}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-paper px-5 font-display text-lg text-ink hover:border-ink"
+                  className="inline-flex min-h-11 items-center rounded-[4px] border border-line-strong bg-paper px-5 font-display text-lg text-ink hover:border-ink"
                 >
                   {q}
                 </Link>
