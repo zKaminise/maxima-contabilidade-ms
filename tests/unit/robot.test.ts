@@ -62,9 +62,14 @@ describe('conferência do texto', () => {
   });
 
   it('acusa trecho copiado e aceita texto próprio', () => {
-    const source = 'Os microempreendedores individuais terão um novo valor de contribuição mensal à Previdência Social a partir de janeiro de 2027.';
+    const source = 'Os microempreendedores individuais terão um novo valor de contribuição mensal à Previdência Social a partir de janeiro, conforme anúncio feito ontem pelo governo.';
     expect(copiedPassage(`Atenção: ${source}`, source)).toContain('microempreendedores individuais terao um novo valor');
     expect(copiedPassage('A guia mensal do MEI muda de valor em janeiro.', source)).toBe('');
+  });
+
+  it('não acusa cópia por causa de nomes oficiais e valores', () => {
+    expect(copiedPassage('Adia a cobrança da Contribuição sobre Bens e Serviços (CBS), do Imposto sobre Bens e Serviços (IBS) e do Imposto Seletivo (IS).', 'Foi adiada a cobrança da Contribuição sobre Bens e Serviços (CBS), do Imposto sobre Bens e Serviços (IBS) e do Imposto Seletivo (IS).')).toBe('');
+    expect(copiedPassage('A parcela sobe de R$ 81,05 para R$ 87,15, um acréscimo de R$ 6,10 por mês.', 'O valor vai de R$ 81,05 para R$ 87,15, um acréscimo de R$ 6,10.')).toBe('');
   });
 
   it('junta os problemas em frases curtas', () => {
@@ -91,6 +96,23 @@ describe('montagem do artigo', () => {
     expect(data.content_json.content[0].content).toEqual([{ type: 'text', text: 'Atenção <a href="x">clique</a>' }]);
   });
 
+  it('não perde lista que veio dentro de um parágrafo', () => {
+    const blocks: Draft['blocks'] = [{ type: 'paragrafo', text: 'Os requisitos são:', items: ['Ter cadastro', 'Ter renda'] }];
+    const data = toArticleData(draft({ blocks }), item(1), null, NOW);
+    expect(data.content_json.content.map((n) => n.type)).toEqual(['paragraph', 'bulletList', 'paragraph']);
+    expect(checkDraft(draft({ blocks }), '87,15 2027')).toEqual([]);
+  });
+
+  it('acusa lista faltando e menção à notícia', () => {
+    const blocks: Draft['blocks'] = [{ type: 'paragrafo', text: 'Segundo a notícia, os requisitos são:', items: [] }, { type: 'paragrafo', text: 'Fim.', items: [] }];
+    expect(checkDraft(draft({ blocks }), '87,15 2027')).toHaveLength(2);
+  });
+
+  it('não começa com subtítulo', () => {
+    const data = toArticleData(draft({ blocks: [{ type: 'titulo', text: 'O que mudou', items: [] }, ...draft().blocks] }), item(1), null, NOW);
+    expect(data.content_json.content[0].type).toBe('paragraph');
+  });
+
   it('corta em palavra inteira', () => {
     expect(clip('uma frase comprida, demais', 20)).toBe('uma frase comprida…');
   });
@@ -110,7 +132,7 @@ describe('busca', () => {
     };
     const w = {
       usage: { input: 10, output: 5 },
-      pick: vi.fn(async (items: NewsItem[]) => items.map((i, n) => ({ url: i.url, relevant: n < 4, category: 'mei', score: 5 - n, reason: 'fora do assunto' }))),
+      pick: vi.fn(async (items: NewsItem[]) => items.map((i, n) => ({ url: i.url, relevant: n < 4, category: 'mei', score: 5, reason: 'fora do assunto' }))),
       write: vi.fn(async () => ({ draft: draft(), problems: [] as string[] })),
       ...writer,
     };

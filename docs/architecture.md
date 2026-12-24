@@ -73,10 +73,14 @@ botão "Buscar notícias agora" ───┴► runRobot ► lê 5 fontes ► IA
 - **Fontes** (`sources.ts`): Receita Federal, Comitê Gestor do IBS, Agência Sebrae, Agência Brasil (economia) e
   Conselho Federal de Contabilidade. Notícias de até 5 dias. Ficaram de fora sites cujos termos ou `robots.txt` não
   permitem esse uso (contadores.cnt.br, Portal Contábeis, Câmara dos Deputados).
-- **IA** (`ai.ts`): Claude Haiku 5.5, uma chamada para escolher entre até 40 notícias e uma por artigo.
-- **Conferência** (`article.ts`): número que não está na notícia ou 14 palavras seguidas iguais às dela. A IA tem uma
+- **IA** (`ai.ts`): Claude Haiku 5.5, uma chamada para dar nota a até 40 notícias, uma para juntar
+  as que contam o mesmo fato (um artigo por fato, contando os já publicados) e, por artigo, uma para escrever e outra
+  para conferir os fatos contra a notícia.
+- **Conferência** (`article.ts`): número que não está na notícia, 18 palavras seguidas iguais às dela (fora
+  nomes oficiais e valores), lista faltando depois de dois-pontos e menção a "a notícia" e erros de fato
+  apontados pela segunda leitura da IA. A IA tem uma
   segunda chance; se o problema continuar, o artigo espera uma pessoa mesmo no modo automático. A conferência não
-  garante que o texto está certo: ela só pega esses dois erros.
+  garante que o texto está certo: ela só pega esses erros.
 - **Fonte citada**: o último parágrafo de cada artigo leva à notícia original.
 - No plano Hobby da Vercel a busca pode atrasar até 15 minutos.
 

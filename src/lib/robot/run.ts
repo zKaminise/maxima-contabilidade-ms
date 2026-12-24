@@ -93,7 +93,7 @@ export async function runRobot(
           await skip([{ item, note: 'Notícia curta demais para virar artigo.' }]);
           return null;
         }
-        const written = await writer.write(item, text);
+        const written = await writer.write(item, text, io.now());
         if (!written) {
           await skip([{ item, note: 'A IA não conseguiu escrever este artigo.' }]);
           return null;

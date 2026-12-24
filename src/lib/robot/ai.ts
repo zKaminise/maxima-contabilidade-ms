@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { z } from 'zod';
-import { checkDraft, type Draft } from './article';
+import { checkDraft, type Draft, dayFormat, draftText } from './article';
 import type { NewsItem } from './sources';
 
 export type Category = { id: string; name: string; slug: string; description: string | null };
@@ -11,6 +11,9 @@ export type Written = { draft: Draft; problems: string[] } | { refused: string }
 
 /** Mais barato da Anthropic. Escolha do dono do projeto em 24/12/2026. */
 export const MODEL = 'claude-haiku-5-5';
+
+/** Nota mínima (1 a 5): em dia de pouca notícia, é melhor não publicar do que encher o blog. */
+const MIN_SCORE = 3;
 
 /** Erro que impede todos os artigos (chave, crédito, serviço), já em texto para o painel. */
 export class RobotError extends Error {}
@@ -35,11 +38,29 @@ const PICK_SYSTEM = `Você seleciona pautas para o blog da Máxima, um escritór
 
 Marque como relevante só a notícia que muda algo para esses leitores em impostos, folha de pagamento e direitos trabalhistas, previdência, notas fiscais, obrigações e prazos com o governo, abertura e regularização de empresas, crédito ou reforma tributária.
 
-Não são relevantes: apreensões e operações policiais, eventos, homenagens, concursos, agenda de autoridades, política partidária, cotação do dólar e bolsa, notícias internas do órgão, regras que só valem para o contador (registro, cursos e pontuação profissional).
+Não são relevantes: apreensões e operações policiais, eventos, homenagens, concursos, agenda de autoridades, política partidária, cotação do dólar e bolsa, notícias internas do órgão, registros e regras de setores muito específicos (papel imune, cigarros, bebidas, despacho aduaneiro), regras que só valem para o contador (registro, cursos, pontuação profissional, deveres da profissão). Quem lê é o cliente, não o contador: na dúvida, pergunte se um dono de padaria mudaria algo na rotina por causa da notícia.
 
-Se a notícia trata do mesmo fato que um título da lista de artigos recentes, ou que outra notícia da lista, marque a repetida como não relevante e fique com a mais completa.
+Avalie cada notícia sozinha, mesmo que haja outras parecidas na lista: as repetidas são agrupadas depois.
 
-A nota vai de 1 a 5: 5 é prazo, valor ou obrigação que muitos leitores precisam saber agora. ${DATA_RULE}`;
+A nota vai de 1 a 5: 5 é prazo, valor ou obrigação que muitos leitores precisam saber agora; 3 é útil para parte deles; 1 e 2 é curiosidade. O robô só usa nota 3 ou mais. ${DATA_RULE}`;
+
+const GROUP_SYSTEM = `Você evita artigos repetidos em um blog. Receba uma lista de notícias e os títulos dos artigos recentes do blog.
+
+Agrupe as notícias que falam do mesmo acontecimento, decisão ou mudança de regra. Órgãos diferentes comentando a mesma mudança formam um grupo só, mesmo que cada um traga detalhes, dúvidas ou públicos diferentes: quem leu um artigo acharia o outro repetido. Notícias que só têm o tema geral em comum ficam em grupos separados. Toda notícia entra em exatamente um grupo, mesmo que sozinha.
+
+Em cada grupo, "melhor" é o id da notícia mais completa e útil para o dono de uma pequena empresa. "ja_publicado" é verdadeiro quando um dos artigos recentes já conta esse mesmo acontecimento. ${DATA_RULE}`;
+
+const GroupSchema = z.object({ grupos: z.array(z.object({ assunto: z.string(), ids: z.array(z.number()), melhor: z.number(), ja_publicado: z.boolean() })) });
+
+const REVIEW_SYSTEM = `Você confere artigos de um blog de contabilidade contra a notícia que deu origem a eles. Aponte só erro de fato:
+- valor, data, prazo, lei, órgão ou pessoa diferente do que a notícia diz;
+- quem é afetado, o que é obrigatório ou o que é permitido trocado;
+- algo que ainda vai acontecer escrito como se já tivesse acontecido, considerando a data de hoje, ou proposta tratada como decisão;
+- informação que a notícia não traz.
+
+Não aponte estilo, resumo, simplificação correta, explicação comum de sigla, nem ausência de detalhes. Para cada erro, copie o trecho do artigo e explique em uma frase o que a notícia diz. Se não houver erro, devolva a lista vazia. ${DATA_RULE}`;
+
+const ReviewSchema = z.object({ erros: z.array(z.object({ trecho: z.string(), explicacao: z.string() })) });
 
 const WRITE_SYSTEM = `Você escreve para o blog da Máxima, um escritório de contabilidade de Campo Grande (MS). Quem lê é dono de pequena empresa, MEI ou autônomo, sem formação contábil.
 
@@ -47,6 +68,7 @@ Fatos
 - Use apenas o que está na notícia. Não complete com o que você sabe ou lembra, nem com valores, prazos, leis, percentuais ou exemplos numéricos que não estejam nela.
 - Copie números, datas e nomes de leis exatamente como aparecem. Não faça contas nem conversões.
 - Se a notícia diz que algo é proposta, previsão ou depende de aprovação, deixe isso claro.
+- A mensagem diz a data de hoje. O que acontece depois dela fica no futuro ("será reaberto em"), nunca no passado.
 - Troque "hoje", "ontem" e "nesta terça" pela data, se ela estiver na notícia; se não estiver, tire a referência.
 - Se a notícia não tiver informação suficiente para um artigo útil, marque pode_escrever como falso e explique em motivo.
 
@@ -55,11 +77,14 @@ Texto
 - Comece pelo que muda e para quem. Depois explique como funciona e, se a notícia permitir, o que o leitor deve fazer.
 - Português do Brasil simples e direto, frases curtas, explicando siglas na primeira vez. Sem exagero, sem propaganda, sem travessão e sem perguntas retóricas em sequência.
 - De 300 a 600 palavras, conforme o que a notícia sustenta. É melhor um texto curto do que enrolação.
-- De 2 a 4 blocos do tipo titulo, cada um seguido de parágrafos ou lista. Não comece com titulo.
+- O primeiro bloco é um paragrafo de abertura. Depois, de 2 a 4 blocos do tipo titulo, cada um seguido de parágrafos ou lista.
+- Listas vão em um bloco do tipo lista, com os itens em items. Nos outros blocos, items fica vazio. Não repita em text a frase que já apresentou a lista.
+- Nunca escreva "a notícia", "a matéria" ou "o texto". Cite o órgão ou a pessoa que informou. Se algo não foi informado, não comente.
+- Parágrafos de até 3 frases. Deixe de fora detalhes técnicos que o dono da empresa não usa e conselhos genéricos que não estão na notícia.
 - Não prometa resultado, não ofereça serviço e não cite a Máxima. Não escreva a fonte no fim: o site coloca o link sozinho.
 - Texto puro, sem markdown, HTML ou links.
 
-Título: até 90 caracteres, diz o fato e não faz suspense. Resumo: até 250 caracteres. seo_title: até 60. seo_description: até 155.
+Título: até 90 caracteres, diz o fato e não faz suspense. Resumo: até 250 caracteres. seo_title: até 55. seo_description: até 140.
 
 ${DATA_RULE}`;
 
@@ -100,6 +125,35 @@ export function createWriter(apiKey: string) {
     }
   }
 
+  /** Segunda leitura, só de fatos: pega troca de sentido que a conferência de números não vê. */
+  async function review(draft: Draft, base: string): Promise<string[]> {
+    const out = await ask(REVIEW_SYSTEM, `${base}\n\n<artigo>\n${draftText(draft)}\n</artigo>\n\nListe os erros de fato do artigo.`, ReviewSchema, 6_000, 'medium');
+    if (!out) return ['a revisão automática não terminou'];
+    return out.erros.slice(0, 4).map((e) => `erro apontado na revisão: “${e.trecho.slice(0, 120)}” (${e.explicacao.slice(0, 200)})`);
+  }
+
+  /** Notícias que contam o mesmo fato que outra da lista ou que um artigo recente, com o motivo. */
+  async function findRepeated(news: { id: number; titulo: string }[], recentTitles: string[]): Promise<Map<number, string>> {
+    const repeated = new Map<number, string>();
+    if (!news.length || (news.length === 1 && !recentTitles.length)) return repeated;
+    const out = await ask(
+      GROUP_SYSTEM,
+      `Artigos recentes do blog:\n${recentTitles.map((t) => `- ${t}`).join('\n') || '(nenhum)'}\n\n<noticias>\n${JSON.stringify(news)}\n</noticias>\n\nAgrupe todas as notícias.`,
+      GroupSchema,
+      8_000,
+      'medium',
+    );
+    if (!out) throw new RobotError('A IA não conseguiu comparar as notícias desta vez. O robô tenta de novo na próxima busca.');
+    for (const g of out.grupos) {
+      const best = g.ids.includes(g.melhor) ? g.melhor : g.ids[0];
+      for (const id of g.ids) {
+        if (g.ja_publicado) repeated.set(id, `O blog já tem artigo sobre isto: ${g.assunto}.`);
+        else if (id !== best) repeated.set(id, `Mesmo assunto de outra notícia: ${g.assunto}.`);
+      }
+    }
+    return repeated;
+  }
+
   return {
     usage,
 
@@ -113,29 +167,35 @@ export function createWriter(apiKey: string) {
         'low',
       );
       if (!out) throw new RobotError('A IA não conseguiu escolher as notícias desta vez. O robô tenta de novo na próxima busca.');
-      return out.noticias
-        .filter((n) => items[n.id])
-        .map((n) => ({ url: items[n.id].url, relevant: n.relevante, category: n.categoria, score: n.nota, reason: n.motivo }));
+      const seen = new Set<number>();
+      const chosen = out.noticias.filter((n) => items[n.id] && !seen.has(n.id) && seen.add(n.id));
+      const useful = chosen.filter((n) => n.relevante && n.nota >= MIN_SCORE);
+      const repeated = await findRepeated(useful.map((n) => news[n.id]), recentTitles);
+      return chosen.map((n) => {
+        const reason = repeated.get(n.id) ?? n.motivo;
+        return { url: items[n.id].url, relevant: useful.includes(n) && !repeated.has(n.id), category: n.categoria, score: n.nota, reason };
+      });
     },
 
-    async write(item: NewsItem, text: string): Promise<Written | null> {
+    async write(item: NewsItem, text: string, now = new Date()): Promise<Written | null> {
       const source = `${item.title}\n${item.publishedAt.slice(0, 10).split('-').reverse().join('/')}\n${text}`;
-      const base = `<noticia fonte="${item.source}" publicada="${item.publishedAt.slice(0, 10)}">\n${item.title}\n\n${text}\n</noticia>\n\nEscreva o artigo.`;
-      const first = await ask(WRITE_SYSTEM, base, DraftSchema, 10_000, 'medium');
+      const base = `Hoje é ${dayFormat.format(now)}.\n\n<noticia fonte="${item.source}" publicada="${item.publishedAt.slice(0, 10)}">\n${item.title}\n\n${text}\n</noticia>`;
+      const check = async (d: Draft) => [...checkDraft(d, source), ...(await review(d, base))];
+      const first = await ask(WRITE_SYSTEM, `${base}\n\nEscreva o artigo.`, DraftSchema, 10_000, 'medium');
       if (!first) return null;
       if (!first.pode_escrever) return { refused: first.motivo };
-      const problems = checkDraft(first, source);
+      const problems = await check(first);
       if (!problems.length) return { draft: first, problems };
       // Uma segunda chance com o problema apontado. Fica a versão com menos avisos.
       const second = await ask(
         WRITE_SYSTEM,
-        `${base}\n\nUma versão anterior foi recusada na conferência por conter ${problems.join('; ')}. Escreva de novo sem isso.`,
+        `${base}\n\nUma versão anterior foi recusada na conferência por estes problemas: ${problems.join('; ')}. Escreva o artigo de novo sem eles.`,
         DraftSchema,
         10_000,
         'medium',
       );
       if (!second?.pode_escrever) return { draft: first, problems };
-      const again = checkDraft(second, source);
+      const again = await check(second);
       return again.length <= problems.length ? { draft: second, problems: again } : { draft: first, problems };
     },
   };
