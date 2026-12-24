@@ -125,7 +125,7 @@ export default async function SuggestionsPage() {
         </section>
 
         <div className="space-y-6">
-          <RobotForm initial={rules.data} canEdit={staff.role === 'admin'} mustSave={!!secret && !connected} />
+          <RobotForm initial={rules.data} canEdit={staff.role === 'admin'} />
           {run ? (
             <Card title="Última busca">
               <p className="text-sm text-muted">{formatDateTime(run.started_at)}</p>

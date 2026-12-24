@@ -28,7 +28,7 @@ export function RunNowButton({ disabled }: { disabled: boolean }) {
   );
 }
 
-export function RobotForm({ initial, canEdit, mustSave }: { initial: RobotRules; canEdit: boolean; mustSave: boolean }) {
+export function RobotForm({ initial, canEdit }: { initial: RobotRules; canEdit: boolean }) {
   const router = useRouter();
   const [v, setV] = useState(initial);
   const [dirty, setDirty] = useState(false);
@@ -91,7 +91,7 @@ export function RobotForm({ initial, canEdit, mustSave }: { initial: RobotRules;
       {canEdit ? (
         <div className="mt-5 flex flex-wrap items-center justify-end gap-3 border-t border-line pt-4">
           {dirty ? <span className="text-sm text-gold-text">Alterações não salvas</span> : null}
-          <button type="button" className="btn btn-ink min-h-11" onClick={save} disabled={busy || (!dirty && !mustSave)}>
+          <button type="button" className="btn btn-ink min-h-11" onClick={save} disabled={busy}>
             {busy ? 'Salvando…' : 'Salvar regras'}
           </button>
         </div>
