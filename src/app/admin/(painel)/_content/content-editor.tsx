@@ -296,7 +296,7 @@ export function ContentEditor({
       {situation !== 'ok' && observation ? (
         <section
           aria-labelledby="observacao"
-          className={`mt-4 rounded-md border-l-4 px-5 py-4 text-sm text-ink ${situation === 'excluir' ? 'border-danger bg-danger-bg' : 'border-gold bg-warning-bg'}`}
+          className={`mt-4 rounded-md border px-5 py-4 text-sm text-ink ${situation === 'excluir' ? 'border-danger bg-danger-bg' : 'border-gold bg-warning-bg'}`}
         >
           <h2 id="observacao" className="font-sans text-base font-semibold text-ink">
             {situation === 'excluir' ? 'Este conteúdo pode ser excluído' : 'O que precisa ser revisto'}

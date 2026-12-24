@@ -96,7 +96,7 @@ export default async function DashboardPage() {
       </ul>
 
       {outdated.length ? (
-        <section aria-labelledby="antigos" className="mt-8 rounded-md border-l-4 border-gold bg-warning-bg px-5 py-4 text-sm text-ink">
+        <section aria-labelledby="antigos" className="mt-8 rounded-md border border-gold bg-warning-bg px-5 py-4 text-sm text-ink">
           <h2 id="antigos" className="font-sans text-base font-semibold text-ink">
             {outdated.length === 1 ? '1 artigo do blog pode estar desatualizado' : `${outdated.length} artigos do blog podem estar desatualizados`}
           </h2>
