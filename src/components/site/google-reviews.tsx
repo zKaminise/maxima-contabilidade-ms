@@ -50,11 +50,12 @@ export function GoogleReviews() {
         </div>
       </div>
 
-      {/* No celular as avaliações correm de lado, com a próxima aparecendo na borda. */}
+      {/* No celular as avaliações correm de lado, com a próxima aparecendo na borda. O `relative` prende aqui os
+          textos só para leitor de tela; sem ele, a página inteira desliza para o lado. */}
       <ul
         tabIndex={0}
         aria-label="Mais avaliações de clientes"
-        className="flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-6 overflow-x-auto px-[var(--gutter)] py-14 md:mx-auto md:grid md:max-w-[calc(var(--max)+var(--gutter)*2)] md:grid-cols-2 md:gap-x-10 md:gap-y-12 md:overflow-visible md:py-20 lg:grid-cols-6"
+        className="relative flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-6 overflow-x-auto px-[var(--gutter)] py-14 md:mx-auto md:grid md:max-w-[calc(var(--max)+var(--gutter)*2)] md:grid-cols-2 md:gap-x-10 md:gap-y-12 md:overflow-visible md:py-20 lg:grid-cols-6"
       >
         {rest.map((review) => (
           <li key={review.name} className="w-[80%] shrink-0 snap-start md:w-auto md:last:col-span-2 lg:col-span-2 lg:nth-[n+4]:col-span-3">

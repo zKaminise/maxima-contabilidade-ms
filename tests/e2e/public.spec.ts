@@ -75,7 +75,8 @@ test('não há rolagem horizontal na largura do celular', async ({ page, isMobil
   test.skip(!isMobile, 'apenas no celular');
   for (const path of ['/', '/glossario', '/blog', '/contato']) {
     await page.goto(path);
-    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    // Compara com a largura do aparelho: no celular, `innerWidth` cresce junto com o conteúdo que vaza.
+    const overflow = (await page.evaluate(() => document.documentElement.scrollWidth)) - page.viewportSize()!.width;
     expect(overflow, path).toBeLessThanOrEqual(0);
   }
 });
