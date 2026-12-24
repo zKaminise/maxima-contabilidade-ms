@@ -57,20 +57,14 @@ export function ArticleCard({
   return (
     <article className={`group relative ${layout.article}`}>
       <div className={`relative overflow-hidden bg-concrete aspect-[16/10] ${layout.cover}`}>
-        {article.cover ? (
-          <Image
-            src={article.cover.public_url}
-            alt={article.cover_alt || article.cover.alt_text || ''}
-            fill
-            sizes={layout.sizes}
-            className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-            priority={priority}
-          />
-        ) : (
-          <div aria-hidden className="flex h-full items-center justify-center">
-            <Image src="/images/marca/simbolo.png" alt="" width={120} height={64} className="opacity-30" />
-          </div>
-        )}
+        <Image
+          src={article.cover.public_url}
+          alt={article.cover_alt || article.cover.alt_text || ''}
+          fill
+          sizes={layout.sizes}
+          className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+          priority={priority}
+        />
       </div>
       <div className={layout.body}>
         <div className={`flex flex-wrap gap-x-3 border-t-[3px] border-ink pt-3 text-sm text-muted ${layout.meta}`}>

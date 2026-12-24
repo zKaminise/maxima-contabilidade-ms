@@ -36,6 +36,8 @@ export type SiteSettings = {
   hero: {
     enabled: boolean;
     title: string;
+    /** Trecho do título em dourado e em letra maior. */
+    highlight: string;
     lead: string;
     text: string;
     button_label: string;
@@ -44,6 +46,9 @@ export type SiteSettings = {
     link_url: string;
     image_url: string;
     image_alt: string;
+    /** Contagem de dias da faixa dourada: data AAAA-MM-DD e o que acontece nela. Some depois da data. */
+    deadline_date: string;
+    deadline_label: string;
   };
 };
 
@@ -90,6 +95,7 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   hero: {
     enabled: false,
     title: '',
+    highlight: '',
     lead: '',
     text: '',
     button_label: 'Falar sobre isso no WhatsApp',
@@ -98,6 +104,8 @@ export const DEFAULT_SETTINGS: SiteSettings = {
     link_url: '',
     image_url: '',
     image_alt: '',
+    deadline_date: '',
+    deadline_label: '',
   },
 };
 

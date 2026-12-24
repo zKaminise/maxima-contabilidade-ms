@@ -7,6 +7,7 @@ import { ActionError, assertStaff } from '@/lib/auth/staff';
 import { isSafeImageSrc, isSameOriginPath } from '@/lib/content/sanitize';
 import { TAGS } from '@/lib/data/content';
 import { env } from '@/lib/env';
+import { daysUntil, splitTitle } from '@/lib/site/hero';
 import { SETTINGS_TAG } from '@/lib/site/settings';
 import { serverDb } from '@/lib/supabase/server';
 import type { Json } from '@/types/database';
@@ -68,6 +69,7 @@ const SCHEMAS = {
     .object({
       enabled: z.boolean(),
       title: text(70, 'Título'),
+      highlight: text(40, 'Palavras em destaque'),
       lead: text(120, 'Frase de apoio'),
       text: text(320, 'Texto'),
       button_label: text(40, 'Texto do botão'),
@@ -75,11 +77,15 @@ const SCHEMAS = {
       link_label: text(40, 'Texto do link'),
       link_url: text(200, 'Endereço do link').refine((v) => v === '' || isSameOriginPath(v), 'Endereço do link: use uma página deste site, começando com /. Ex.: /blog/reforma-tributaria'),
       image_url: text(500, 'Imagem').refine(
-        (v) => v === '' || (isSafeImageSrc(v) && v.startsWith(`${env.supabaseUrl}/storage/v1/object/public/`)),
+        (v) => v === '' || (isSafeImageSrc(v) && (v.startsWith('/images/') || v.startsWith(`${env.supabaseUrl}/storage/v1/object/public/`))),
         'Imagem inválida. Envie a imagem pelo próprio painel.',
       ),
       image_alt: text(300, 'Descrição da imagem'),
+      deadline_date: text(10, 'Data da contagem').refine((v) => v === '' || daysUntil(v) !== null, 'Data da contagem inválida.'),
+      deadline_label: text(90, 'O que acontece nessa data'),
     })
+    .refine((v) => !v.highlight || splitTitle(v.title, v.highlight).mark, 'Palavras em destaque: copie um trecho que esteja no título, igual.')
+    .refine((v) => !v.deadline_date === !v.deadline_label, 'Para mostrar a contagem de dias, preencha a data e o que acontece nela. Para não mostrar, deixe os dois vazios.')
     .refine((v) => !v.enabled || (v.title && v.button_label && v.whatsapp_message), 'Para ligar o banner, preencha o título, o texto do botão e a mensagem do WhatsApp.')
     .refine((v) => !v.link_url === !v.link_label, 'Para mostrar o link, preencha o texto e o endereço. Para não mostrar, deixe os dois vazios.'),
 } as const;

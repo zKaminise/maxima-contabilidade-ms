@@ -10,6 +10,8 @@ export type Draft = {
   excerpt: string;
   seo_title: string;
   seo_description: string;
+  /** Código de uma foto de COVERS. A IA só escolhe da lista, nunca manda imagem. */
+  capa?: string;
   blocks: { type: 'titulo' | 'paragrafo' | 'lista'; text: string; items: string[] }[];
 };
 

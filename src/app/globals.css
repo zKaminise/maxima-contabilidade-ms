@@ -670,7 +670,42 @@
     transform: scaleX(1);
   }
 
-  /* Abertura da home: a foto da equipe sobe de baixo para cima, uma vez, ao carregar. */
+  /* Abertura da home: o destaque do título cabe inteiro na coluna, seja qual for o tamanho dele. */
+  .hero-mark {
+    font-size: min(4.6rem, calc((100vw - 2 * var(--gutter)) / (var(--mark-word) * 0.57)));
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+  }
+  .hero-rest,
+  .hero-title {
+    font-size: clamp(1.85rem, 7.6vw, 3rem);
+    line-height: 1.06;
+  }
+  .hero-mark + .hero-rest {
+    margin-top: 0.3em;
+  }
+  .hero-title {
+    font-size: clamp(2.2rem, 9.4vw, 4rem);
+    line-height: 1;
+    margin-top: 0;
+  }
+  /* No desktop, a foto ocupa a direita e nasce do marinho: o texto fica sempre sobre fundo liso ou quase. */
+  @media (min-width: 64rem) {
+    .hero-mark {
+      font-size: clamp(3.4rem, calc(min(66vw, 60rem) / (var(--mark-line) * 0.53)), 7.6rem);
+    }
+    .hero-rest {
+      font-size: clamp(2.3rem, 3.7vw, 3.4rem);
+    }
+    .hero-title {
+      font-size: clamp(3.2rem, 5vw, 4.8rem);
+    }
+    .hero-side {
+      width: 52vw;
+      mask-image: linear-gradient(to right, transparent 6%, rgb(0 0 0 / 0.22) 46%, #000 82%);
+    }
+  }
+  /* Abertura da home: a foto sobe de baixo para cima, uma vez, ao carregar. */
   .hero-reveal {
     animation: hero-reveal 1000ms var(--ease-out) both;
   }

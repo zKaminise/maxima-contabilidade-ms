@@ -1,12 +1,13 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowLeftRight, ArrowRight, Building2, Check, Phone } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { ArticleCard } from '@/components/site/article-card';
 import { ContactBand } from '@/components/site/contact-band';
 import { FaqList } from '@/components/site/faq-list';
 import { formatNumber } from '@/components/site/format';
 import { GlossarySearchForm } from '@/components/site/glossary-search-form';
 import { GoogleReviews } from '@/components/site/google-reviews';
+import { HomeHero } from '@/components/site/home-hero';
 import { SpecialtyStory } from '@/components/site/specialty-story';
 import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { getFaq, getLatestArticles, getLetterCounts } from '@/lib/data/content';
@@ -14,8 +15,6 @@ import { GLOSSARY_LETTERS } from '@/lib/content/text';
 import { HELP_OPTIONS, SERVICES } from '@/lib/site/content';
 import { pageMetadata } from '@/lib/site/seo';
 import { getSiteSettings, whatsappTextUrl, whatsappUrl } from '@/lib/site/settings';
-
-const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
 
 export const metadata = pageMetadata({
   // Na aba do navegador aparece só o nome; ao compartilhar o link, o título completo.
@@ -38,99 +37,10 @@ export default async function HomePage() {
   ]);
   const totalTerms = Object.values(letterCounts).reduce((a, b) => a + b, 0);
   const foundedYear = settings.company.founded_at.slice(0, 4);
-  // Assunto do momento, escolhido pela equipe em Configurações. Sem ele, a abertura padrão.
-  const topic = settings.hero.enabled && settings.hero.title ? settings.hero : null;
 
   return (
     <>
-      {/* Abertura: o título ocupa a largura toda; embaixo, a ação à esquerda e a foto da equipe até a borda direita. */}
-      <section className="on-navy relative isolate overflow-hidden bg-shade text-on-navy">
-        <div className="container-site lg:grid xl:min-h-[min(calc(100svh-4.5rem),60rem)] lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:gap-x-10">
-          <h1
-            className={`pt-9 text-on-navy lg:col-span-12 lg:pb-10 lg:pt-12 ${
-              topic && topic.title.length > 34
-                ? 'max-w-[24ch] text-[clamp(2.1rem,8.4vw,3.6rem)] leading-[1] lg:text-[clamp(3.4rem,5.2vw,5.2rem)]'
-                : 'text-[clamp(2.3rem,10.4vw,4.6rem)] leading-[0.98] lg:text-[clamp(4.6rem,7.7vw,7.6rem)] lg:leading-[0.94]'
-            }`}
-          >
-            {topic ? topic.title : 'Contabilidade em Campo Grande'}
-          </h1>
-          <div className="flex flex-col pb-10 pt-6 lg:col-span-5 lg:pb-12 lg:pt-0">
-            {topic ? (
-              <>
-                {topic.lead ? (
-                  <p className="max-w-[30ch] font-display text-[clamp(1.35rem,2vw,1.75rem)] leading-[1.18] text-on-navy">{topic.lead}</p>
-                ) : null}
-                {topic.text ? (
-                  <p className="mt-4 max-w-lg whitespace-pre-line text-[1.05rem] leading-relaxed text-on-navy-muted first:mt-0">{topic.text}</p>
-                ) : null}
-              </>
-            ) : (
-              <>
-                <p className="max-w-[27ch] font-display text-[clamp(1.35rem,2vw,1.75rem)] leading-[1.18] text-on-navy">
-                  Contabilidade consultiva para abrir, organizar e fazer crescer a sua empresa.
-                </p>
-                <p className="mt-4 max-w-lg text-[1.05rem] leading-relaxed text-on-navy-muted">
-                  Cuidamos dos impostos, da folha e do Imposto de Renda, e orientamos as suas decisões. Com atenção especial
-                  à saúde, ao agro, às entidades sem fins lucrativos e às pequenas empresas.
-                </p>
-              </>
-            )}
-
-            {/* O botão geral do WhatsApp fica no cabeçalho do site; aqui, os dois atalhos mais pedidos. */}
-            {topic ? (
-              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a href={whatsappTextUrl(settings, topic.whatsapp_message)} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                  <WhatsappIcon size={19} />
-                  {topic.button_label}
-                  <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
-                </a>
-                {topic.link_url ? (
-                  <Link href={topic.link_url} className="link-double inline-flex min-h-11 items-center font-semibold text-on-navy">
-                    {topic.link_label}
-                  </Link>
-                ) : null}
-              </div>
-            ) : (
-            <div className="mt-7 grid max-w-lg gap-3 sm:grid-cols-2 lg:max-xl:grid-cols-1">
-              <a href={whatsappUrl(settings, 'open_company')} className="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                <Building2 aria-hidden size={18} />
-                Abrir minha empresa
-                <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
-              </a>
-              <a href={whatsappUrl(settings, 'change_accountant')} className="btn btn-outline" target="_blank" rel="noopener noreferrer">
-                <ArrowLeftRight aria-hidden size={18} />
-                Trocar de contador
-                <span className="sr-only"> (WhatsApp, abre em nova aba)</span>
-              </a>
-            </div>
-            )}
-            <p className="mt-3 flex flex-wrap items-center gap-x-2 text-[0.95rem] text-on-navy-muted">
-              Prefere ligar?
-              <a href={`tel:${settings.contact.phone_e164}`} className="link-double inline-flex min-h-11 items-center gap-1.5 font-semibold text-on-navy">
-                <Phone aria-hidden size={15} />
-                {settings.contact.phone}
-              </a>
-              <span>Atendimento de {lowerFirst(settings.hours.label)}</span>
-            </p>
-          </div>
-
-          <figure className="hero-reveal relative mx-[calc(var(--gutter)*-1)] aspect-[16/10] overflow-hidden bg-ink lg:col-span-7 lg:mx-0 lg:mr-[calc(max(var(--gutter),(100vw-var(--max))/2)*-1)] lg:max-xl:aspect-video lg:max-xl:self-end xl:aspect-auto xl:min-h-[26rem]">
-            <Image
-              src={topic?.image_url || '/images/equipe/equipe-logo.webp'}
-              alt={
-                topic?.image_url
-                  ? topic.image_alt
-                  : 'Equipe da Máxima Assessoria Contábil em frente ao logotipo do escritório, todos com a camisa da empresa'
-              }
-              fill
-              priority
-              sizes="(min-width: 1024px) 66vw, 100vw"
-              className="hero-photo object-cover object-[50%_40%]"
-            />
-          </figure>
-        </div>
-      </section>
+      <HomeHero settings={settings} />
 
       {/* Atalhos para o WhatsApp: quatro pedidos em letra grande, cada um com a mensagem pronta. */}
       <section aria-labelledby="ajuda">

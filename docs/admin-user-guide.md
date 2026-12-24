@@ -72,10 +72,14 @@ Federal de Contabilidade, escolhe as que interessam aos clientes do escritório 
 Em cada sugestão, clique em **Ler o artigo** e depois em:
 
 - **Aprovar**: publica na hora.
-- **Editar**: abre o artigo no editor. Mude o que quiser, inclua uma imagem de capa e clique em **Publicar agora**.
+- **Editar**: abre o artigo no editor. Mude o que quiser, troque a capa se preferir outra e clique em **Publicar agora**.
 - **Negar**: exclui o artigo. O robô não sugere a mesma notícia de novo.
 
 Um aviso amarelo mostra o que a conferência automática estranhou, por exemplo um número que não está na notícia.
+
+Todo artigo do robô já vem com uma **imagem de capa** ligada ao assunto, escolhida entre 41 fotos do site, sem repetir as
+últimas usadas. Para trocar, clique em **Editar** e, em *Imagem de capa*, use **Já enviadas** ou envie outra. Um artigo
+sem capa também nunca fica vazio: o site mostra uma foto do assunto.
 
 **Regras do robô** (só administradores; clique em **Salvar regras** depois de mudar):
 
@@ -175,8 +179,14 @@ fiscais na mesa". Evite "imagem", "foto" ou o nome do arquivo.
 Serve para destacar o assunto do momento e levar a pessoa ao WhatsApp.
 
 1. Clique em um modelo (Reforma tributária, CNPJ técnico, Dívidas do MEI...) ou escreva o seu texto.
-2. Se quiser, envie uma imagem e indique um artigo do blog em **Link para ler mais**.
-3. Marque **Mostrar o assunto do momento no banner** e clique em **Salvar**.
+2. Em **Palavras em destaque**, copie um trecho do título (por exemplo, `Reforma tributária`). Ele fica em dourado e, se
+   for o começo do título, em letra bem maior. O quadro azul logo abaixo mostra como fica. Destaques de uma a três palavras
+   têm mais impacto.
+3. Se o assunto tem prazo, preencha a **Contagem de dias**: a data e o que acontece nela. A faixa dourada mostra "Faltam 67
+   dias" e diminui sozinha. Depois da data ela some, mas o resto do banner continua: lembre de trocar o texto.
+4. Se quiser, envie uma imagem (o assunto da foto deve estar no meio ou à direita) e indique um artigo do blog em **Link
+   para ler mais**.
+5. Marque **Mostrar o assunto do momento no banner** e clique em **Salvar**.
 
 Quando o assunto passar, desmarque e salve: volta o banner normal e o texto fica guardado.
 

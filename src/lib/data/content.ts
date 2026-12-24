@@ -1,5 +1,6 @@
 import 'server-only';
 import { cacheLife, cacheTag } from 'next/cache';
+import { COVER_HEIGHT, COVER_WIDTH, coverUrl, pickCover } from '@/lib/content/covers';
 import { publicDb } from '@/lib/supabase/public';
 import { definitionOrFirstParagraph, isWeakDefinition } from '@/lib/content/analysis';
 import { isDoc, type Doc, EMPTY_DOC } from '@/lib/content/types';
@@ -38,8 +39,16 @@ export type ArticleCard = {
   featured: boolean;
   cover_alt: string | null;
   category: { id: string; name: string; slug: string } | null;
-  cover: { public_url: string; width: number | null; height: number | null; alt_text: string } | null;
+  /** Nunca vazia: sem capa própria, entra uma foto do site ligada ao assunto. */
+  cover: { public_url: string; width: number | null; height: number | null; alt_text: string };
 };
+
+function withCover<T extends ArticleCard>(row: T): T {
+  if (row.cover) return row;
+  const cover = pickCover({ slug: row.slug, title: row.title, excerpt: row.excerpt, category: row.category?.name });
+  return { ...row, cover_alt: null, cover: { public_url: coverUrl(cover.id), width: COVER_WIDTH, height: COVER_HEIGHT, alt_text: cover.alt } };
+}
+const withCovers = (rows: unknown) => ((rows ?? []) as ArticleCard[]).map((row) => withCover(row));
 
 export type ArticleDetail = ArticleCard & {
   content_json: Doc;
@@ -99,7 +108,7 @@ export async function getLatestArticles(limit = 3): Promise<ArticleCard[]> {
     .order('published_at', { ascending: false })
     .limit(limit);
   if (error) console.error('getLatestArticles', error.message);
-  return (data ?? []) as unknown as ArticleCard[];
+  return withCovers(data);
 }
 
 export async function listArticles(params: { query?: string; categoryId?: string; page: number; perPage: number }) {
@@ -121,7 +130,7 @@ export async function listArticles(params: { query?: string; categoryId?: string
   const total = Number(hits?.[0]?.total_count ?? 0);
   if (!ids.length) return { items: [] as ArticleCard[], total };
   const { data } = await db.from('articles').select(ARTICLE_CARD).in('id', ids);
-  const byId = new Map(((data ?? []) as unknown as ArticleCard[]).map((a) => [a.id, a]));
+  const byId = new Map(withCovers(data).map((a) => [a.id, a]));
   return { items: ids.map((id) => byId.get(id)).filter(Boolean) as ArticleCard[], total };
 }
 
@@ -142,7 +151,7 @@ export async function getArticle(slug: string): Promise<ArticleDetail | null> {
     .maybeSingle();
   if (error) console.error('getArticle', error.message);
   if (!data) return null;
-  const article = data as unknown as ArticleDetail;
+  const article = withCover(data as unknown as ArticleDetail);
   return { ...article, content_json: isDoc(article.content_json) ? article.content_json : EMPTY_DOC };
 }
 
@@ -175,7 +184,7 @@ export async function getRelatedArticles(articleId: string, categoryId: string |
     .limit(limit);
   if (categoryId) query = query.eq('category_id', categoryId);
   const { data } = await query;
-  return (data ?? []) as unknown as ArticleCard[];
+  return withCovers(data);
 }
 
 // ---------------------------------------------------------------------------

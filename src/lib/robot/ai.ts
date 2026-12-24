@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { zodOutputFormat } from '@anthropic-ai/sdk/helpers/zod';
 import { z } from 'zod';
+import { COVERS } from '@/lib/content/covers';
 import { checkDraft, type Draft, dayFormat, draftText } from './article';
 import type { NewsItem } from './sources';
 
@@ -86,6 +87,9 @@ Texto
 
 Título: até 90 caracteres, diz o fato e não faz suspense. Resumo: até 250 caracteres. seo_title: até 55. seo_description: até 140.
 
+Capa: em capa, copie o código da foto que melhor mostra o assunto do artigo e quem é afetado. Não use uma das recentes, se a mensagem listar alguma. Fotos:
+${COVERS.map((c) => `${c.id}: ${c.about}`).join('\n')}
+
 ${DATA_RULE}`;
 
 const PickSchema = z.object({
@@ -99,6 +103,7 @@ const DraftSchema = z.object({
   excerpt: z.string(),
   seo_title: z.string(),
   seo_description: z.string(),
+  capa: z.string(),
   blocks: z.array(z.object({ type: z.enum(['titulo', 'paragrafo', 'lista']), text: z.string(), items: z.array(z.string()) })),
 });
 
@@ -177,11 +182,12 @@ export function createWriter(apiKey: string) {
       });
     },
 
-    async write(item: NewsItem, text: string, now = new Date()): Promise<Written | null> {
+    async write(item: NewsItem, text: string, now = new Date(), recentCovers: string[] = []): Promise<Written | null> {
       const source = `${item.title}\n${item.publishedAt.slice(0, 10).split('-').reverse().join('/')}\n${text}`;
       const base = `Hoje é ${dayFormat.format(now)}.\n\n<noticia fonte="${item.source}" publicada="${item.publishedAt.slice(0, 10)}">\n${item.title}\n\n${text}\n</noticia>`;
+      const covers = recentCovers.length ? `\n\nCapas recentes: ${recentCovers.join(', ')}.` : '';
       const check = async (d: Draft) => [...checkDraft(d, source), ...(await review(d, base))];
-      const first = await ask(WRITE_SYSTEM, `${base}\n\nEscreva o artigo.`, DraftSchema, 10_000, 'medium');
+      const first = await ask(WRITE_SYSTEM, `${base}${covers}\n\nEscreva o artigo.`, DraftSchema, 10_000, 'medium');
       if (!first) return null;
       if (!first.pode_escrever) return { refused: first.motivo };
       const problems = await check(first);
@@ -189,7 +195,7 @@ export function createWriter(apiKey: string) {
       // Uma segunda chance com o problema apontado. Fica a versão com menos avisos.
       const second = await ask(
         WRITE_SYSTEM,
-        `${base}\n\nUma versão anterior foi recusada na conferência por estes problemas: ${problems.join('; ')}. Escreva o artigo de novo sem eles.`,
+        `${base}${covers}\n\nUma versão anterior foi recusada na conferência por estes problemas: ${problems.join('; ')}. Escreva o artigo de novo sem eles.`,
         DraftSchema,
         10_000,
         'medium',

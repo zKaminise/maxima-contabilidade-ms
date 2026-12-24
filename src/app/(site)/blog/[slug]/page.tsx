@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<'/blog/[slug]'>) {
     title: article.seo_title || article.title,
     description: summarize(article.seo_description || article.excerpt, 160),
     path: `/blog/${article.slug}`,
-    image: article.cover?.public_url,
+    image: article.cover.public_url,
     type: 'article',
     publishedTime: article.published_at,
     modifiedTime: article.updated_at,
@@ -97,17 +97,15 @@ async function Article({ params }: { params: PageProps<'/blog/[slug]'>['params']
           </aside>
           <div className="lg:col-span-8 lg:row-start-1">
             {/* A capa entra inteira na coluna de leitura: várias têm texto e logo que não podem ser cortados. */}
-            {article.cover ? (
-              <Image
-                src={article.cover.public_url}
-                alt={article.cover_alt || article.cover.alt_text || ''}
-                width={article.cover.width ?? 1600}
-                height={article.cover.height ?? 900}
-                priority
-                sizes="(min-width: 1024px) 50rem, 100vw"
-                className="mb-10 h-auto w-full"
-              />
-            ) : null}
+            <Image
+              src={article.cover.public_url}
+              alt={article.cover_alt || article.cover.alt_text || ''}
+              width={article.cover.width ?? 1600}
+              height={article.cover.height ?? 900}
+              priority
+              sizes="(min-width: 1024px) 50rem, 100vw"
+              className="mb-10 h-auto w-full"
+            />
             <RichText doc={article.content_json} />
             <ContentNotice
               publishedAt={article.published_at}
@@ -144,7 +142,7 @@ async function Article({ params }: { params: PageProps<'/blog/[slug]'>['params']
           dateModified: article.updated_at,
           inLanguage: 'pt-BR',
           mainEntityOfPage: absoluteUrl(`/blog/${article.slug}`),
-          image: article.cover ? [article.cover.public_url] : undefined,
+          image: [new URL(article.cover.public_url, absoluteUrl('/')).href],
           author: article.author_name
             ? { '@type': 'Person', name: article.author_name }
             : { '@type': 'Organization', name: SITE_NAME, '@id': absoluteUrl('/#organizacao') },

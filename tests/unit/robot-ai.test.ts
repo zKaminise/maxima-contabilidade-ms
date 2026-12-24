@@ -42,16 +42,17 @@ describe('escolha das notícias', () => {
 });
 
 describe('escrita do artigo', () => {
-  const draft = (text: string) => ({ pode_escrever: true, motivo: '', title: 'Guia do MEI', excerpt: 'Resumo', seo_title: 'Guia', seo_description: 'Resumo', blocks: [{ type: 'paragrafo', text, items: [] }] });
+  const draft = (text: string) => ({ pode_escrever: true, motivo: '', title: 'Guia do MEI', excerpt: 'Resumo', seo_title: 'Guia', seo_description: 'Resumo', capa: 'cabeleireira', blocks: [{ type: 'paragrafo', text, items: [] }] });
   const error = { erros: [{ trecho: 'foi reaberto', explicacao: 'Ainda vai reabrir.' }] };
 
   it('reescreve quando a segunda leitura aponta erro de fato', async () => {
     const answers = [draft('O sistema foi reaberto.'), error, draft('O sistema será reaberto.'), { erros: [] }];
     const calls = vi.fn<typeof fetch>(async () => reply(answers.shift()));
     vi.stubGlobal('fetch', calls);
-    const out = await createWriter('chave-de-teste').write(item, 'O sistema será reaberto.', new Date('2026-12-24T15:00:00Z'));
+    const out = await createWriter('chave-de-teste').write(item, 'O sistema será reaberto.', new Date('2026-12-24T15:00:00Z'), ['lojista']);
     expect(out).toMatchObject({ problems: [], draft: { blocks: [{ text: 'O sistema será reaberto.' }] } });
     expect(String(calls.mock.calls[0][1]?.body)).toContain('Hoje é 24/12/2026');
+    expect(String(calls.mock.calls[0][1]?.body)).toContain('Capas recentes: lojista.');
   });
 
   it('avisa a equipe quando o erro continua', async () => {

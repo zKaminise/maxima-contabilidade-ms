@@ -8,6 +8,7 @@ import { publishProblems } from '@/lib/content/schemas';
 import { TAGS } from '@/lib/data/content';
 import { REDIRECTS_TAG } from '@/lib/data/redirects';
 import { createWriter } from '@/lib/robot/ai';
+import { registerCovers } from '@/lib/robot/covers';
 import { runRobot, type RunResult } from '@/lib/robot/run';
 import { robotSecret, robotSecretHash } from '@/lib/robot/secret';
 import { publicDb } from '@/lib/supabase/public';
@@ -47,6 +48,7 @@ export async function saveRobotRulesAction(raw: RobotRules): Promise<ActionResul
       p_secret_hash: robotSecretHash() ?? undefined,
     });
     if (error) throw error;
+    await registerCovers(db);
     return undefined;
   });
 }
@@ -61,6 +63,7 @@ export async function runRobotNowAction(): Promise<ActionResult<RunResult>> {
     const { data: connected, error } = await db.rpc('blog_robot_connected', { p_secret: secret });
     if (error) throw error;
     if (!connected) throw new ActionError('Salve as regras uma vez para ligar o robô e tente de novo.');
+    await registerCovers(await serverDb());
     const result = await runRobot({ db, secret, writer: createWriter(process.env.ANTHROPIC_API_KEY!.trim()), origin: 'painel' });
     if (result.published) updateTag(TAGS.articles);
     return result;

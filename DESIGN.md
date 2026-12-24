@@ -270,8 +270,8 @@ Newsreader no painel. A utilidade `font-display` aplica Archivo a 114% de largur
 
 - **Grade:** 12 colunas, largura máxima de 76rem (`container`), margens laterais `clamp(1.25rem, 4vw, 3rem)`. Alinhamento à esquerda.
 - **Ritmo das faixas:** `py-16` (4rem) no celular e `py-20` a `py-24` (5 a 6rem) no desktop; a avaliação em destaque vai a 7rem. As faixas alternam papel, concreto e marinho, e uma seção grande de pouco texto (abertura, especialidades, avaliação) é seguida de uma compacta.
-- **Abertura da home (1440):** campo `shade` com altura mínima `min(100svh - 4.5rem, 60rem)`. O H1 "Contabilidade em Campo Grande" ocupa a largura toda em duas linhas. Embaixo, 5 colunas com a promessa, o texto, "Abrir minha empresa" (dourado), "Trocar de contador" (contorno) e o telefone; à direita, a foto da equipe em 7 colunas até a borda da tela e o pé da faixa. O botão geral do WhatsApp fica só no cabeçalho do site. Com um assunto do momento ligado em Configurações, o H1 vira o título do assunto (acima de 34 letras, em corpo menor), com um botão dourado de WhatsApp específico e, se houver, um link; a imagem pode ser trocada.
-- **Celular (390):** H1, texto e botões empilhados sobre `shade`; a foto vem logo abaixo, de borda a borda (16:10).
+- **Abertura da home (1440):** campo `shade` com altura `min(100svh - 10.5rem, 46rem)` e uma faixa `sun` embaixo. O título manda: o destaque (`.hero-mark`) em `sun`, numa linha só, com o corpo calculado para ocupar até 60rem; o resto em branco, uma frase por linha. Depois, frase de apoio, texto e o botão grande. A foto ocupa 52% à direita e nasce do marinho por máscara. A faixa dourada mostra a contagem de dias do assunto do momento (ou "Prefere ligar?"), o telefone e o horário. Título, destaque, contagem e foto vêm de Configurações; sem assunto, "Contabilidade" é o destaque de "Contabilidade em Campo Grande". O botão geral do WhatsApp fica só no cabeçalho do site.
+- **Celular (390):** destaque com uma palavra por linha se preciso, sempre dentro da margem; texto e botão de largura inteira sobre `shade`, a faixa dourada e, por último, a foto de borda a borda (16:10).
 - **Cabeçalho das páginas internas:** campo `shade` com fio inferior `sun` de 3px. A partir de `lg`, o texto ocupa a esquerda (o conteúdo reserva 42% à direita) e a foto do tema ocupa 46% à direita, fundida ao marinho por máscara (transparente na borda esquerda, inteira a partir de 38%). No celular, a foto vira uma faixa no alto (16:7; 16:5 a partir de `sm`) que se apaga para baixo; o texto fica sempre sobre marinho liso.
 - **Listas no lugar de cartões:** serviços são tabelas com fios; especialidades são a rolagem com foto (`SpecialtyStory`, home) ou uma faixa única de quatro painéis (`SpecialtyPanels`, Serviços); atalhos do WhatsApp são quatro linhas em letra grande, com o título da seção à esquerda.
 - **Artigos e verbetes:** coluna de leitura única de 68 caracteres; sumário à direita em telas largas.
@@ -319,7 +319,7 @@ Para linhas e guichês clicáveis (atalhos do WhatsApp, canais de Contato). No h
 (`scaleX`, 560ms); a seta anda 4px. Sem estampa. No foco por teclado aparece inteiro.
 
 ### Abertura da home (`.hero-reveal`, `.hero-photo`)
-A foto da equipe sobe de baixo para cima uma vez (`clip-path`, 1s, `--ease-out`). Enquanto a faixa sai da tela, a foto
+A foto sobe de baixo para cima uma vez (`clip-path`, 1s, `--ease-out`). Enquanto a faixa sai da tela, a foto
 desce 7% e amplia até 108% (`animation-timeline: scroll()`), só onde o navegador suporta e sem movimento reduzido.
 
 ### Rolagem das especialidades (`SpecialtyStory`)
@@ -411,9 +411,9 @@ botões de 6px para o site. Uma mudança no painel é um projeto à parte.
 - **Don't** usar texto com gradiente.
 - **Don't** usar emoji como ícone; os ícones são Lucide e o símbolo do WhatsApp em SVG.
 - **Don't** usar treliça, aros dourados, bolinhas ou qualquer estampa decorativa em fundos, fotos, cartões ou hovers (pedido da cliente).
-- **Don't** pôr texto sobre a foto do banner; ele fica sempre sobre marinho liso.
+- **Don't** pôr texto sobre a foto do banner; ele fica sobre marinho liso. Só o fim do destaque da home pode avançar sobre a parte da foto com até 22% de opacidade (contraste acima de 4:1 mesmo com foto branca).
 - **Don't** inventar dados de cliente: nada de nota geral ou quantidade de avaliações, depoimentos, selos, número de clientes ou logotipos de clientes. Só entram avaliações reais enviadas pela cliente (hoje, as seis de `GOOGLE_REVIEWS`); nota geral e contagem só com link do perfil (veja `docs/client-validation.md`).
-- **Don't** usar o dourado sol como texto sobre fundo claro nem como fundo de seção.
+- **Don't** usar o dourado sol como texto sobre fundo claro nem como fundo de seção. A única faixa dourada é a do pé da abertura da home.
 - **Don't** trazer de volta ao site a serifa Newsreader, a Schibsted Grotesk, os painéis lilás ou o sublinhado duplo como assinatura de título.
 - **Don't** usar sombras deslocadas e duras nem sombra como enfeite fora dos quatro papéis de Elevation & Depth.
 - **Don't** aplicar o visual do site ao painel.

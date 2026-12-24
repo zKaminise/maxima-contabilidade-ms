@@ -381,6 +381,7 @@ export function ContentEditor({
                 </select>
               </Panel>
               <Panel title="Imagem de capa">
+                {cover ? null : <p className="mb-3 text-sm text-muted">Se você não escolher uma capa, o site mostra uma foto ligada ao assunto do artigo.</p>}
                 <CoverInput
                   cover={cover}
                   alt={data.cover_alt ?? ''}

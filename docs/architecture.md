@@ -81,6 +81,10 @@ botão "Buscar notícias agora" ───┴► runRobot ► lê 5 fontes ► IA
   apontados pela segunda leitura da IA. A IA tem uma
   segunda chance; se o problema continuar, o artigo espera uma pessoa mesmo no modo automático. A conferência não
   garante que o texto está certo: ela só pega esses erros.
+- **Capa** (`src/lib/content/covers.ts`, `robot/covers.ts`): a IA copia o código de uma das 41 fotos do site. Código
+  desconhecido ou foto já usada nos últimos artigos cai na escolha por palavras do título. As fotos entram em
+  `media_assets` (bucket `site`) quando a equipe salva as regras ou busca notícias; sem isso, o artigo vai sem
+  `cover_image_id` e `lib/data/content.ts` escolhe a capa na leitura, como em qualquer artigo sem capa.
 - **Fonte citada**: o último parágrafo de cada artigo leva à notícia original.
 - No plano Hobby da Vercel a busca pode atrasar até 15 minutos.
 

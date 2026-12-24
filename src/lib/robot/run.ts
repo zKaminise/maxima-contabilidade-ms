@@ -1,7 +1,9 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { chooseCover } from '@/lib/content/covers';
 import type { Database, Json } from '@/types/database';
 import { RobotError, type Category, type Writer } from './ai';
 import { toArticleData } from './article';
+import { loadCovers } from './covers';
 import { fetchFullText, fetchNews, MIN_SOURCE_CHARS, type NewsItem } from './sources';
 
 type Db = SupabaseClient<Database>;
@@ -25,7 +27,7 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
 
 export async function runRobot(
   { db, secret, writer, origin }: { db: Db; secret: string; writer: Writer; origin: 'agenda' | 'painel' },
-  io = { fetchNews, fetchFullText, now: () => new Date() },
+  io = { fetchNews, fetchFullText, loadCovers, now: () => new Date() },
 ): Promise<RunResult> {
   const started = io.now().getTime();
   const { data, error } = await db.rpc('blog_robot_start', { p_secret: secret, p_origin: origin });
@@ -64,6 +66,8 @@ export async function runRobot(
 
       const queue = choices.filter((c) => c.relevant).sort((a, b) => b.score - a.score);
       let slots = ctx.remaining;
+      const covers = queue.length ? await io.loadCovers(db) : { ids: new Map<string, string>(), recent: [] };
+      const used = new Set(covers.recent);
 
       const worker = async () => {
         while (queue.length && slots > 0 && io.now().getTime() - started < TIME_BUDGET_MS) {
@@ -93,7 +97,7 @@ export async function runRobot(
           await skip([{ item, note: 'Notícia curta demais para virar artigo.' }]);
           return null;
         }
-        const written = await writer.write(item, text, io.now());
+        const written = await writer.write(item, text, io.now(), [...used]);
         if (!written) {
           await skip([{ item, note: 'A IA não conseguiu escrever este artigo.' }]);
           return null;
@@ -102,10 +106,15 @@ export async function runRobot(
           await skip([{ item, note: written.refused || 'Sem informação suficiente.' }]);
           return null;
         }
+        const article = toArticleData(written.draft, item, categoryId, io.now());
+        // Todo artigo sai com foto. Se ela ainda não está na biblioteca, o site escolhe uma pelo título.
+        const cover = chooseCover(written.draft.capa, { ...article, category: ctx.categories.find((c) => c.id === categoryId)?.name }, used);
+        used.add(cover.id);
+        const coverId = covers.ids.get(cover.id);
         const { data: result, error: saveError } = await db.rpc('blog_robot_save', {
           p_secret: secret,
           p_source: { url: item.url, title: item.title, source: item.source, published_at: item.publishedAt },
-          p_data: toArticleData(written.draft, item, categoryId, io.now()) as unknown as Json,
+          p_data: { ...article, ...(coverId ? { cover_image_id: coverId, cover_alt: cover.alt } : {}) } as unknown as Json,
           p_note: written.problems.length ? `Confira antes de publicar: ${written.problems.join('; ')}.`.slice(0, 500) : undefined,
         });
         if (saveError) throw saveError;

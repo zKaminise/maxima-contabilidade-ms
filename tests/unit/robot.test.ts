@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
+import { COVERS } from '@/lib/content/covers';
 import type { Writer } from '@/lib/robot/ai';
 import { checkDraft, clip, copiedPassage, toArticleData, unsupportedNumbers, type Draft } from '@/lib/robot/article';
+import type { CoverLibrary } from '@/lib/robot/covers';
 import { runRobot } from '@/lib/robot/run';
 import { htmlToText, parseFeed, SOURCES, type NewsItem } from '@/lib/robot/sources';
 
@@ -119,7 +121,7 @@ describe('montagem do artigo', () => {
 });
 
 describe('busca', () => {
-  function setup(start: Record<string, unknown>, writer: Partial<Writer> = {}) {
+  function setup(start: Record<string, unknown>, writer: Partial<Writer> = {}, covers: CoverLibrary = { ids: new Map(), recent: [] }) {
     const calls: { name: string; args: Record<string, unknown> }[] = [];
     let saved = 0;
     const db = {
@@ -136,7 +138,7 @@ describe('busca', () => {
       write: vi.fn(async () => ({ draft: draft(), problems: [] as string[] })),
       ...writer,
     };
-    const io = { fetchNews: async () => ({ items: [1, 2, 3, 4, 5].map((n) => item(n)), failed: [] }), fetchFullText: async (i: NewsItem) => i.text, now: () => NOW };
+    const io = { fetchNews: async () => ({ items: [1, 2, 3, 4, 5].map((n) => item(n)), failed: [] }), fetchFullText: async (i: NewsItem) => i.text, loadCovers: async () => covers, now: () => NOW };
     const run = () => runRobot({ db: db as never, secret: 's', writer: w as unknown as Writer, origin: 'agenda' }, io);
     return { run, calls, w, named: (n: string) => calls.filter((c) => c.name === n) };
   }
@@ -175,6 +177,23 @@ describe('busca', () => {
     const t = setup({ remaining: 1, auto: true }, { write: vi.fn(async () => ({ draft: draft(), problems: ['números que não estão na notícia: 20'] })) });
     expect(await t.run()).toMatchObject({ created: 1, published: 0 });
     expect(t.named('blog_robot_save')[0].args.p_note).toBe('Confira antes de publicar: números que não estão na notícia: 20.');
+  });
+
+  it('todo artigo sai com capa, sem repetir foto entre os artigos', async () => {
+    const ids = new Map(COVERS.map((c) => [c.id as string, `midia-${c.id}`]));
+    const t = setup({ remaining: 3 }, { write: vi.fn(async () => ({ draft: draft({ capa: 'cabeleireira' }), problems: [] })) }, { ids, recent: ['lojista'] });
+    await t.run();
+    const covers = t.named('blog_robot_save').map((c) => (c.args.p_data as { cover_image_id: string }).cover_image_id);
+    expect(covers).toContain('midia-cabeleireira');
+    expect(covers.every(Boolean)).toBe(true);
+    expect(new Set(covers).size).toBe(3);
+    expect(covers).not.toContain('midia-lojista');
+  });
+
+  it('sem as fotos na biblioteca, salva do mesmo jeito', async () => {
+    const t = setup({ remaining: 1 });
+    expect(await t.run()).toMatchObject({ created: 1, failed: false });
+    expect(t.named('blog_robot_save')[0].args.p_data).not.toHaveProperty('cover_image_id');
   });
 
   it('erro inesperado fecha a busca com mensagem simples', async () => {
