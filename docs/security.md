@@ -46,6 +46,19 @@ O advisor aponta funções `SECURITY DEFINER` executáveis por `anon`/`authentic
 - `search_articles`, `search_glossary`, `glossary_letter_counts`: precisam ler `search_document`, que o `anon` não
   lê por grant; retornam apenas conteúdo publicado e campos públicos.
 - `is_staff`, `is_admin`, funções editoriais: verificam o papel no início e usam `search_path` vazio.
+- `blog_robot_*`: usadas pelo robô do blog, que não tem login. Todas exigem o segredo (abaixo).
+
+### Robô do blog
+
+- A `ANTHROPIC_API_KEY` só existe na Vercel (Production) e só é lida no servidor. O segredo do robô no banco é derivado
+  dela por HMAC (`src/lib/robot/secret.ts`): não há segunda chave para guardar, e o banco conhece só o hash. Trocou a
+  chave da IA, é preciso salvar as regras de novo em `/admin/sugestoes`.
+- Quem descobrisse o segredo só conseguiria criar artigos dentro do limite do dia; não lê nem altera outros dados.
+- A busca agendada é uma função privada da Vercel, sem endereço público.
+- O texto das notícias é tratado como dado não confiável: a IA devolve só texto em campos fixos (sem HTML nem links),
+  o servidor monta o documento, passa por `sanitizeDoc()` e acrescenta o link da fonte. O robô só abre endereços dos
+  domínios das fontes.
+- Só o texto público das notícias e os títulos do blog vão para a IA. Nenhum dado de cliente ou visitante.
 
 ## Conteúdo e XSS
 

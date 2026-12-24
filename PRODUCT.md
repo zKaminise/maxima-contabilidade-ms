@@ -45,7 +45,7 @@ Gente real, com rosto e nome, que atende pelo WhatsApp.
   artigos, FAQ, mensagens prontas do WhatsApp, botão flutuante, painel.
 - Acessibilidade WCAG 2.2 AA e testes E2E com axe em todas as páginas públicas.
 - Repositório público: sem credenciais, backups ou dados pessoais.
-- Não implementar atualização automática de conteúdo contábil por IA.
+- IA só no robô do blog (artigos novos a partir de notícias, com aprovação por padrão). Nunca altera conteúdo existente.
 
 ## Brand Commitments
 

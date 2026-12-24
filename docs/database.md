@@ -14,6 +14,7 @@ As migrações ficam em `supabase/migrations/` e devem ser aplicadas em ordem:
 | `20261208120000_harden_redirect_destination.sql` | Destino de redirecionamento só pode ser caminho do próprio site (sem `//` nem barra invertida) |
 | `20261208130000_limit_two_accounts.sql` | Gatilho em `auth.users` que recusa uma terceira conta |
 | `20261224120000_site_visits.sql` | Contador de acessos: totais por dia, sem dado de visitante |
+| `20261224180000_blog_suggestions.sql` | Sugestões do blog: regras, notícias já vistas, histórico de buscas e funções do robô |
 
 Para aplicar em outro projeto: `npx supabase link --project-ref <ref>` e `npx supabase db push`, ou cole os arquivos
 em ordem no SQL Editor.
@@ -68,6 +69,33 @@ Todas as funções usam `set search_path = ''` e nomes qualificados.
 navegador avisa `/api/contar`, que ignora robôs, a equipe logada e tudo que não for produção, e chama `track_visit`.
 O painel lê `site_visits_summary` em `/admin/acessos`. Sem a migração, o site funciona e a tela avisa que falta ligar.
 `track_visit` é pública (o visitante não tem login): os números servem para acompanhar, não para auditar.
+
+## Sugestões do blog
+
+| Tabela | Para quê |
+| --- | --- |
+| `blog_robot_settings` | Uma linha: busca diária ligada, publicar sem aprovação, máximo por dia (1 a 30; padrão 5) |
+| `blog_robot_key` | Hash SHA-256 do segredo do robô. Sem leitura pela API, nem para a equipe |
+| `blog_suggestions` | Notícias já vistas (`sugerido` com o artigo, `ignorado` com o motivo), para não repetir |
+| `blog_robot_runs` | Histórico das buscas, com mensagem e tokens usados |
+
+A equipe só lê essas tabelas; toda escrita passa por função:
+
+- `save_blog_robot` (admin) salva as regras e o hash; `approve_suggestion` e `deny_suggestion` (equipe) publicam ou
+  excluem (exclusão lógica) um rascunho sugerido.
+- `blog_robot_connected`, `blog_robot_start`, `blog_robot_skip`, `blog_robot_save` e `blog_robot_finish` são do robô.
+  Ele não tem login: a função é executável por `anon`, mas exige o segredo. O banco confere o limite do dia, impede
+  duas buscas ao mesmo tempo, para com 60 sugestões sem resposta e decide se publica. Artigo com aviso da conferência
+  nunca é publicado sozinho.
+
+Ver o gasto do mês com a IA (preço do Haiku 5.5 em 24/12/2026: US$ 0,10 por milhão de tokens de entrada e US$ 0,50 de
+saída):
+
+```sql
+select count(*) buscas, sum(created) artigos,
+       round(sum(input_tokens) * 0.10 / 1e6 + sum(output_tokens) * 0.50 / 1e6, 4) as dolares
+from public.blog_robot_runs where started_at >= date_trunc('month', now());
+```
 
 ## Marcação "pode excluir"
 

@@ -23,7 +23,7 @@ export default async function DashboardPage() {
     return q;
   };
 
-  const [artPub, artDraft, termPub, termDraft, reviewArticles, reviewTerms, recentArticles, recentTerms, scheduled, published] = await Promise.all([
+  const [artPub, artDraft, termPub, termDraft, reviewArticles, reviewTerms, recentArticles, recentTerms, scheduled, published, suggestions] = await Promise.all([
     count('articles', 'published'),
     count('articles', 'draft'),
     count('glossary_terms', 'published'),
@@ -34,6 +34,7 @@ export default async function DashboardPage() {
     db.from('glossary_terms').select('id, term, status, published_at, updated_at').is('deleted_at', null).order('updated_at', { ascending: false }).limit(5),
     db.from('articles').select('id, title, published_at').is('deleted_at', null).eq('status', 'published').gt('published_at', now).order('published_at').limit(5),
     db.from('articles').select('id, title, published_at, original_published_at, last_reviewed_at').is('deleted_at', null).eq('status', 'published').lte('published_at', now).limit(500),
+    db.from('blog_suggestions').select('id, article:articles!inner(id)', { count: 'exact', head: true }).eq('article.status', 'draft').is('article.deleted_at', null),
   ]);
 
   const outdated = (published.data ?? []).flatMap((a) => {
@@ -94,6 +95,14 @@ export default async function DashboardPage() {
           </li>
         ))}
       </ul>
+
+      {suggestions.count ? (
+        <p className="mt-6 rounded-md border border-line bg-white px-5 py-4 text-sm text-ink">
+          <Link href="/admin/sugestoes" className="font-semibold underline">
+            {suggestions.count === 1 ? '1 sugestão de artigo espera' : `${suggestions.count} sugestões de artigo esperam`} a sua decisão
+          </Link>
+        </p>
+      ) : null}
 
       {outdated.length ? (
         <section aria-labelledby="antigos" className="mt-8 rounded-md border border-gold bg-warning-bg px-5 py-4 text-sm text-ink">

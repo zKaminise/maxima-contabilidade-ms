@@ -33,6 +33,16 @@ test('painel exige login e não é indexado', async ({ request }) => {
   expect(login.headers()['x-robots-tag']).toContain('noindex');
 });
 
+test('sugestões do blog exigem login e o robô não atende chamada de fora', async ({ request }) => {
+  const page = await request.get('/admin/sugestoes', { maxRedirects: 0 });
+  expect([302, 303, 307]).toContain(page.status());
+  expect(page.headers()['location']).toContain('/admin/login');
+  for (const method of ['GET', 'POST']) {
+    const res = await request.fetch('/api/robo-do-blog', { method, data: method === 'POST' ? {} : undefined });
+    expect(res.status(), method).toBeGreaterThanOrEqual(400);
+  }
+});
+
 test('não existe página de cadastro público', async ({ request }) => {
   for (const path of ['/admin/cadastro', '/signup', '/admin/signup', '/register']) {
     const res = await request.get(path, { maxRedirects: 0 });

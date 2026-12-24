@@ -9,10 +9,14 @@ import type { Doc, DocNode, Mark } from '@/lib/content/types';
  * Renderiza o JSON do editor como React, sem `dangerouslySetInnerHTML`.
  * Nós desconhecidos são ignorados; URLs são validadas de novo na renderização.
  */
-export function RichText({ doc, className }: { doc: Doc; className?: string }) {
+/** `idPrefix` evita ids repetidos quando a mesma tela mostra vários textos. */
+export function RichText({ doc, className, idPrefix }: { doc: Doc; className?: string; idPrefix?: string }) {
   const toc = buildToc(doc);
   let headingIndex = 0;
-  const headingId = () => toc[headingIndex++]?.id;
+  const headingId = () => {
+    const id = toc[headingIndex++]?.id;
+    return id && idPrefix ? `${idPrefix}-${id}` : id;
+  };
 
   return (
     <div className={['prose-content', className].filter(Boolean).join(' ')}>

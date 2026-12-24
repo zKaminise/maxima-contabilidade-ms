@@ -62,6 +62,24 @@ Novo (rascunho) ──salvar──► rascunho atualizado
   a data da última revisão (quando informada) e um aviso de que regras e prazos mudam.
 - **Exclusão** é lógica (`deleted_at`) e só para administradores; o histórico permanece no banco.
 
+## Robô do blog (Sugestões)
+
+```
+Vercel Schedules (7h, 12h, 17h) ─┐
+botão "Buscar notícias agora" ───┴► runRobot ► lê 5 fontes ► IA escolhe ► IA escreve ► conferência ► banco
+                                                                          rascunho (padrão) ou publicado ◄┘
+```
+
+- **Fontes** (`sources.ts`): Receita Federal, Comitê Gestor do IBS, Agência Sebrae, Agência Brasil (economia) e
+  Conselho Federal de Contabilidade. Notícias de até 5 dias. Ficaram de fora sites cujos termos ou `robots.txt` não
+  permitem esse uso (contadores.cnt.br, Portal Contábeis, Câmara dos Deputados).
+- **IA** (`ai.ts`): Claude Haiku 5.5, uma chamada para escolher entre até 40 notícias e uma por artigo.
+- **Conferência** (`article.ts`): número que não está na notícia ou 14 palavras seguidas iguais às dela. A IA tem uma
+  segunda chance; se o problema continuar, o artigo espera uma pessoa mesmo no modo automático. A conferência não
+  garante que o texto está certo: ela só pega esses dois erros.
+- **Fonte citada**: o último parágrafo de cada artigo leva à notícia original.
+- No plano Hobby da Vercel a busca pode atrasar até 15 minutos.
+
 ## Conteúdo rico
 
 - O editor (Tiptap 3, só extensões open-source) grava JSON. Antes de gravar, `sanitizeDoc()` aplica uma lista de
@@ -96,5 +114,6 @@ obrigatório. O site usa `next/image` com AVIF/WebP.
 | Funções Postgres para o fluxo editorial | Versão, rascunho, snapshot e redirecionamento acontecem numa transação só |
 | Sem formulário de contato | Evita guardar dados pessoais (LGPD); o contato é por WhatsApp, telefone e e-mail |
 | Sem analytics nem cookies de terceiros | Nenhum banner de consentimento necessário; pode ser adicionado depois com aprovação |
+| Haiku 5.5 no robô do blog | O mais barato da Anthropic, escolhido pelo dono do projeto; o modelo é uma constante em `ai.ts` |
 | Sem mapa embutido | Evita cookies e scripts de terceiros; o endereço leva ao Google Maps em nova aba |
 | Fotos e marca no repositório | Imagens institucionais raramente mudam e ficam otimizadas no build |

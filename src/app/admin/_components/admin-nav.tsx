@@ -16,6 +16,7 @@ import {
   Menu,
   Newspaper,
   Settings,
+  Inbox,
   UserRound,
   Users,
   X,
@@ -25,6 +26,7 @@ import type { AppRole } from '@/types/database';
 const ITEMS = [
   { href: '/admin', label: 'Visão geral', icon: LayoutDashboard, exact: true },
   { href: '/admin/blog', label: 'Blog', icon: Newspaper },
+  { href: '/admin/sugestoes', label: 'Sugestões', icon: Inbox },
   { href: '/admin/glossario', label: 'Glossário', icon: BookA },
   { href: '/admin/revisoes', label: 'Revisões', icon: CalendarClock },
   { href: '/admin/acessos', label: 'Acessos', icon: BarChart3 },

@@ -1,4 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["gru1"]
+  "regions": ["gru1"],
+  "functions": {
+    "src/app/api/robo-do-blog/route.ts": {
+      "experimentalTriggers": [{ "type": "schedule/v1beta" }]
+    }
+  },
+  "schedules": {
+    "robo-do-blog": {
+      "schedule": "0 7,12,17 * * *",
+      "timezone": "America/Campo_Grande",
+      "function": "api/robo-do-blog"
+    }
+  }
 }

@@ -47,6 +47,7 @@ Siga `docs/content-migration.md` para importar artigos, termos, imagens, links e
    | `NEXT_PUBLIC_SUPABASE_URL` | URL do projeto Supabase |
    | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Chave publicável (`sb_publishable_...`) |
    | `NEXT_PUBLIC_SITE_URL` | URL pública final, sem barra no fim |
+   | `ANTHROPIC_API_KEY` | Chave da IA (só Production, marcada como sensível). Opcional: sem ela, só o robô do blog para |
 
    **Não** cadastrar `SUPABASE_SERVICE_ROLE_KEY` na Vercel: o app não usa.
 
@@ -63,6 +64,18 @@ Siga `docs/content-migration.md` para importar artigos, termos, imagens, links e
      compete com o site atual da cliente. No domínio final, `/robots.txt` libera o site e bloqueia só `/admin` e `/auth`;
    - login no painel, criar e publicar um rascunho de teste, depois arquivá-lo;
    - redirecionamentos antigos (`/bio`, `/alfabeto/a`, um post antigo na raiz).
+
+### Chave da IA
+
+1. Em <https://platform.claude.com>, **Billing**: colocar crédito (mínimo US$ 5) e definir um limite de gasto mensal.
+2. **API Keys › Create Key**: criar a chave `maxima-blog` e copiar. Ela aparece uma vez só.
+3. Vercel › projeto › **Settings › Environment Variables**: criar `ANTHROPIC_API_KEY`, ambiente **Production**,
+   **Sensitive**, e salvar.
+4. **Deployments** › menu do último › **Redeploy** (a variável só vale em deploy novo).
+5. No painel, **Sugestões**: conferir as regras e **Salvar regras** (isso conecta o robô). Depois, **Buscar notícias
+   agora**.
+
+A chave nunca vai para o Git, para o chat nem para variável `NEXT_PUBLIC_`.
 
 ## 5. Troca de domínio (somente com aprovação)
 

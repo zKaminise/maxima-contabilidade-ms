@@ -16,6 +16,7 @@ Esqueceu a senha? Fale com o responsável técnico do site (veja "Usuários", no
 | --- | --- |
 | **Visão geral** | Resumo: quantos artigos e termos existem, o que mudou por último, o que precisa de revisão e quais artigos podem estar desatualizados |
 | **Blog** | Lista de artigos. Criar, editar, publicar |
+| **Sugestões** | Artigos que o robô escreveu a partir de notícias, esperando você aprovar, editar ou negar |
 | **Glossário** | Lista de termos A–Z. Criar, editar, publicar |
 | **Revisões** | Conteúdos marcados para revisão, os que podem ser excluídos e os com a data vencida |
 | **Acessos** | Visitas, páginas mais abertas, de onde vieram e cliques no WhatsApp e no telefone |
@@ -62,6 +63,28 @@ aparece um aviso amarelo. Quando terminar, clique em **Atualizar publicação**.
 - **Arquivar**: o artigo sai do site e da lista principal (dá para ver em "Situação: Arquivados" e trazer de volta).
 - **Excluir**: só administradores. Use apenas para conteúdo criado por engano. Dá para excluir de dentro do
   editor ou direto na lista do Blog e do Glossário, pela lixeira no fim de cada linha (pede confirmação).
+
+## Sugestões do blog (robô)
+
+O robô lê as notícias da Receita Federal, do Comitê Gestor do IBS, da Agência Sebrae, da Agência Brasil e do Conselho
+Federal de Contabilidade, escolhe as que interessam aos clientes do escritório e escreve um artigo sobre cada uma.
+
+Em cada sugestão, clique em **Ler o artigo** e depois em:
+
+- **Aprovar**: publica na hora.
+- **Editar**: abre o artigo no editor. Mude o que quiser, inclua uma imagem de capa e clique em **Publicar agora**.
+- **Negar**: exclui o artigo. O robô não sugere a mesma notícia de novo.
+
+Um aviso amarelo mostra o que a conferência automática estranhou, por exemplo um número que não está na notícia.
+
+**Regras do robô** (só administradores; clique em **Salvar regras** depois de mudar):
+
+- **Buscar notícias todos os dias**: às 7h, 12h e 17h, podendo atrasar alguns minutos.
+- **Máximo de artigos por dia**: de 1 a 30. Conta tudo que o robô escreve no dia, inclusive o que você negar.
+- **Publicar sem a minha aprovação**: os artigos vão direto para o site. Só os que têm aviso ficam esperando.
+
+O robô pode errar. Leia valores, datas e prazos antes de aprovar, e prefira poucos artigos bons a muitos parecidos: o
+Google pode rebaixar sites que publicam textos automáticos em grande quantidade.
 
 ## Criar um termo do glossário
 

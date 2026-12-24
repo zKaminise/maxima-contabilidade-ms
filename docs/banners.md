@@ -23,3 +23,9 @@ Para trocar uma foto: salve o arquivo novo com o mesmo nome (WebP, cerca de 2000
 visíveis), atualize esta tabela e confira o enquadramento (`imagePosition`) em 390, 820 e 1440 px de largura.
 A cidade da página Sobre não está identificada no Unsplash; se a cliente tiver uma foto própria de Campo Grande ou do
 escritório, ela é preferível.
+
+## Banner da página inicial (assunto do momento)
+
+A foto do banner sobre a reforma tributária foi enviada pelo painel em 24/12/2026 (Configurações › Banner da página
+inicial), não está em `public/`: [pessoa anotando em um caderno, com calculadora e
+gráficos](https://unsplash.com/photos/LNnmSumlwO4), Licença Unsplash.

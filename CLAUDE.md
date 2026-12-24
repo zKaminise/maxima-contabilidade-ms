@@ -41,7 +41,10 @@ npm run migrate:import # simulação da importação do conteúdo legado (não g
 - **Acessibilidade** WCAG 2.2 AA: um H1 por página, rótulos em todos os campos, foco visível, alvo de toque ≥ 44 px.
   O E2E roda axe em todas as páginas públicas.
 - **Commits**: Conventional Commits em português (`feat(admin): ...`, `fix(site): ...`). Sem force push.
-- **IA**: não implementar atualização automática de conteúdo contábil por IA.
+- **IA**: autorizada em 24/12/2026 só para o robô do blog (`src/lib/robot/`, tela Sugestões), que cria artigos novos a
+  partir de notícias. A IA não altera artigos, termos do glossário nem outros textos que já existem. Limite por dia,
+  publicação automática e estado do artigo são decididos no banco, nunca pela IA. Não troque o modelo nem acrescente
+  fontes sem pedido (as fontes foram conferidas quanto a robots.txt e termos de uso: `docs/architecture.md`).
 
 ## Mapa rápido
 
@@ -49,11 +52,13 @@ npm run migrate:import # simulação da importação do conteúdo legado (não g
 | --- | --- |
 | `src/app/(site)/` | Páginas públicas |
 | `src/app/admin/(auth)/` | Login |
-| `src/app/admin/(painel)/` | CMS (dashboard, blog, glossário, revisões, categorias, links, configurações, usuários, conta) |
+| `src/app/admin/(painel)/` | CMS (dashboard, blog, sugestões, glossário, revisões, categorias, links, configurações, usuários, conta) |
 | `src/app/admin/(painel)/_content/` | Editor compartilhado de artigos e termos + Server Actions editoriais |
 | `src/components/editor/` | Editor Tiptap (extensões, barra de ferramentas) |
 | `src/lib/content/` | Sanitização, schemas Zod, utilitários de texto |
 | `src/lib/data/` | Consultas públicas em cache |
+| `src/lib/robot/` | Robô do blog: fontes, conferência do texto, chamadas à IA e a busca (`run.ts`) |
+| `src/app/api/robo-do-blog/` | Função privada chamada pelo agendador da Vercel (`vercel.json`) |
 | `src/proxy.ts` | Renova a sessão e protege `/admin` |
 | `supabase/migrations/` | Esquema, RLS, funções e seed (aplicados em ordem) |
 | `scripts/migration/` | Coleta, extração e importação do site anterior |

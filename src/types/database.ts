@@ -215,6 +215,34 @@ export type AuditLogRow = {
   created_at: string;
 };
 
+export type BlogRobotSettingsRow = { id: boolean; enabled: boolean; auto_publish: boolean; daily_limit: number; updated_at: string; updated_by: string | null };
+
+export type BlogRobotRunRow = {
+  id: number;
+  origin: 'agenda' | 'painel';
+  started_at: string;
+  finished_at: string | null;
+  found: number;
+  created: number;
+  published: number;
+  message: string | null;
+  failed: boolean;
+  input_tokens: number;
+  output_tokens: number;
+};
+
+export type BlogSuggestionRow = {
+  id: string;
+  source_url: string;
+  source_title: string;
+  source_name: string;
+  source_published_at: string | null;
+  article_id: string | null;
+  result: 'sugerido' | 'ignorado';
+  note: string | null;
+  created_at: string;
+};
+
 export type Database = {
   __InternalSupabase: { PostgrestVersion: '17.1' };
   public: {
@@ -279,6 +307,13 @@ export type Database = {
       useful_links: Table<UsefulLinkRow, 'section' | 'group_name' | 'title' | 'url'>;
       faq_items: Table<FaqItemRow, 'question' | 'answer'>;
       audit_logs: Table<AuditLogRow, 'action' | 'entity_type'>;
+      blog_robot_settings: Table<BlogRobotSettingsRow, never>;
+      blog_robot_runs: Table<BlogRobotRunRow, 'origin'>;
+      blog_suggestions: Table<
+        BlogSuggestionRow,
+        'source_url' | 'source_title' | 'source_name' | 'result',
+        [{ foreignKeyName: 'blog_suggestions_article_id_fkey'; columns: ['article_id']; isOneToOne: false; referencedRelation: 'articles'; referencedColumns: ['id'] }]
+      >;
     };
     Views: { [_ in never]: never };
     Functions: {
@@ -322,6 +357,14 @@ export type Database = {
       soft_delete_content: { Args: { p_kind: ContentKind; p_id: string }; Returns: undefined };
       track_visit: { Args: { p_kind: string; p_detail: string }; Returns: undefined };
       site_visits_summary: { Args: { p_days: number }; Returns: Json };
+      save_blog_robot: { Args: { p_enabled: boolean; p_auto_publish: boolean; p_daily_limit: number; p_secret_hash?: string }; Returns: undefined };
+      approve_suggestion: { Args: { p_article_id: string }; Returns: undefined };
+      deny_suggestion: { Args: { p_article_id: string }; Returns: undefined };
+      blog_robot_connected: { Args: { p_secret: string }; Returns: boolean };
+      blog_robot_start: { Args: { p_secret: string; p_origin: string }; Returns: Json };
+      blog_robot_skip: { Args: { p_secret: string; p_items: Json }; Returns: undefined };
+      blog_robot_save: { Args: { p_secret: string; p_source: Json; p_data: Json; p_note?: string }; Returns: Json };
+      blog_robot_finish: { Args: { p_secret: string; p_run_id: number; p_result: Json }; Returns: undefined };
       search_glossary: {
         Args: {
           p_query?: string;
