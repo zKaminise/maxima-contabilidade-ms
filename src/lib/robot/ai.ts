@@ -20,6 +20,8 @@ function explain(error: unknown): never {
     throw new RobotError('A chave da IA não foi aceita. Confira a ANTHROPIC_API_KEY na Vercel.');
   if (error instanceof Anthropic.PaymentRequiredError || (error instanceof Anthropic.APIError && /credit balance|billing/i.test(error.message)))
     throw new RobotError('Os créditos da IA acabaram. Coloque crédito no Console da Claude.');
+  if (error instanceof Anthropic.BadRequestError && /workspace/i.test(error.message))
+    throw new RobotError('A chave da IA precisa ser criada para um workspace só (Default). Crie outra no Console da Claude e troque na Vercel.');
   if (error instanceof Anthropic.RateLimitError) throw new RobotError('A IA recebeu pedidos demais ou bateu no limite de gastos. O robô tenta de novo na próxima busca.');
   if (error instanceof Anthropic.APIConnectionError || error instanceof Anthropic.InternalServerError)
     throw new RobotError('A IA está fora do ar no momento. O robô tenta de novo na próxima busca.');

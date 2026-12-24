@@ -68,7 +68,8 @@ Siga `docs/content-migration.md` para importar artigos, termos, imagens, links e
 ### Chave da IA
 
 1. Em <https://platform.claude.com>, **Billing**: colocar crédito (mínimo US$ 5) e definir um limite de gasto mensal.
-2. **API Keys › Create Key**: criar a chave `maxima-blog` e copiar. Ela aparece uma vez só.
+2. **API keys › Create key**: nome `maxima-blog`, **Scope** no workspace **Default** (não na organização inteira) e
+   expiração **Never**. Copiar a chave: ela aparece uma vez só.
 3. Vercel › projeto › **Settings › Environment Variables**: criar `ANTHROPIC_API_KEY`, ambiente **Production**,
    **Sensitive**, e salvar.
 4. **Deployments** › menu do último › **Redeploy** (a variável só vale em deploy novo).
