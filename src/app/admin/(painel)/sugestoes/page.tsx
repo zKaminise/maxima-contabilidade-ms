@@ -115,7 +115,11 @@ export default async function SuggestionsPage() {
             </ul>
           ) : (
             <EmptyState title="Nenhuma sugestão esperando.">
-              {connected ? 'Clique em “Buscar notícias agora” ou espere a próxima busca do dia.' : 'Assim que o robô for ligado, os artigos aparecem aqui.'}
+              {!connected
+                ? 'Assim que o robô for ligado, os artigos aparecem aqui.'
+                : rules.data.enabled
+                  ? 'Clique em “Buscar notícias agora” ou espere a próxima busca do dia.'
+                  : 'Clique em “Buscar notícias agora” para o robô procurar novidades.'}
             </EmptyState>
           )}
         </section>
