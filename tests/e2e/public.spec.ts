@@ -2,7 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 const PAGES = [
-  { path: '/', h1: /contabilidade/i },
+  { path: '/', h1: /./ },
   { path: '/sobre', h1: /./ },
   { path: '/servicos', h1: /./ },
   { path: '/especialidades', h1: /./ },
@@ -86,6 +86,12 @@ test('home tem os atalhos de WhatsApp (abrir empresa e trocar de contador) e o g
   // O botão geral fica só no cabeçalho do site (no celular, dentro do menu), não na abertura.
   await expect(hero.getByRole('link', { name: /^Chamar no WhatsApp/ })).toHaveCount(0);
   await expect(page.locator('header a[href^="https://wa.me/"]')).not.toHaveCount(0);
+  await expect(hero.getByRole('link', { name: /3042-3017/ })).toHaveAttribute('href', /^tel:/);
+  // Com um assunto do momento ligado no painel, o banner tem um botão só, com a mensagem do assunto.
+  if (!/Contabilidade em Campo Grande/.test((await hero.locator('h1').textContent()) ?? '')) {
+    await expect(hero.locator('a[href^="https://wa.me/"]')).toHaveCount(1);
+    return;
+  }
   const abrir = hero.getByRole('link', { name: /^Abrir minha empresa/ });
   const trocar = hero.getByRole('link', { name: /^Trocar de contador/ });
   for (const link of [abrir, trocar]) {
@@ -96,7 +102,26 @@ test('home tem os atalhos de WhatsApp (abrir empresa e trocar de contador) e o g
   // Os dois específicos chegam com a mensagem pronta das Configurações.
   await expect(abrir).toHaveAttribute('href', /text=/);
   await expect(trocar).toHaveAttribute('href', /text=/);
-  await expect(hero.getByRole('link', { name: /3042-3017/ })).toHaveAttribute('href', /^tel:/);
+});
+
+test('contador: a página avisa a visita, a página e o clique no WhatsApp, sem cookie', async ({ page, context }) => {
+  const sent: { kind: string; detail: string }[] = [];
+  await page.route('**/api/contar', async (route) => {
+    sent.push(JSON.parse(route.request().postData() ?? '{}'));
+    await route.fulfill({ status: 204 });
+  });
+  await context.route('https://wa.me/**', (route) => route.abort());
+  await page.goto('/contato');
+  await expect.poll(() => sent.map((s) => `${s.kind} ${s.detail}`)).toEqual(['visita direto', 'pagina /contato']);
+  await page.locator('main a[href^="https://wa.me/"]').first().click();
+  await expect.poll(() => sent.at(-1)).toEqual({ kind: 'whatsapp', detail: '/contato' });
+  expect(await context.cookies()).toEqual([]);
+});
+
+test('contador recusa dados inválidos sem quebrar', async ({ request }) => {
+  for (const data of ['', 'x', '{"kind":"pagina","detail":"/a?b=c"}']) {
+    expect((await request.post('/api/contar', { data })).status()).toBe(204);
+  }
 });
 
 test('botão flutuante do WhatsApp aparece em todas as páginas', async ({ page }) => {
@@ -112,9 +137,9 @@ test('botão flutuante do WhatsApp aparece em todas as páginas', async ({ page 
 
 test('home diz o que o escritório faz e oferece atalhos para o WhatsApp', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText(/Contabilidade em Campo Grande/);
+  await expect(page).toHaveTitle('Máxima Contabilidade');
   const shortcuts = page.locator('section[aria-labelledby="ajuda"] a[href^="https://wa.me/"]');
-  await expect(shortcuts).toHaveCount(4);
+  await expect(shortcuts).toHaveCount(5);
   for (const link of await shortcuts.all()) {
     await expect(link).toHaveAttribute('target', '_blank');
     expect(decodeURIComponent((await link.getAttribute('href')) ?? '')).toContain('Vim do site');

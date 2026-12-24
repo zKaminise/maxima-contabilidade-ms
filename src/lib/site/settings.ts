@@ -32,6 +32,19 @@ export type SiteSettings = {
   whatsapp_messages: { default: string; change_accountant: string; open_company: string };
   institutional: { mission: string; vision: string; values: { title: string; text: string }[] };
   team: { name: string; role: string; photo: string }[];
+  /** Assunto do momento na abertura da home. Desligado (ou sem título), a home mostra a abertura padrão. */
+  hero: {
+    enabled: boolean;
+    title: string;
+    lead: string;
+    text: string;
+    button_label: string;
+    whatsapp_message: string;
+    link_label: string;
+    link_url: string;
+    image_url: string;
+    image_alt: string;
+  };
 };
 
 export const DEFAULT_SETTINGS: SiteSettings = {
@@ -74,6 +87,18 @@ export const DEFAULT_SETTINGS: SiteSettings = {
   },
   institutional: { mission: '', vision: '', values: [] },
   team: [],
+  hero: {
+    enabled: false,
+    title: '',
+    lead: '',
+    text: '',
+    button_label: 'Falar sobre isso no WhatsApp',
+    whatsapp_message: '',
+    link_label: '',
+    link_url: '',
+    image_url: '',
+    image_alt: '',
+  },
 };
 
 export const SETTINGS_TAG = 'site-settings';

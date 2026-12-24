@@ -32,7 +32,7 @@ export const SPECIALTIES: Specialty[] = [
     description:
       'Planejamento tributário, Receita Saúde e abertura de clínicas e consultórios para profissionais da saúde, com escritório em Campo Grande.',
     intro: [
-      'Quem atende pacientes tem pouco tempo para acompanhar mudanças na legislação. A Máxima cuida da parte contábil e fiscal para que você foque no consultório.',
+      'Quem atende pacientes tem pouco tempo para acompanhar mudanças na legislação. A Máxima cuida da parte contábil e fiscal, tanto de quem atende como pessoa física quanto de quem tem CNPJ.',
       'Analisamos o regime tributário mais adequado ao seu caso (Simples Nacional, Lucro Presumido ou Lucro Real) e fazemos o planejamento tributário para reduzir a carga de impostos de forma segura e dentro da lei.',
     ],
     audience: ['Médicos e clínicas médicas', 'Dentistas e clínicas odontológicas', 'Fisioterapeutas e psicólogos', 'Consultórios, institutos e outros profissionais da saúde'],
@@ -74,16 +74,17 @@ export const SPECIALTIES: Specialty[] = [
   {
     slug: 'terceiro-setor',
     name: 'Terceiro setor',
-    short: 'Associações, ONGs e entidades sem fins lucrativos.',
-    title: 'Contabilidade para o terceiro setor em Campo Grande',
+    short: 'Sindicatos, igrejas, associações, ONGs e outras entidades sem fins lucrativos.',
+    title: 'Contabilidade para sindicatos, igrejas e associações',
     description:
-      'Contabilidade para associações, ONGs e entidades sem fins lucrativos: regularidade, prestação de contas, isenções e imunidades.',
+      'Contabilidade em Campo Grande para sindicatos, igrejas, associações e ONGs: alteração de estatuto e diretoria, regularidade, prestação de contas e imunidades.',
     intro: [
       'O terceiro setor tem obrigações fiscais e legais próprias. Uma entidade sem fins lucrativos também precisa de contabilidade, e de uma contabilidade que conheça essas regras.',
       'A Máxima mantém a sua entidade regular junto aos órgãos públicos, evita problemas com a Receita Federal e deixa tudo pronto para receber convênios, doações e incentivos fiscais.',
     ],
-    audience: ['Associações', 'ONGs', 'Entidades sem fins lucrativos'],
+    audience: ['Sindicatos e federações', 'Igrejas e organizações religiosas', 'Associações e clubes', 'ONGs, institutos e fundações'],
     services: [
+      { title: 'Abertura e alterações', text: 'Apoio no registro da entidade e nas alterações de estatuto, diretoria e endereço, no cartório e no CNPJ.' },
       { title: 'Regularidade da entidade', text: 'Obrigações contábeis e fiscais em dia junto aos órgãos públicos.' },
       { title: 'Isenções e imunidades', text: 'Orientação para obter isenções de tributos municipais, estaduais e federais e para preservá-las.' },
       { title: 'Documentos e relatórios', text: 'Manutenção dos documentos e relatórios exigidos por lei, com transparência.' },
@@ -91,7 +92,7 @@ export const SPECIALTIES: Specialty[] = [
     ],
     faqContext: 'terceiro-setor',
     glossaryQueries: ['Imunidade tributária', 'Isenção', 'Prestação de contas', 'Terceiro setor'],
-    whatsappMessage: 'Olá! Vim do site e represento uma entidade do terceiro setor. Gostaria de falar com um contador.',
+    whatsappMessage: 'Olá! Vim do site e represento uma entidade sem fins lucrativos. Gostaria de falar com um contador.',
     image: { src: '/images/banners/terceiro-setor.webp', banner: '50% 45%', panel: '55% 50%' },
   },
   {
@@ -126,6 +127,11 @@ export function getSpecialty(slug: string) {
 
 export const SERVICES: { title: string; text: string; items: string[] }[] = [
   {
+    title: 'Contabilidade consultiva',
+    text: 'Além de cumprir as obrigações, lemos os números com você e orientamos as decisões: regime tributário, contratações, crescimento e mudanças na lei.',
+    items: ['Análise de resultados', 'Orientação para decisões', 'Aviso sobre mudanças que afetam você', 'Atendimento próximo'],
+  },
+  {
     title: 'Abertura, alteração e fechamento de empresas',
     text: 'Orientação na escolha do tipo de empresa e do regime tributário, registros e encerramento.',
     items: ['Escolha do tipo de empresa', 'Registro nos órgãos competentes', 'Alterações contratuais', 'Encerramento de empresas'],
@@ -149,11 +155,6 @@ export const SERVICES: { title: string; text: string; items: string[] }[] = [
     title: 'Imposto de Renda',
     text: 'Declaração do Imposto de Renda de pessoa física, inclusive para profissionais da saúde e produtores rurais.',
     items: ['Declaração anual', 'Carnê-leão', 'Atividade rural'],
-  },
-  {
-    title: 'Consultoria contábil estratégica',
-    text: 'Leitura dos números da empresa para apoiar decisões de crescimento.',
-    items: ['Análise de resultados', 'Orientação para decisões', 'Atendimento próximo'],
   },
 ];
 
@@ -186,6 +187,11 @@ export const HELP_OPTIONS: {
     title: 'Preciso declarar o Imposto de Renda',
     text: 'Declaração de pessoa física, inclusive carnê-leão e atividade rural.',
     message: 'Olá! Vim do site e preciso declarar o meu Imposto de Renda.',
+  },
+  {
+    title: 'Represento um sindicato, igreja ou associação',
+    text: 'Alterações de estatuto e diretoria, regularidade e prestação de contas da entidade.',
+    message: 'Olá! Vim do site e represento uma entidade sem fins lucrativos. Gostaria de falar com um contador.',
   },
 ];
 

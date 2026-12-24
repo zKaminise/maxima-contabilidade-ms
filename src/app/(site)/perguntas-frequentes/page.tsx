@@ -7,7 +7,7 @@ import { getSiteSettings } from '@/lib/site/settings';
 
 export const metadata = pageMetadata({
   title: 'Perguntas frequentes',
-  description: 'Respostas para as dúvidas mais comuns sobre contabilidade para saúde, setor rural, terceiro setor e pequenas empresas.',
+  description: 'Respostas para as dúvidas mais comuns sobre contabilidade para saúde, setor rural, entidades sem fins lucrativos e pequenas empresas.',
   path: '/perguntas-frequentes',
 });
 

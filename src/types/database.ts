@@ -320,6 +320,8 @@ export type Database = {
       discard_content_draft: { Args: { p_kind: ContentKind; p_id: string }; Returns: undefined };
       restore_content_revision: { Args: { p_revision_id: string }; Returns: Json };
       soft_delete_content: { Args: { p_kind: ContentKind; p_id: string }; Returns: undefined };
+      track_visit: { Args: { p_kind: string; p_detail: string }; Returns: undefined };
+      site_visits_summary: { Args: { p_days: number }; Returns: Json };
       search_glossary: {
         Args: {
           p_query?: string;

@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   path: '/politica-de-privacidade',
 });
 
-const UPDATED_AT = '5 de dezembro de 2026';
+const UPDATED_AT = '24 de dezembro de 2026';
 
 export default async function PrivacyPage() {
   const settings = await getSiteSettings();
@@ -37,8 +37,8 @@ export default async function PrivacyPage() {
 
           <h2 id="dados">Quais dados o site coleta</h2>
           <p>
-            <strong>O site não tem formulários, não usa cookies de publicidade e não usa ferramentas de análise de
-            audiência.</strong> Você pode navegar por todas as páginas públicas sem informar nenhum dado pessoal.
+            <strong>O site não tem formulários, não usa cookies de publicidade e não usa ferramentas de terceiros para
+            medir audiência.</strong> Você pode navegar por todas as páginas públicas sem informar nenhum dado pessoal.
           </p>
           <ul>
             <li>
@@ -46,6 +46,12 @@ export default async function PrivacyPage() {
               registra dados técnicos das requisições, como endereço IP, data e hora, página acessada e navegador. Eles
               servem para manter o site seguro e funcionando e são guardados pelo prazo exigido pelo Marco Civil da
               Internet (art. 15 da Lei nº 12.965/2014).
+            </li>
+            <li>
+              <strong>Contagem de acessos.</strong> Contamos, em totais por dia, as visitas, as páginas abertas, os
+              cliques no WhatsApp e no telefone e o tipo de site de onde a visita veio (por exemplo, Google ou
+              Instagram). Essa contagem não guarda endereço IP, navegador nem nada que identifique você, e não usa
+              cookies: o navegador só guarda, até a aba ser fechada, um aviso de que a visita já foi contada.
             </li>
             <li>
               <strong>Área administrativa.</strong> As pessoas da equipe que acessam o painel de conteúdo têm nome,

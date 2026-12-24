@@ -4,6 +4,7 @@ import { DEFAULT_SETTINGS, type SiteSettings } from '@/lib/site/settings';
 import { serverDb } from '@/lib/supabase/server';
 import { AdminHeader } from '../../_components/ui';
 import { FaqManager } from './faq-manager';
+import { HeroForm } from './hero-form';
 import { SettingsForm } from './settings-form';
 
 export const instant = false;
@@ -30,7 +31,10 @@ export default async function SettingsPage() {
         description="Informações de contato e da empresa usadas em todo o site. As alterações aparecem no site logo depois de salvar."
       />
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <SettingsForm settings={settings as SiteSettings} />
+        <div className="space-y-6">
+          <HeroForm settings={settings as SiteSettings} />
+          <SettingsForm settings={settings as SiteSettings} />
+        </div>
         <div>
           <FaqManager items={faq ?? []} />
         </div>

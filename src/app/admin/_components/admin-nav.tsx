@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
 import {
+  BarChart3,
   BookA,
   CalendarClock,
   ExternalLink,
@@ -26,6 +27,7 @@ const ITEMS = [
   { href: '/admin/blog', label: 'Blog', icon: Newspaper },
   { href: '/admin/glossario', label: 'Glossário', icon: BookA },
   { href: '/admin/revisoes', label: 'Revisões', icon: CalendarClock },
+  { href: '/admin/acessos', label: 'Acessos', icon: BarChart3 },
   { href: '/admin/categorias', label: 'Categorias', icon: FolderTree },
   { href: '/admin/links', label: 'Links úteis', icon: Link2 },
   { href: '/admin/configuracoes', label: 'Configurações', icon: Settings, adminOnly: true },

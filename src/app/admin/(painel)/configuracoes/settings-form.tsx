@@ -16,7 +16,7 @@ const DAYS = [
   { value: 'Sunday', label: 'Dom' },
 ] as const;
 
-function Section<T>({ settingKey, title, description, initial, children }: { settingKey: SettingKey; title: string; description?: string; initial: T; children: (value: T, set: (v: T) => void) => ReactNode }) {
+export function Section<T>({ settingKey, title, description, initial, children }: { settingKey: SettingKey; title: string; description?: string; initial: T; children: (value: T, set: (v: T) => void) => ReactNode }) {
   const [value, setValue] = useState<T>(initial);
   const [dirty, setDirty] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,7 +53,7 @@ function Section<T>({ settingKey, title, description, initial, children }: { set
   );
 }
 
-function Input({ label, value, onChange, hint, type = 'text', max = 200, className = '' }: { label: string; value: string | number | null; onChange: (v: string) => void; hint?: string; type?: string; max?: number; className?: string }) {
+export function Input({ label, value, onChange, hint, type = 'text', max = 200, className = '' }: { label: string; value: string | number | null; onChange: (v: string) => void; hint?: string; type?: string; max?: number; className?: string }) {
   return (
     <label className={`block text-sm ${className}`}>
       <span className="font-medium text-ink">{label}</span>
@@ -63,7 +63,7 @@ function Input({ label, value, onChange, hint, type = 'text', max = 200, classNa
   );
 }
 
-function Area({ label, value, onChange, rows = 3, max = 800 }: { label: string; value: string; onChange: (v: string) => void; rows?: number; max?: number }) {
+export function Area({ label, value, onChange, rows = 3, max = 800 }: { label: string; value: string; onChange: (v: string) => void; rows?: number; max?: number }) {
   return (
     <label className="block text-sm">
       <span className="font-medium text-ink">{label}</span>

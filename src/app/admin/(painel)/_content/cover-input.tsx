@@ -17,11 +17,13 @@ export function CoverInput({
   alt,
   onChange,
   onAltChange,
+  emptyLabel = 'Enviar imagem de capa',
 }: {
   cover: PickedMedia | null;
   alt: string;
   onChange: (media: PickedMedia | null) => void;
   onAltChange: (value: string) => void;
+  emptyLabel?: string;
 }) {
   const fileRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -112,7 +114,7 @@ export function CoverInput({
             className={`flex aspect-[16/10] w-full flex-col items-center justify-center gap-2 rounded border border-dashed px-4 text-center text-sm hover:border-ink hover:text-ink ${dragOver ? 'border-ink bg-lilac text-ink' : 'border-line-strong text-muted'}`}
           >
             <ImagePlus aria-hidden size={22} />
-            <span className="font-medium">{uploading ? 'Enviando imagem…' : 'Enviar imagem de capa'}</span>
+            <span className="font-medium">{uploading ? 'Enviando imagem…' : emptyLabel}</span>
             <span className="text-xs">Clique, arraste a imagem para cá ou cole com Ctrl+V.</span>
           </button>
           <button type="button" className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm text-muted underline hover:text-ink" onClick={() => setPickerOpen(true)}>

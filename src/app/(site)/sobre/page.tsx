@@ -8,7 +8,7 @@ import { getSiteSettings } from '@/lib/site/settings';
 export const metadata = pageMetadata({
   title: 'Sobre a Máxima',
   description:
-    'Conheça a Máxima Assessoria Contábil: escritório de contabilidade em Campo Grande (MS) desde 2013. Missão, visão, valores e equipe.',
+    'Conheça a Máxima Assessoria Contábil: escritório de contabilidade consultiva em Campo Grande (MS) desde 2013. Missão, visão, valores e equipe.',
   path: '/sobre',
 });
 
@@ -25,12 +25,11 @@ export default async function AboutPage() {
       >
         <div className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-on-navy-muted">
           <p>
-            A Máxima Assessoria Contábil atua em Campo Grande (MS). Oferecemos
-            soluções contábeis para profissionais da saúde, produtores rurais, entidades do terceiro setor e micro e
-            pequenas empresas que precisam de mais do que uma contabilidade comum.
+            A Máxima Assessoria Contábil faz contabilidade consultiva: cuida das obrigações e orienta as decisões de
+            profissionais da saúde, produtores rurais, sindicatos, igrejas, associações e micro e pequenas empresas.
           </p>
           <p>
-            Com sede na {address.street}, na {address.district}, trabalhamos com consultoria contábil estratégica,
+            Com sede na {address.street}, na {address.district}, trabalhamos com análise de resultados,
             planejamento tributário, gestão de impostos e abertura e fechamento de empresas.
           </p>
         </div>

@@ -49,7 +49,7 @@ existia no site anterior, o novo site deixa o campo vazio ou usa um texto neutro
 | # | Ponto | Situação |
 | --- | --- | --- |
 | 22 | Encarregado de dados (DPO) | Política de privacidade aponta o e-mail geral. Indicar o encarregado |
-| 23 | Data de atualização da política de privacidade | 5 de dezembro de 2026. Confirmar após a revisão jurídica |
+| 23 | Data de atualização da política de privacidade | 24 de dezembro de 2026 (contagem de acessos). Confirmar após a revisão jurídica |
 | 24 | Envio de e-mails do painel (convites e senhas) | Não se aplica: o painel não envia e-mails. Contas criadas no Supabase, com senha fixa |
 | 25 | Backups diários automáticos | Exigem plano pago do Supabase. Manter cópia manual mensal ou contratar? |
 | 26 | Contas do painel | Duas contas, as duas administradoras: responsável técnico e cliente. Falta o e-mail pessoal da cliente |
@@ -58,11 +58,19 @@ existia no site anterior, o novo site deixa o campo vazio ou usa um texto neutro
 
 | # | Ponto | Situação |
 | --- | --- | --- |
-| 27 | Título da home: "Contabilidade em Campo Grande", com "Para abrir, organizar e fazer crescer a sua empresa." logo abaixo | Escrito para dizer logo o que o escritório faz. Aprovar |
+| 27 | Título da home: "Contabilidade em Campo Grande", com "Contabilidade consultiva para abrir, organizar e fazer crescer a sua empresa." logo abaixo | Escrito para dizer logo o que o escritório faz. Aprovar |
 | 27a | Botões da abertura da home: "Abrir minha empresa" e "Trocar de contador"; o botão geral do WhatsApp fica no cabeçalho e flutuando em todas as páginas | Usam as mensagens de Configurações. Confirmar os textos |
 | 28 | Atalhos da home ("Quero abrir uma empresa", "Quero trocar de contador", "Quero pagar menos imposto", "Preciso declarar o Imposto de Renda") | Cada um abre o WhatsApp com uma mensagem pronta. Confirmar se querem receber pedidos de Imposto de Renda de pessoa física |
 | 29 | Mensagem de pedido de orçamento na faixa de contato de Serviços | Confirmar que passam orçamento pelo WhatsApp |
 | 30 | "Equipe separada por área: contábil, fiscal e departamento pessoal" | Tirado da descrição de serviços do site anterior. Confirmar |
+
+## Textos novos de 24/12/2026
+
+| # | Ponto | Situação |
+| --- | --- | --- |
+| 31 | "Contabilidade consultiva" na home, em Serviços e em Sobre, com a lista do que inclui | Pedido da cliente. Confirmar a lista |
+| 32 | Terceiro setor: sindicatos, igrejas, clubes, institutos e fundações, com apoio em alterações de estatuto e diretoria no cartório e no CNPJ | Confirmar se fazem todas essas etapas |
+| 33 | Modelos de banner (reforma tributária, CNPJ técnico, dívidas do MEI, Imposto de Renda, sindicatos e igrejas) | Só aparecem se a equipe ligar em Configurações |
 
 ## Aprovações finais
 

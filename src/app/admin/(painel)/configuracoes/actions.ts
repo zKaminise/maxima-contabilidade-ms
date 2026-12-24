@@ -4,7 +4,9 @@ import { updateTag } from 'next/cache';
 import { z } from 'zod';
 import { runAction, type ActionResult } from '@/lib/auth/action';
 import { ActionError, assertStaff } from '@/lib/auth/staff';
+import { isSafeImageSrc, isSameOriginPath } from '@/lib/content/sanitize';
 import { TAGS } from '@/lib/data/content';
+import { env } from '@/lib/env';
 import { SETTINGS_TAG } from '@/lib/site/settings';
 import { serverDb } from '@/lib/supabase/server';
 import type { Json } from '@/types/database';
@@ -62,6 +64,24 @@ const SCHEMAS = {
   team: z
     .array(z.object({ name: text(120, 'Nome', 1), role: text(120, 'Cargo'), photo: z.string().regex(/^(\/images\/[\w/.-]+|https:\/\/[^\s]+)?$/, 'Foto inválida.') }))
     .max(30),
+  hero: z
+    .object({
+      enabled: z.boolean(),
+      title: text(70, 'Título'),
+      lead: text(120, 'Frase de apoio'),
+      text: text(320, 'Texto'),
+      button_label: text(40, 'Texto do botão'),
+      whatsapp_message: text(300, 'Mensagem do WhatsApp'),
+      link_label: text(40, 'Texto do link'),
+      link_url: text(200, 'Endereço do link').refine((v) => v === '' || isSameOriginPath(v), 'Endereço do link: use uma página deste site, começando com /. Ex.: /blog/reforma-tributaria'),
+      image_url: text(500, 'Imagem').refine(
+        (v) => v === '' || (isSafeImageSrc(v) && v.startsWith(`${env.supabaseUrl}/storage/v1/object/public/`)),
+        'Imagem inválida. Envie a imagem pelo próprio painel.',
+      ),
+      image_alt: text(300, 'Descrição da imagem'),
+    })
+    .refine((v) => !v.enabled || (v.title && v.button_label && v.whatsapp_message), 'Para ligar o banner, preencha o título, o texto do botão e a mensagem do WhatsApp.')
+    .refine((v) => !v.link_url === !v.link_label, 'Para mostrar o link, preencha o texto e o endereço. Para não mostrar, deixe os dois vazios.'),
 } as const;
 
 export type SettingKey = keyof typeof SCHEMAS;

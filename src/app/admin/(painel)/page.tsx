@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { BookA, CalendarClock, Newspaper } from 'lucide-react';
 import { requireStaff } from '@/lib/auth/staff';
+import { outdatedReason } from '@/lib/content/review';
 import { serverDb } from '@/lib/supabase/server';
 import { AdminHeader, Card, formatDateTime, formatDay } from '../_components/ui';
 import { NewContentButton } from './_content/new-content-form';
@@ -22,7 +23,7 @@ export default async function DashboardPage() {
     return q;
   };
 
-  const [artPub, artDraft, termPub, termDraft, reviewArticles, reviewTerms, recentArticles, recentTerms, scheduled] = await Promise.all([
+  const [artPub, artDraft, termPub, termDraft, reviewArticles, reviewTerms, recentArticles, recentTerms, scheduled, published] = await Promise.all([
     count('articles', 'published'),
     count('articles', 'draft'),
     count('glossary_terms', 'published'),
@@ -32,7 +33,13 @@ export default async function DashboardPage() {
     db.from('articles').select('id, title, status, published_at, updated_at').is('deleted_at', null).order('updated_at', { ascending: false }).limit(5),
     db.from('glossary_terms').select('id, term, status, published_at, updated_at').is('deleted_at', null).order('updated_at', { ascending: false }).limit(5),
     db.from('articles').select('id, title, published_at').is('deleted_at', null).eq('status', 'published').gt('published_at', now).order('published_at').limit(5),
+    db.from('articles').select('id, title, published_at, original_published_at, last_reviewed_at').is('deleted_at', null).eq('status', 'published').lte('published_at', now).limit(500),
   ]);
+
+  const outdated = (published.data ?? []).flatMap((a) => {
+    const reason = outdatedReason(a, new Date(now));
+    return reason ? [{ id: a.id, title: a.title, reason }] : [];
+  });
 
   const recent = [
     ...(recentArticles.data ?? []).map((a) => ({ id: a.id, label: a.title, href: `/admin/blog/${a.id}`, kind: 'Artigo', status: a.status, published_at: a.published_at, updated_at: a.updated_at })),
@@ -87,6 +94,23 @@ export default async function DashboardPage() {
           </li>
         ))}
       </ul>
+
+      {outdated.length ? (
+        <section aria-labelledby="antigos" className="mt-8 rounded-md border-l-4 border-gold bg-warning-bg px-5 py-4 text-sm text-ink">
+          <h2 id="antigos" className="font-sans text-base font-semibold text-ink">
+            {outdated.length === 1 ? '1 artigo do blog pode estar desatualizado' : `${outdated.length} artigos do blog podem estar desatualizados`}
+          </h2>
+          <p className="mt-1">Abra o artigo para atualizar, despublicar ou excluir. Se ele continua valendo, preencha “Revisado em” e o aviso some.</p>
+          <ul className="mt-3 max-h-72 divide-y divide-ink/10 overflow-y-auto">
+            {outdated.map((a) => (
+              <li key={a.id} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2">
+                <Link href={`/admin/blog/${a.id}`} className="font-medium text-ink hover:underline">{a.title}</Link>
+                <span className="text-xs text-muted">{a.reason}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
         <Card title="Alterados recentemente">

@@ -1,6 +1,8 @@
+import { Suspense } from 'react';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
 import { JsonLd } from '@/components/site/json-ld';
+import { VisitCounter } from '@/components/site/visit-counter';
 import { WhatsappFeedback } from '@/components/site/whatsapp-feedback';
 import { WhatsappIcon } from '@/components/site/whatsapp-icon';
 import { organizationJsonLd, websiteJsonLd } from '@/lib/site/seo';
@@ -34,6 +36,9 @@ export default async function SiteLayout({ children }: LayoutProps<'/'>) {
         <span className="sr-only">Chamar no WhatsApp (abre em nova aba)</span>
       </a>
       <WhatsappFeedback />
+      <Suspense fallback={null}>
+        <VisitCounter />
+      </Suspense>
       <JsonLd data={organizationJsonLd(settings)} />
       <JsonLd data={websiteJsonLd()} />
     </div>

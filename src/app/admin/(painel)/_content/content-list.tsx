@@ -1,13 +1,15 @@
 import Link from 'next/link';
-import { AlertCircle, Search } from 'lucide-react';
+import { AlertCircle, Search, Trash2 } from 'lucide-react';
 import { Pagination } from '@/components/site/pagination';
 import { getStaff } from '@/lib/auth/staff';
+import { outdatedReason, REMOVE_MARK, reviewSituation, type ReviewSituation } from '@/lib/content/review';
 import { GLOSSARY_LETTERS } from '@/lib/content/text';
 import { buildQuery, pageParam, stringParam } from '@/lib/site/params';
 import { serverDb } from '@/lib/supabase/server';
 import type { ContentKind, ContentStatus } from '@/types/database';
 import { EmptyState, formatDateTime } from '../../_components/ui';
 import { DeleteRowButton } from './delete-row-button';
+import { FilterForm } from './filter-form';
 import { StatusBadge } from './status-badge';
 
 const PAGE_SIZE = 30;
@@ -19,6 +21,7 @@ const STATUS_FILTERS = [
   { value: 'agendado', label: 'Agendados' },
   { value: 'arquivado', label: 'Arquivados' },
   { value: 'revisar', label: 'Precisam de revisão' },
+  { value: 'excluir', label: 'Pode excluir' },
 ] as const;
 
 type SearchParams = Record<string, string | string[] | undefined>;
@@ -30,7 +33,8 @@ type ListRow = {
   status: ContentStatus;
   published_at: string | null;
   updated_at: string;
-  review_pending: boolean;
+  situation: ReviewSituation;
+  outdated: string | null;
 };
 
 /** Lista de artigos ou termos com busca, filtros e paginação via URL. */
@@ -59,7 +63,7 @@ export async function ContentList({ kind, searchParams }: { kind: ContentKind; s
   if (isArticle) {
     let req = db
       .from('articles')
-      .select('id, title, slug, status, published_at, updated_at, review_pending, category:categories(name)', { count: 'exact' })
+      .select('id, title, slug, status, published_at, original_published_at, last_reviewed_at, updated_at, review_pending, review_notes, category:categories(name)', { count: 'exact' })
       .is('deleted_at', null);
     if (safeQ) req = req.or(`title.ilike.%${safeQ}%,slug.ilike.%${safeQ}%`);
     if (category) req = req.eq('category_id', category);
@@ -73,12 +77,13 @@ export async function ContentList({ kind, searchParams }: { kind: ContentKind; s
       status: a.status,
       published_at: a.published_at,
       updated_at: a.updated_at,
-      review_pending: a.review_pending,
+      situation: reviewSituation(a.review_pending, a.review_notes),
+      outdated: a.status === 'published' ? outdatedReason(a, new Date(nowIso)) : null,
     }));
   } else {
     let req = db
       .from('glossary_terms')
-      .select('id, term, title, status, published_at, updated_at, review_pending', { count: 'exact' })
+      .select('id, term, title, status, published_at, updated_at, review_pending, review_notes', { count: 'exact' })
       .is('deleted_at', null);
     if (safeQ) req = req.or(`term.ilike.%${safeQ}%,title.ilike.%${safeQ}%`);
     if (letter && GLOSSARY_LETTERS.includes(letter)) req = req.eq('alphabet_letter', letter);
@@ -93,7 +98,8 @@ export async function ContentList({ kind, searchParams }: { kind: ContentKind; s
       status: t.status,
       published_at: t.published_at,
       updated_at: t.updated_at,
-      review_pending: t.review_pending,
+      situation: reviewSituation(t.review_pending, t.review_notes),
+      outdated: null,
     }));
   }
 
@@ -112,7 +118,7 @@ export async function ContentList({ kind, searchParams }: { kind: ContentKind; s
 
   return (
     <div>
-      <form method="get" action={base} className="flex flex-wrap items-end gap-3 rounded-md border border-line bg-white p-4" role="search">
+      <FilterForm action={base} values={{ busca: q, status, letra: letter, categoria: category }}>
         <div className="min-w-[14rem] flex-1">
           <label htmlFor="busca" className="block text-sm font-medium">Buscar</label>
           <div className="relative mt-1.5">
@@ -149,11 +155,7 @@ export async function ContentList({ kind, searchParams }: { kind: ContentKind; s
             </select>
           </div>
         )}
-        <button type="submit" className="btn btn-outline">Filtrar</button>
-        {q || status || letter || category ? (
-          <Link href={base} className="inline-flex min-h-11 items-center text-sm text-muted underline hover:text-ink">Limpar filtros</Link>
-        ) : null}
-      </form>
+      </FilterForm>
 
       <p className="mt-6 text-sm text-muted" aria-live="polite">
         {total === 1 ? '1 item' : `${total.toLocaleString('pt-BR')} itens`}
@@ -192,11 +194,16 @@ export async function ContentList({ kind, searchParams }: { kind: ContentKind; s
                       <div className="flex flex-wrap items-center gap-1.5">
                         <StatusBadge status={r.status} scheduled={scheduled} />
                         {pending.has(r.id) ? <span className="text-xs text-gold-text">alterações não publicadas</span> : null}
-                        {r.review_pending ? (
-                          <span className="inline-flex items-center gap-1 text-xs text-danger">
+                        {r.situation === 'revisar' ? (
+                          <span className="inline-flex items-center gap-1 rounded bg-warning-bg px-1.5 py-0.5 text-xs text-ink">
                             <AlertCircle aria-hidden size={13} /> revisar
                           </span>
+                        ) : r.situation === 'excluir' ? (
+                          <span className="inline-flex items-center gap-1 rounded bg-danger-bg px-1.5 py-0.5 text-xs text-danger">
+                            <Trash2 aria-hidden size={13} /> pode excluir
+                          </span>
                         ) : null}
+                        {r.outdated ? <span className="text-xs text-danger">antigo: {r.outdated}</span> : null}
                       </div>
                     </td>
                     <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDateTime(r.updated_at)}</td>
@@ -223,7 +230,13 @@ type Filterable<T> = {
   gt(column: string, value: string): T;
   lte(column: string, value: string): T;
   or(filters: string): T;
+  ilike(column: string, pattern: string): T;
 };
+
+/** Marcados para revisão ou com a data vencida, sem os que estão em "pode excluir". */
+export function needsReviewFilter(nowIso: string) {
+  return `and(review_pending.eq.true,or(review_notes.is.null,review_notes.not.like."${REMOVE_MARK}*")),next_review_at.lte.${nowIso.slice(0, 10)}`;
+}
 
 function applyStatus<T extends Filterable<T>>(req: T, status: string, nowIso: string): T {
   switch (status) {
@@ -236,7 +249,9 @@ function applyStatus<T extends Filterable<T>>(req: T, status: string, nowIso: st
     case 'arquivado':
       return req.eq('status', 'archived');
     case 'revisar':
-      return req.or(`review_pending.eq.true,next_review_at.lte.${nowIso.slice(0, 10)}`);
+      return req.or(needsReviewFilter(nowIso));
+    case 'excluir':
+      return req.eq('review_pending', true).ilike('review_notes', `${REMOVE_MARK}%`);
     default:
       return req.neq('status', 'archived');
   }

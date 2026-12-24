@@ -14,13 +14,14 @@ Esqueceu a senha? Fale com o responsável técnico do site (veja "Usuários", no
 
 | Tela | Para que serve |
 | --- | --- |
-| **Visão geral** | Resumo: quantos artigos e termos existem, o que mudou por último e o que precisa de revisão |
+| **Visão geral** | Resumo: quantos artigos e termos existem, o que mudou por último, o que precisa de revisão e quais artigos podem estar desatualizados |
 | **Blog** | Lista de artigos. Criar, editar, publicar |
 | **Glossário** | Lista de termos A–Z. Criar, editar, publicar |
-| **Revisões** | Conteúdos marcados para revisão ou com a data de revisão vencida |
+| **Revisões** | Conteúdos marcados para revisão, os que podem ser excluídos e os com a data vencida |
+| **Acessos** | Visitas, páginas mais abertas, de onde vieram e cliques no WhatsApp e no telefone |
 | **Categorias** | Assuntos que organizam o blog (e a ordem em que aparecem) |
 | **Links úteis** | Links de órgãos públicos, certidões e conselhos (CRCs) |
-| **Configurações** | Telefone, WhatsApp, endereço, horário, equipe e perguntas frequentes (só administradores) |
+| **Configurações** | Banner da página inicial, telefone, WhatsApp, endereço, horário, equipe e perguntas frequentes (só administradores) |
 | **Usuários** | Quem pode entrar no painel (só administradores) |
 | **Minha conta** | Seu nome e os dados do seu acesso |
 
@@ -103,9 +104,12 @@ só a imagem e cole de novo.
 
 - Em **Fontes oficiais consultadas**, informe as leis, instruções normativas e páginas oficiais usadas (título, link,
   instituição e data de consulta). Elas aparecem no fim da página.
-- Em **Revisão técnica**, registre quando o conteúdo foi revisado, por quem e quando revisar de novo. Marque
-  **Precisa de revisão** quando algo mudar (lei nova, alíquota nova, prazo novo).
-- A tela **Revisões** mostra tudo o que está marcado ou vencido. Depois de revisar, atualize a data e desmarque.
+- Em **Revisão técnica**, registre quando o conteúdo foi revisado, por quem e quando revisar de novo. Em
+  **Marcação**, escolha **Precisa de revisão** (lei, alíquota ou prazo novo) ou **Pode excluir** (não faz mais
+  sentido) e escreva o motivo em **Observação**. Ela aparece no alto da tela para quem abrir o conteúdo.
+- Nas listas do blog e do glossário, escolha a **Situação** para ver só os marcados. O filtro é automático.
+- A tela **Revisões** mostra tudo o que está marcado ou vencido. Depois de revisar, clique em
+  **Já resolvi, tirar a marcação**, preencha **Revisado em** e publique.
 
 Assuntos tributários mudam com frequência. Recomendação: revisar artigos e termos com valores, alíquotas ou prazos
 pelo menos uma vez por ano, e sempre que houver mudança na lei.
@@ -142,6 +146,18 @@ fiscais na mesa". Evite "imagem", "foto" ou o nome do arquivo.
   **Mostrar no site** para esconder um link sem apagar.
 
 ## Configurações (administradores)
+
+### Banner da página inicial
+
+Serve para destacar o assunto do momento e levar a pessoa ao WhatsApp.
+
+1. Clique em um modelo (Reforma tributária, CNPJ técnico, Dívidas do MEI...) ou escreva o seu texto.
+2. Se quiser, envie uma imagem e indique um artigo do blog em **Link para ler mais**.
+3. Marque **Mostrar o assunto do momento no banner** e clique em **Salvar**.
+
+Quando o assunto passar, desmarque e salve: volta o banner normal e o texto fica guardado.
+
+### Dados do site
 
 Altere telefone, WhatsApp, e-mail, Instagram, endereço, horário, mensagens prontas do WhatsApp, dados da empresa,
 missão, visão, valores, nomes e cargos da equipe. Cada bloco tem o próprio botão **Salvar**. O site é atualizado logo

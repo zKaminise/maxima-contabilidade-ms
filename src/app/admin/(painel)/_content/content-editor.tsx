@@ -25,6 +25,7 @@ import type { PickedMedia } from '@/components/admin/media-picker';
 import { Modal } from '@/components/admin/modal';
 import { RichText } from '@/components/content/rich-text';
 import { RichTextEditor } from '@/components/editor/rich-text-editor';
+import { composeReview, reviewSituation, reviewText, type ReviewSituation } from '@/lib/content/review';
 import { sanitizeDoc } from '@/lib/content/sanitize';
 import type { ReferenceInput } from '@/lib/content/schemas';
 import { canonicalTermFromTitle, GLOSSARY_LETTERS, letterForTerm } from '@/lib/content/text';
@@ -255,6 +256,13 @@ export function ContentEditor({
   };
 
   const scheduledFor = status === 'published' && publishedAt && new Date(publishedAt) > new Date() ? publishedAt : null;
+  const situation = reviewSituation(data.review_pending, data.review_notes);
+  const observation = reviewText(data.review_notes);
+  const setReview = (next: ReviewSituation, text: string) => {
+    const review = composeReview(next, text);
+    update('review_pending', review.review_pending);
+    update('review_notes', review.review_notes);
+  };
   const publicPath = isArticle ? `/blog/${data.slug}` : `/glossario/${data.slug}`;
 
   return (
@@ -283,6 +291,22 @@ export function ContentEditor({
           Há alterações salvas que ainda não estão no site. Clique em <strong>Atualizar publicação</strong> para publicá-las ou{' '}
           <button type="button" className="font-semibold underline" onClick={discardDraft} disabled={busy}>descarte as alterações</button>.
         </Banner>
+      ) : null}
+
+      {situation !== 'ok' && observation ? (
+        <section
+          aria-labelledby="observacao"
+          className={`mt-4 rounded-md border-l-4 px-5 py-4 text-sm text-ink ${situation === 'excluir' ? 'border-danger bg-danger-bg' : 'border-gold bg-warning-bg'}`}
+        >
+          <h2 id="observacao" className="font-sans text-base font-semibold text-ink">
+            {situation === 'excluir' ? 'Este conteúdo pode ser excluído' : 'O que precisa ser revisto'}
+          </h2>
+          <p className="mt-2 max-w-[75ch] whitespace-pre-line leading-relaxed">{observation}</p>
+          <button type="button" className="btn btn-outline btn-sm mt-3 bg-white" onClick={() => setReview('ok', '')}>
+            Já resolvi, tirar a marcação
+          </button>
+          {status === 'published' ? <p className="mt-2 text-xs text-muted">A marcação sai da lista depois de clicar em Atualizar publicação.</p> : null}
+        </section>
       ) : null}
 
       <div className="mt-6 grid gap-8 xl:grid-cols-[minmax(0,1fr)_20rem]">
@@ -417,13 +441,16 @@ export function ContentEditor({
               <Field label="Revisado por" htmlFor="f-reviewer" className="mt-3">
                 <input id="f-reviewer" className="field text-sm" maxLength={120} value={data.reviewed_by} onChange={(e) => update('reviewed_by', e.target.value)} />
               </Field>
-              <Field label="Notas internas" hint="Não aparecem no site." htmlFor="f-notes" className="mt-3">
-                <textarea id="f-notes" className="field text-sm" rows={3} maxLength={2000} value={data.review_notes} onChange={(e) => update('review_notes', e.target.value)} />
+              <Field label="Marcação" htmlFor="f-situation" className="mt-3">
+                <select id="f-situation" className="field text-sm" value={situation} onChange={(e) => setReview(e.target.value as ReviewSituation, observation)}>
+                  <option value="ok">Nenhuma</option>
+                  <option value="revisar">Precisa de revisão</option>
+                  <option value="excluir">Pode excluir</option>
+                </select>
               </Field>
-              <label className="mt-3 flex items-start gap-2 text-sm">
-                <input type="checkbox" className="mt-1 size-4 accent-[var(--ink)]" checked={data.review_pending} onChange={(e) => update('review_pending', e.target.checked)} />
-                Precisa de revisão (aparece na lista de revisões)
-              </label>
+              <Field label="Observação" hint="Só a equipe vê. Não aparece no site." htmlFor="f-notes" className="mt-3">
+                <textarea id="f-notes" className="field text-sm" rows={5} maxLength={1980} value={observation} onChange={(e) => setReview(situation, e.target.value)} />
+              </Field>
             </Panel>
 
             <Panel flat title="Google e compartilhamento">

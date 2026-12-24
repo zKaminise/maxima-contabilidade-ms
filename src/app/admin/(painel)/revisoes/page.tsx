@@ -1,15 +1,18 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { REMOVE_MARK, reviewSituation, reviewText } from '@/lib/content/review';
 import { stringParam } from '@/lib/site/params';
 import { serverDb } from '@/lib/supabase/server';
 import { AdminHeader, EmptyState, formatDay } from '../../_components/ui';
+import { needsReviewFilter } from '../_content/content-list';
 import { StatusBadge } from '../_content/status-badge';
 
 export const instant = false;
 export const metadata: Metadata = { title: 'Revisões' };
 
 const VIEWS = [
-  { value: '', label: 'Pendentes agora' },
+  { value: '', label: 'Precisam de revisão' },
+  { value: 'excluir', label: 'Pode excluir' },
   { value: 'proximas', label: 'Próximos 60 dias' },
   { value: 'sem-data', label: 'Publicados sem data de revisão' },
 ] as const;
@@ -42,9 +45,12 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
   } else if (view === 'sem-data') {
     art = art.eq('status', 'published').is('next_review_at', null);
     term = term.eq('status', 'published').is('next_review_at', null);
+  } else if (view === 'excluir') {
+    art = art.eq('review_pending', true).like('review_notes', `${REMOVE_MARK}%`);
+    term = term.eq('review_pending', true).like('review_notes', `${REMOVE_MARK}%`);
   } else {
-    art = art.or(`review_pending.eq.true,next_review_at.lte.${today}`);
-    term = term.or(`review_pending.eq.true,next_review_at.lte.${today}`);
+    art = art.or(needsReviewFilter(now.toISOString()));
+    term = term.or(needsReviewFilter(now.toISOString()));
   }
   const [a, t] = await Promise.all([art.order('next_review_at', { nullsFirst: false }).limit(200), term.order('next_review_at', { nullsFirst: false }).order('term').limit(300)]);
 
@@ -57,7 +63,7 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
     <>
       <AdminHeader
         title="Revisões"
-        description="Conteúdo contábil muda com novas leis e prazos. Aqui ficam os itens marcados para revisão ou com a data de revisão vencida. Ao revisar, atualize a data em “Revisão técnica” no editor."
+        description="Conteúdo contábil muda com novas leis e prazos. Aqui ficam os itens marcados para revisão, os que podem ser excluídos e os com a data vencida. Clique em um item para ler a observação completa."
       />
       <nav aria-label="Filtro de revisões" className="mb-6 flex flex-wrap gap-2">
         {VIEWS.map((v) => (
@@ -93,9 +99,9 @@ export default async function ReviewsPage({ searchParams }: { searchParams: Prom
                     <Link href={i.href} className="font-medium text-ink hover:underline">{i.label}</Link>
                     <p className="text-xs text-muted">
                       {i.kind}
-                      {i.pending ? ', marcado para revisão' : ''}
+                      {{ ok: '', revisar: ', marcado para revisão', excluir: ', pode excluir' }[reviewSituation(i.pending, i.notes)]}
                     </p>
-                    {i.notes ? <p className="mt-1 line-clamp-2 max-w-md text-xs text-text">{i.notes}</p> : null}
+                    {i.notes ? <p className="mt-1 line-clamp-3 max-w-xl whitespace-pre-line text-xs text-text">{reviewText(i.notes)}</p> : null}
                   </td>
                   <td className="px-4 py-3"><StatusBadge status={i.status} /></td>
                   <td className="whitespace-nowrap px-4 py-3 text-muted">{formatDay(i.reviewed) || 'Não informada'}</td>

@@ -9,7 +9,7 @@ import { getSiteSettings } from '@/lib/site/settings';
 export const metadata = pageMetadata({
   title: 'Serviços contábeis',
   description:
-    'Abertura de empresas, planejamento tributário, contabilidade, departamento fiscal e pessoal, Imposto de Renda e consultoria contábil em Campo Grande (MS).',
+    'Contabilidade consultiva em Campo Grande (MS): abertura de empresas, planejamento tributário, departamento fiscal e pessoal e Imposto de Renda.',
   path: '/servicos',
 });
 
@@ -19,7 +19,7 @@ export default async function ServicesPage() {
     <>
       <PageHeader
         title="Serviços contábeis"
-        intro="Contabilidade completa para empresas, profissionais e entidades, com áreas separadas para contábil, fiscal e departamento pessoal."
+        intro="Contabilidade consultiva para empresas, profissionais e entidades: a rotina em dia e orientação para decidir melhor."
         breadcrumbs={[{ name: 'Serviços', path: '/servicos' }]}
         image="/images/banners/servicos.webp"
         imagePosition="50% 70%"
